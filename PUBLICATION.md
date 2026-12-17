@@ -28,3 +28,7 @@ Some old evaluation summaries and design notes were never included in the approv
 ## Maintenance closeout
 
 `snapshot-v0.1.9-docs.3` adds a concise useful-work, completion and limitations statement to both READMEs and records maintenance driven by reproducible issues from actual use. It aligns the support page-count wording with the existing guide. No new feature, model trial, benchmark or Actions run is included. Prior assets and frozen snapshot evidence remain unchanged.
+
+## Starter prompt documentation
+
+`snapshot-v0.1.9-docs.4` adds copyable Codex, Gemini and Claude prompts to both READMEs and links them from both first-use guides. Only the goal line needs replacing in an open project. This is documentation only; no new feature, test, benchmark, Actions or native model CLI run. Earlier evidence and limits remain unchanged.

@@ -2,6 +2,10 @@
 
 [README](../README.md) · [English](getting-started.en.md)
 
+## 레포 주소와 목적만으로 시작
+
+새 프로젝트 폴더를 AI에서 열고 [Codex·Gemini·Claude 시작 프롬프트](../README.md#도구별-시작-프롬프트)를 복사하세요. 레포 주소는 유지하고 작업 목적만 바꾸면 됩니다. 현재 폴더의 자료를 먼저 사용하며 필수 자료가 빠졌을 때만 질문합니다. 필요한 본문을 읽는 것으로 충분하면 설치·실습을 생략하고, 반복 사용을 위해 설치할 때만 아래 절차를 따릅니다.
+
 ## 1. 다운로드와 폴더
 
 [minstar-skills-public.zip 받기](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)를 누르고 **모두 압축 풀기**를 선택합니다. 로그인이나 비공개 저장소 권한은 필요 없습니다. 과거 원본 ZIP·검증 JSON·체크섬은 사용 시작에 필수 다운로드가 아닙니다.

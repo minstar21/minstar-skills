@@ -14,6 +14,45 @@ Use the library to review research comparisons, missing data and interpretation;
 
 **Maintenance:** address reproducible defects, omissions and guide problems reported during actual use, using minimal examples and scoped fixes. Do not expand features or skills without demonstrated use cases or schedule repeated benchmarks. Routine checks stay local; Actions remains disabled.
 
+## Starter prompts by host
+
+Open your new project folder in the AI host. Keep the repository URL and replace only the goal line below. The AI selects the necessary skills from the README and available project materials. If remote access is unavailable, extract the latest ZIP and provide its location. Missing essential sources may still require a question.
+
+### Codex
+
+```text
+Skill repository: https://github.com/minstar21/minstar-skills
+Goal: [describe the work and requested output in one line]
+
+Work in the currently open project. Read existing project guidance and the repository README. Select and read only the skill bodies needed for the goal, then complete the actual task. Skip additions when existing guidance suffices.
+Use direct reading for the current conversation. If installation is needed for repeated use, preview and apply only project-scoped installation with --runtime codex, targeting .agents/skills. Preserve local edits.
+Preserve source data and other projects. Do not invent missing values; ask only for essential missing materials. Deliver only the requested outputs, without unrelated features, demos, scripts, reports or Actions. Put a brief change/verification note in the delivery message.
+```
+
+### Gemini
+
+```text
+Skill repository: https://github.com/minstar21/minstar-skills
+Goal: [describe the work and requested output in one line]
+
+Work in the currently open project. Read existing project guidance and the repository README. Select and read only the skill bodies needed for the goal, then complete the actual task. Skip additions when existing guidance suffices.
+Use direct reading for the current conversation. If installation is needed for repeated use, preview and apply only project-scoped installation with --runtime gemini, targeting .agents/skills. Preserve local edits.
+Preserve source data and other projects. Do not invent missing values; ask only for essential missing materials. Deliver only the requested outputs, without unrelated features, demos, scripts, reports or Actions. Put a brief change/verification note in the delivery message.
+```
+
+### Claude Code
+
+```text
+Skill repository: https://github.com/minstar21/minstar-skills
+Goal: [describe the work and requested output in one line]
+
+Work in the currently open project. Read existing project guidance and the repository README. Select and read only the skill bodies needed for the goal, then complete the actual task. Skip additions when existing guidance suffices.
+Use direct reading for the current conversation. If installation is needed for repeated use, preview and apply only project-scoped installation with --runtime claude, targeting .claude/skills. Preserve local edits.
+Preserve source data and other projects. Do not invent missing values; ask only for essential missing materials. Deliver only the requested outputs, without unrelated features, demos, scripts, reports or Actions. Put a brief change/verification note in the delivery message.
+```
+
+Run installer commands from library/. For folder-only access, set --home to a path within the authorized project from the first preview. File-layout support does not guarantee automatic selection. Native Gemini/Claude effects remain unmeasured; this prompt addition includes no new execution evidence.
+
 ## First task
 
 Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract it once. You should see README.md and library/. The separate minstar-public-snapshot-original.zip is a historical archive, not the first-use download. Code → Download ZIP also works; enter its library/ folder. Choose a skill from the [task list below](#skills-by-task). Tell your AI:
