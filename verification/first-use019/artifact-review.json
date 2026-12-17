@@ -1,0 +1,33 @@
+{
+  "original_input_files_preserved": 6,
+  "input_sha256": {
+    "participants/research/project/TASK.md": "7ddb26841d1c03ac24c680defef170092aff0a97094439fee20fc8e09b12c71f",
+    "participants/research/project/study-notes.md": "3913aca2424cec670a5bbd33da0ddadeaa8be0f922dbedae7d7aed798fb245bb",
+    "participants/research/project/measures.csv": "f163981d07a5eb37893fdcacd44945e1b09ab0400a67923869355185b2dddfa9",
+    "participants/administration/project/TASK.md": "7f7aec7a9b41afe2d7db2722a987f1467d768c0e372bcb669a0dccde703023e7",
+    "participants/administration/project/reporting-rules.md": "1a430eb02890eaa593be0b403899ac4d64d7308115182744f16c495888e10007",
+    "participants/administration/project/activities.csv": "dfa202bf396c83f6dadd7c67bc2ac6c6fed3bb28b2743b5e5df267deee5e4d23"
+  },
+  "participants": {
+    "research": {
+      "requested_output": "review.md",
+      "output_sha256": "ec522a9b89e02ee650bd108e2cc31c57ecbb3bc9dbb630353786460b39d73067",
+      "installed_skills": [
+        "minstar-research-review"
+      ],
+      "skill_body_matches_public_zip": true,
+      "extra_business_outputs": [],
+      "observation_record": "session-notes/observations.md"
+    },
+    "administration": {
+      "requested_output": "report.md",
+      "output_sha256": "e8c96e67b38bc4202059a2a39cbefa99fb931d3e886459ddd4311b6fd975c9c9",
+      "installed_skills": [
+        "minstar-admin-report"
+      ],
+      "skill_body_matches_public_zip": true,
+      "extra_business_outputs": [],
+      "observation_record": "session-notes/observations.md"
+    }
+  }
+}

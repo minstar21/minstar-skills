@@ -1,0 +1,10 @@
+case_id,group,before_min,after_min
+R01,tool,22,16
+R02,tool,18,14
+R03,tool,30,23
+R04,tool,20,
+R05,tool,,12
+R06,comparison,20,17
+R07,comparison,24,23
+R08,comparison,28,24
+R09,comparison,18,

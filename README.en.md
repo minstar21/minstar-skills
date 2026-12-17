@@ -6,9 +6,11 @@ Eleven focused instructions for research, administrative reports, data work and 
 
 ## First task
 
-Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract it once. You should see README.md and library/. The separate minstar-public-snapshot-original.zip is a historical archive, not the first-use download. Code → Download ZIP also works; enter its library/ folder. Choose a skill from the [task list](README.md#업무별-스킬). Tell your AI:
+Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract it once. You should see README.md and library/. The separate minstar-public-snapshot-original.zip is a historical archive, not the first-use download. Code → Download ZIP also works; enter its library/ folder. Choose a skill from the [task list below](#skills-by-task). Tell your AI:
 
-> Read [Minstar folder]/library/skills/[selected skill]/SKILL.md. In [authorized project folder], use [sources] to produce [requested output]. Preserve source data and correct text. Do not invent missing values, owners or deadlines. Deliver the requested output and a short statement of what was checked. Leave other projects unchanged.
+> Read [Minstar folder]/library/skills/[selected skill]/SKILL.md. In [authorized project folder], use [sources] to produce [requested output]. Preserve source data and correct text. Do not invent missing values, owners or deadlines. Create the requested output; put a brief verification note in the delivery message. Leave other projects unchanged.
+
+If you do not know the skill name, tell your AI: “Read this library’s README, choose only the skill bodies needed for [goal] and [sources], and create [requested output]. Skip additions if existing instructions suffice. Preserve sources and other projects. Install reusable project guidance only when the requested scope calls for it.”
 
 Direct reading works in the current conversation. For project installation, run from **library/** (Windows x64, Python 3.12.12 verified):
 
@@ -27,9 +29,29 @@ Files should have status `ok`. Tell the AI to read the returned `read_after_inst
 
 No additional Python dependencies or paid API are required by these tools; your AI host has its own usage terms. Installation does not guarantee autonomous skill selection. Skip installation when existing instructions suffice.
 
+## Skills by task
+
+| Task | Skill ID |
+|---|---|
+| [Clarify an ambiguous request](library/skills/minstar-clarify-intent/SKILL.md) | `minstar-clarify-intent` |
+| [Keep work within scope](library/skills/minstar-task-focus/SKILL.md) | `minstar-task-focus` |
+| [Explain results and hand over work](library/skills/minstar-project-report/SKILL.md) | `minstar-project-report` |
+| [Review research evidence and interpretation](library/skills/minstar-research-review/SKILL.md) | `minstar-research-review` |
+| [Prepare and clean data](library/skills/minstar-data-prepare/SKILL.md) | `minstar-data-prepare` |
+| [Analyze data and check reported numbers](library/skills/minstar-data-analysis/SKILL.md) | `minstar-data-analysis` |
+| [Create and review charts](library/skills/minstar-data-visualization/SKILL.md) | `minstar-data-visualization` |
+| [Review code and cleanup candidates](library/skills/minstar-code-review/SKILL.md) | `minstar-code-review` |
+| [Edit code](library/skills/minstar-code-edit/SKILL.md) | `minstar-code-edit` |
+| [Write administrative reports](library/skills/minstar-admin-report/SKILL.md) | `minstar-admin-report` |
+| [Maintain scoped conversation corrections](library/skills/minstar-skill-update/SKILL.md) | `minstar-skill-update` |
+
+Start with the missing procedure only. Research review covers study design and interpretation; data analysis covers calculations and denominators; administrative writing covers institutional reports and follow-up work. Profiles are optional candidate groups, not prerequisites.
+
+[First-use walkthrough](verification/first-use019/README.md): two fresh AI sessions selected one skill each and produced the requested research/admin document from new synthetic sources. Source files were preserved; no demo detour or extra business output was found. Administrative process commentary mixed into the report is recorded as a remaining issue. This was a same-host AI walkthrough, not a human or cross-host performance study.
+
 ## Evidence and scope
 
-The skill procedures and Python code retain the skills-v0.3.35 baseline from snapshot-v0.1.9; this documentation revision updates public navigation and installation instructions. The [optional CSV exercise](docs/getting-started.en.md#optional-checker-practice) demonstrates diagnosis, copy editing and rechecking. Run its commands from the already-extracted library/; no second extraction is needed. A fresh offline lifecycle identified 2 failed cases among 5 valid records, corrected a 7-record denominator to 5 (40%), and passed rechecking. See [review](snapshot/PUBLIC-REVIEW.md), [audit](snapshot/AUDIT.json), and [lifecycle receipt](verification/post-redaction-lifecycle.json).
+The Python code retains the skills-v0.3.35 baseline from snapshot-v0.1.9. Public navigation and installation instructions are updated, and the administrative writing instructions now distinguish business content, delivery notes and requested output formats. The [optional CSV exercise](docs/getting-started.en.md#optional-checker-practice) demonstrates diagnosis, copy editing and rechecking. Run its commands from the already-extracted library/; no second extraction is needed. A fresh offline lifecycle identified 2 failed cases among 5 valid records, corrected a 7-record denominator to 5 (40%), and passed rechecking. See [review](snapshot/PUBLIC-REVIEW.md), [audit](snapshot/AUDIT.json), and [lifecycle receipt](verification/post-redaction-lifecycle.json).
 
 These are bounded tool/AI checks, not evidence of improved human productivity. An earlier easy-task AI comparison found no additional accuracy gain. Universal token/time savings, automatic activation across hosts and arbitrary report formats are unverified.
 

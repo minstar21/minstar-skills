@@ -48,7 +48,7 @@ python -B scripts/manage.py install --skills minstar-research-review minstar-pro
 | 현재 프로젝트에서 사용 | `--scope project --project "PROJECT_PATH"` | `PROJECT_PATH/.agents/skills` |
 | 사용자 공통으로 사용 | `--scope user --home "USER_HOME"` | `USER_HOME/.agents/skills` |
 
-`--home`은 사용자 홈을 지정합니다. **프로젝트 설치에서 `--home`을 붙여도 설치 범위는 프로젝트로 유지됩니다.** 이때는 기존 사용자 스킬과의 충돌·상속을 조회할 홈만 바뀝니다. 폴더 접근이 제한되면 허용된 과제 안에 빈 `TASK_HOME`을 만들고 첫 미리보기부터 `--home "TASK_HOME"`을 붙입니다. 프로젝트에서만 쓸 때는 위 프로젝트 명령을 그대로 사용합니다.
+`--home`은 사용자 홈을 지정합니다. **프로젝트 설치에서 `--home`을 붙여도 설치 범위는 프로젝트로 유지됩니다.** 이때는 기존 사용자 스킬과의 충돌·상속을 조회할 홈만 바뀝니다. 폴더 접근이 제한되면 허용된 과제 안에 업무 홈 경로를 정하고(프로젝트 설치에서는 폴더를 미리 만들 필요 없음) 첫 미리보기부터 `--home "TASK_HOME"`을 붙입니다. 프로젝트에서만 쓸 때는 위 프로젝트 명령을 그대로 사용합니다.
 
 임시 사용자 홈에 설치하라는 별도 요청이 있을 때만 다음을 사용합니다. 이 경우 `--project`는 필요하지 않습니다.
 
@@ -69,7 +69,7 @@ Gemini CLI는 `--runtime gemini`, Claude Code는 `--runtime claude`를 사용합
 > 작업 프로젝트: [경로]
 > minstar-data-analysis를 사용해 원본 CSV의 월별 처리 건수와 완료율을 분석해 주세요. 완료율의 분모는 유효 건수이며 취소 건은 제외합니다. 중복 ID와 분모 0인 달을 확인하고, 계산을 다시 실행할 수 있는 코드와 결과 표를 기존 분석 폴더에 남겨 주세요. 원자료를 보존하고 계산 기준과 남은 확인을 짧게 설명해 주세요.
 
-완료 기준에 맞춰 실제 산출물을 확인합니다. 예를 들어 한 페이지 문서를 요청했다면 최종 PDF나 인쇄 미리보기에서 페이지 수와 잘림을 확인합니다. 문서 변환·앱 조작에는 현재 환경에서 승인된 도구를 사용합니다. [작은 예제](../examples/project-goals/README.md) · [보고서 수치 검사기(선택)](report-check.md)
+완료 기준에 맞춰 실제 산출물을 확인합니다. PDF·인쇄물의 실제 쪽수나 잘림 확인을 요청받았다면 최종 출력 형식에서 확인합니다. Markdown의 짧은 분량만 요청한 업무에 PDF 변환을 추가하지 않습니다. 문서 변환·앱 조작이 필요한 경우 현재 환경에서 승인된 도구를 사용합니다. [작은 예제](../examples/project-goals/README.md) · [보고서 수치 검사기(선택)](report-check.md)
 
 ## 목적만 전달
 
@@ -116,7 +116,7 @@ Choose the installation scope once. Project installation is the normal first-use
 | Current project | `--scope project --project "PROJECT_PATH"` | `PROJECT_PATH/.agents/skills` |
 | Shared user skills | `--scope user --home "USER_HOME"` | `USER_HOME/.agents/skills` |
 
-`--home` sets the user home. **Adding it to a project command does not switch installation scope.** In project scope it changes only the home used to check inherited user skills and conflicts. For folder-only access, create an empty `TASK_HOME` inside the allowed task folder and pass `--home "TASK_HOME"` from the first preview. Keep the project command when the skills are for that project.
+`--home` sets the user home. **Adding it to a project command does not switch installation scope.** In project scope it changes only the home used to check inherited user skills and conflicts. For folder-only access, choose a `TASK_HOME` path inside the allowed task folder (no need to create it first for project installation) and pass `--home "TASK_HOME"` from the first preview. Keep the project command when the skills are for that project.
 
 Only when explicitly asked to install into a temporary user home, use the following instead. No `--project` is needed.
 

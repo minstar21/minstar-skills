@@ -52,13 +52,15 @@ python -X utf8 -B scripts/manage.py status --runtime codex --scope project --pro
 
 Codex·Gemini는 `.agents/skills`, Claude Code는 `.claude/skills`에 설치합니다. Gemini는 모든 명령의 `--runtime codex`를 `--runtime gemini`로, Claude는 `--runtime claude`로 바꿉니다. 이는 파일 배치 지원이며 Gemini·Claude 실제 CLI 동작 효과는 미측정입니다.
 
-폴더 밖 접근이 제한된 과제는 프로젝트 안에 빈 `TASK_HOME` 폴더를 만들고 **첫 미리보기·적용·상태 명령 모두에** `--home "C:/work/my-research/TASK_HOME"`을 붙입니다. 설치 위치는 프로젝트로 유지되고 기존 사용자 홈의 스킬 대조를 피합니다. 일반 설치는 기본 사용자 홈을 대조합니다. 전역 설치·갱신·제거는 [세부 옵션](../library/docs/choose-skills.md)에서 필요한 경우만 확인하세요.
+폴더 밖 접근이 제한된 과제는 프로젝트 안의 업무 전용 홈 경로를 정하고 **첫 미리보기·적용·상태 명령 모두에** `--home "C:/work/my-research/TASK_HOME"`을 붙입니다. 프로젝트 설치에서는 이 홈 폴더를 미리 만들 필요가 없습니다. 설치 위치는 프로젝트로 유지되고 기존 사용자 홈의 스킬 대조를 피합니다. 일반 설치는 기본 사용자 홈을 대조합니다. 전역 설치·갱신·제거는 [세부 옵션](../library/docs/choose-skills.md)에서 필요한 경우만 확인하세요.
 
 ## 3. AI에게 첫 작업 요청
 
 AI가 프로젝트 폴더를 읽을 수 있는지 확인하고 다음처럼 요청합니다. 파일명·목적은 실제 업무로 바꿉니다.
 
 > C:/work/my-research에서 .agents/skills/minstar-research-review/SKILL.md를 읽고 experiment.csv와 notes.md로 연구 검토 메모 review.md를 작성하세요. 비교 조건·수치의 근거·다음 확인을 간결하게 적으세요. 관측값을 인과 효과로 단정하지 말고, 원자료와 다른 프로젝트는 보존하세요. 필요한 자료가 빠졌으면 무엇이 필요한지 적으세요.
+
+검수 방법과 실행하지 않은 절차에 대한 설명은 필요한 경우 전달 메시지에 짧게 적습니다. 업무 본문에는 실제 현황·수치 근거·다음 업무를 남기고, 대상 월·기준일 등 업무상 빠진 정보는 유지합니다.
 
 행정 업무라면 설치할 스킬을 `minstar-admin-report`로 바꾸고 실제 실적표·기관 서식·결과 파일을 지정합니다. 설치 출력의 `read_after_install`은 AI가 읽을 설명서 주소입니다. 자동 인식이 안 되면 그 주소를 직접 알려 주세요. 같은 대화에서 계속할 수 있습니다.
 
