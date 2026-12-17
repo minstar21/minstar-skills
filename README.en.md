@@ -4,6 +4,16 @@
 
 Eleven focused instructions for research, administrative reports, data work and code review. Select only the missing procedure, read its SKILL.md, and complete your actual task while preserving source data and correct text. No example exercise is required for a supplied task.
 
+## Useful work and completion scope
+
+Use the library to review research comparisons, missing data and interpretation; prepare administrative reports with distinct work, budget and follow-up states; or check reported numbers in supported CSV/JSON schemas. Preparation, chart and code-review instructions are available when the task needs them.
+
+**The first public scope is complete:** 11 skills, project installation, bilingual guides, schema-specific local checks and public distribution. Two same-host AI first-use tasks and an independent review covered skill selection through research/admin document creation.
+
+**Remaining limits:** general accuracy, time and token gains are unmeasured. Gemini/Claude support is file-layout compatibility, with native CLI effects unmeasured. Automatic selection, unsupported data shapes, output effects of the latest wording changes and actual second-task reuse have separate unverified boundaries. See the [first-use evidence and limits](verification/first-use019/README.md).
+
+**Maintenance:** address reproducible defects, omissions and guide problems reported during actual use, using minimal examples and scoped fixes. Do not expand features or skills without demonstrated use cases or schedule repeated benchmarks. Routine checks stay local; Actions remains disabled.
+
 ## First task
 
 Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract it once. You should see README.md and library/. The separate minstar-public-snapshot-original.zip is a historical archive, not the first-use download. Code → Download ZIP also works; enter its library/ folder. Choose a skill from the [task list below](#skills-by-task). Tell your AI:
