@@ -1,0 +1,1 @@
+Two of the seven valid inspections failed, putting the overall failure rate at twenty-eight and fifty-seven hundredths percent. Jongno had the highest failure rate at five hundred tenths percent. Gwangjin recorded zero thousandths percent. The rates for Yongsan and Seongdong could not be calculated because neither had a valid result.

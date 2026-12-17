@@ -1,0 +1,4 @@
+interface:
+  display_name: "작업 범위 점검"
+  short_description: "이미 정한 목표에서 벗어난 작업의 범위와 산출물을 다시 맞춥니다."
+  default_prompt: "$minstar-task-focus을 사용해 이 작업을 수행하세요."

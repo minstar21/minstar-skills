@@ -1,0 +1,6 @@
+{
+  "description": "문헌의 주장·데이터 적합성·실험 설계·재현 근거를 검토할 때 선택. 단순 집계는 data, 연구 외 코드 검토는 audits로 구분한다.",
+  "skills": [
+    "minstar-research-review"
+  ]
+}

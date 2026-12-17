@@ -1,0 +1,6 @@
+region_code,region,inspections,valid,failed,failure_pct
+A,Haesol,3,2,1,50.00
+B,Onbit,2,2,1,50.00
+C,Dalsaem,1,1,0,0.00
+D,Garam,1,0,0,
+,Overall,7,5,2,40.00

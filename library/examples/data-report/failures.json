@@ -1,0 +1,32 @@
+{
+  "missing-zero": {
+    "errors": ["chart.geometry.11215"],
+    "ko": [["figure.svg","    <circle cx=\"240\" cy=\"250\" r=\"5\" fill=\"#21698c\" />\n",""]],
+    "en": [["figure.svg","    <circle cx=\"240\" cy=\"250\" r=\"5\" fill=\"#21698c\" />\n",""]]
+  },
+  "swapped-bars": {
+    "errors": ["chart.geometry.11110","chart.geometry.11140"],
+    "ko": [["figure.svg","y=\"73\" width=\"225.000\"","y=\"73\" width=\"112.500\""],["figure.svg","y=\"115\" width=\"112.500\"","y=\"115\" width=\"225.000\""]],
+    "en": [["figure.svg","y=\"73\" width=\"225.000\"","y=\"73\" width=\"112.500\""],["figure.svg","y=\"115\" width=\"112.500\"","y=\"115\" width=\"225.000\""]]
+  },
+  "bar-on-missing": {
+    "errors": ["chart.geometry.11170"],
+    "ko": [["figure.svg","    <text x=\"716\" y=\"171\">산출 불가</text>","    <rect x=\"240\" y=\"157\" width=\"225.000\" height=\"18\" fill=\"#21698c\" />\n    <text x=\"716\" y=\"171\">산출 불가</text>"]],
+    "en": [["figure.svg","    <text x=\"716\" y=\"171\">Unavailable</text>","    <rect x=\"240\" y=\"157\" width=\"225.000\" height=\"18\" fill=\"#21698c\" />\n    <text x=\"716\" y=\"171\">Unavailable</text>"]]
+  },
+  "wrong-denominator": {
+    "errors": ["report.aggregate"],
+    "ko": [["report.md","유효 판정 7건 중 2건(28.57%)","전체 점검 9건 중 2건(22.22%)"]],
+    "en": [["report.md","2 of 7 valid inspections (28.57%)","2 of 9 inspections (22.22%)"]]
+  },
+  "wrong-conclusion": {
+    "errors": ["report.conclusion"],
+    "ko": [["report.md","관측 부적합률이 가장 높은 지역은 종로구(50.00%)이다.","관측 부적합률이 가장 높은 지역은 중구(25.00%)이다."]],
+    "en": [["report.md","Jongno had the highest observed rate (50.00%).","Jung had the highest observed rate (25.00%)."]]
+  },
+  "wrong-denominator-and-conclusion": {
+    "errors": ["report.aggregate","report.conclusion"],
+    "ko": [["report.md","유효 판정 7건 중 2건(28.57%)","전체 점검 9건 중 2건(22.22%)"],["report.md","관측 부적합률이 가장 높은 지역은 종로구(50.00%)이다.","관측 부적합률이 가장 높은 지역은 중구(25.00%)이다."]],
+    "en": [["report.md","2 of 7 valid inspections (28.57%)","2 of 9 inspections (22.22%)"],["report.md","Jongno had the highest observed rate (50.00%).","Jung had the highest observed rate (25.00%)."]]
+  }
+}

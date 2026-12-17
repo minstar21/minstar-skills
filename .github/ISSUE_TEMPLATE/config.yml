@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability / 비공개 보안 제보
+    url: https://github.com/minstar21/minstar-skills/security/advisories/new
+    about: Report vulnerabilities privately. Do not post secrets in Issues.

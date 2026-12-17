@@ -1,0 +1,122 @@
+{
+  "verdict": "No unresolved actionable finding in the final reviewed snapshot. Two review findings were corrected before this report.",
+  "scope": {
+    "repository": "<LOCAL_HOME>/Documents/Codex/2026-11-16/new-chat/outputs/minstar-agent-skills",
+    "branch": "eval/skill-choice-036",
+    "reviewed_files": [
+      "README.md",
+      "README.en.md",
+      "evals/README.md",
+      "skills/minstar-data-analysis/SKILL.md",
+      "skills/minstar-data-analysis/references/report-check.md",
+      "skills/minstar-project-report/references/delivery-contract.md",
+      "skills/minstar-research-review/references/agent-evaluation.md",
+      "tests/test_evidence_git_filters.py",
+      "tests/test_skill_choice_replay.py",
+      "evals/skill-choice/.gitattributes",
+      "evals/skill-choice/blind-review.md",
+      "evals/skill-choice/cost-review.md",
+      "evals/skill-choice/packet-receipt.json",
+      "evals/skill-choice/README.md",
+      "evals/skill-choice/replay.py",
+      "evals/skill-choice/skill-choice-packet.zip",
+      "evals/skill-choice/validation.json"
+    ],
+    "snapshot_sha256": {
+      "README.md": "5230dbe1e56c5dc433282ca4ec5c5f86453940a994e402bec0e957933824d453",
+      "README.en.md": "05df2d076f84162efc2e7e50305eff57414d5c11bea7082f2b7811dfc00b4ed3",
+      "evals/README.md": "4148ea69d35877a9a16e6c40895e859add194bc4e8419fc6987661b7f7c3fc43",
+      "skills/minstar-data-analysis/SKILL.md": "4bbed2f4f3dab85b4372249bec57fd0ce42047cd7c9292d7978e7eb888384597",
+      "skills/minstar-data-analysis/references/report-check.md": "e8b20826bcebb0a8a9962e4397760cd8113d49ff3da31cff5d13a513e37ccf36",
+      "skills/minstar-project-report/references/delivery-contract.md": "cb169b743d329ab1d37d516901922872137de3a1a653756935e0210f51e92579",
+      "skills/minstar-research-review/references/agent-evaluation.md": "05e43a1f87f56efe689490d044ef96642fa9d60bc38535bcb59477469b981866",
+      "tests/test_evidence_git_filters.py": "49e9908caacea875741c0dd450d54cfccb648ae8b34dca8ab6276ecc250b97fa",
+      "tests/test_skill_choice_replay.py": "cad42b8e8290d97ce704ce4f1be4193558ad1db664f1caf24d492cfd3289f1b4",
+      "evals/skill-choice/.gitattributes": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+      "evals/skill-choice/blind-review.md": "bc47c736fabba162ab9b50fe38c07b9ac0abad0fde7a8b65777edf911146df04",
+      "evals/skill-choice/cost-review.md": "e442c5671da7de8594123c4059f98c657d70924d4a134a55cfaaddceeb6cf332",
+      "evals/skill-choice/packet-receipt.json": "0f4b193bfd04ab5847ca2e8c0615879727bdc391c53a6789611579080a6a3e8e",
+      "evals/skill-choice/README.md": "54cdc54c23e7465939290bb8c9fe3c1e485c191886cc3faced624d31203db231",
+      "evals/skill-choice/replay.py": "55824cb131dfcf473f878d96e6ad923315b8c028c6921fc9d402e4b56e140eb8",
+      "evals/skill-choice/skill-choice-packet.zip": "8e277355e4d73173da1e6b2e8d444fb7a4e3f29643bb6401479a3ca934ed3664",
+      "evals/skill-choice/validation.json": "6670e6c2fc10a8d1d36c60f8c7d0f21e113182b8b9b14a0949726f27204aedcf"
+    },
+    "source_writes_by_reviewer": 0,
+    "review_outputs": [
+      "audit/whole-diff-review.md",
+      "audit/whole-diff-review.json"
+    ],
+    "forbidden_actions": "No network, Actions, model CLI, server, global installation or new agent used."
+  },
+  "resolved_findings": [
+    {
+      "priority": 1,
+      "title": "Verify trusted external packet hash before executing archive code",
+      "file": "evals/skill-choice/replay.py",
+      "initial_behavior": "verify relied solely on archive-contained manifest/FREEZE before importing derive.py and running audit/recompute.py.",
+      "independent_red_witness": {
+        "mutation": "Temporary packet: appended harmless comment to audit/recompute.py and updated internal manifest only.",
+        "original_packet_matches_external_receipt": true,
+        "changed_packet_matches_external_receipt": false,
+        "old_verifier_reported_passed": true,
+        "original_mechanical_passes": 3,
+        "hash_checks": 1227
+      },
+      "fix": "Default verify reads code-adjacent tracked packet-receipt.json SHA, checks archive bytes before extraction/import, and rejects mismatch. CLI offers no expected-SHA override. Explicit expected_sha is a Python-only test hook for internally trusted negative fixtures.",
+      "independent_green_witness": {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 tests/test_skill_choice_replay.py SkillChoiceReplayTest.test_coordinated_code_and_manifest_change_is_rejected_before_import -v",
+        "exit_code": 0,
+        "tests_run": 1,
+        "passed": 1,
+        "seconds_reported_by_unittest": 0.065
+      },
+      "remaining_boundary": "Execution code and external receipt must be obtained from a trusted Git revision; internal consistency is not authorship authentication."
+    },
+    {
+      "priority": 2,
+      "title": "Restore the linked local validation receipt",
+      "file": "evals/skill-choice/README.md",
+      "initial_behavior": "New validation.json link had no target.",
+      "fix": "validation.json now exists, reports the final 16 relevant local tests/checks, and all local file links in the 17 reviewed text/binary file snapshot resolve."
+    }
+  ],
+  "guard_review": {
+    "data_analysis": "Unit/population/numerator/denominator/evidence remain mandatory; reference body is conditional on unresolved distinction. Zero denominator, unrounded threshold comparisons, % versus pp, totals/group source checks unchanged.",
+    "report_check": "Changed report is still rechecked; actual intermediate expected/observed statuses and failure-not-success rule remain. Formatting-only rerun omission applies to same completed calculation, not changed inputs or failed checks.",
+    "delivery": "Records command/status/scope/evidence once, connects detailed data by location, still checks deliverable inclusion and distinguishes file creation from publication/send. No new deletion authorization introduced.",
+    "agent_evaluation": "Preflight includes correct answer, valid synonyms and wrong answers; no TASK-unstated literal/location gate. Contradictory numbers/population/completion remain rejected; originals and original grading preserved. This does not relax expressly required TASK schemas."
+  },
+  "claim_review": {
+    "numbers": "All reported task sums, role sums, tokens, cached input, output, indicator, tool scope and files/bytes agree with frozen independent audit.",
+    "spans": {
+      "old035": 342.780342,
+      "new036": 312.19428,
+      "basis": "Independently summed task2 two_task_span_seconds for p01/p04 and p02/p03; distinct from per-task dispatch/receipt sums322.133747/294.134949."
+    },
+    "token_boundary": "Reasoning is included in output and cached input included in input. Indicator not called dollar cost. Final answer token boundary differs from completion-receipt time boundary.",
+    "judgments": "Original mechanical3/8 and recorded blind semantic8/8 distinguished. Replay binds existing judgment hashes and does not claim a new independent semantic review.",
+    "causal_scope": "First-body pre-read A1 cache spike, same-host small synthetic sample, catalog/manual-body path, task order/carryover, no human/native/general efficiency claim all retained.",
+    "later_edits": "Preventive source-only wording changes explicitly unmeasured and absent from immutable0.3.6 ZIP. No new release claimed."
+  },
+  "provenance_and_security": {
+    "packet_sha256": "8e277355e4d73173da1e6b2e8d444fb7a4e3f29643bb6401479a3ca934ed3664",
+    "stored_files": 232,
+    "byte_matches": [
+      "packet audit/recompute.py == frozen B original",
+      "packet audit/recomputed.json == frozen B original",
+      "packet audit/cost-review.md == frozen B original",
+      "packet harness/FREEZE.json == frozen B original",
+      "standalone cost-review.md == frozen B original"
+    ],
+    "licenses": "Both nested original release archives retain MIT LICENSE and NOTICE.md; no new external dependency.",
+    "data_boundary": "Synthetic source/submission data and sanitized allowlisted tool evidence; packet member names contain no raw sessions/private/credential files. No raw reasoning read by this reviewer.",
+    "path_protection": "Extraction rejects absolute paths, parent traversal, backslash and drive-colon paths; archive execution additionally protected by trusted external SHA. Temporary extraction only.",
+    "code_size": "Replay and five regressions proportionate to deterministic replay, preservation and tamper rejection. No router/framework/global installer introduced."
+  },
+  "validation": {
+    "reviewer_executed": "Original-pin hash and original-byte/archived-license checks; unsafe executable-packet red witness; final coordinated-tamper green regression; span recomputation; local link resolution.",
+    "parent_executed_receipt": "validation.json reports16 passed0failed0skipped, manage11skills0errors, release_docs--check passed, gitdiff--check passed. Reviewer inspected receipt and exact final test/code, and did not unnecessarily rerun all16.",
+    "local_links_missing": [],
+    "unresolved_findings": []
+  }
+}

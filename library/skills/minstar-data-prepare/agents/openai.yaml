@@ -1,0 +1,4 @@
+interface:
+  display_name: "데이터 전처리"
+  short_description: "원본과 식별자를 보존하며 표의 형식을 정리하고 변환·병합합니다."
+  default_prompt: "$minstar-data-prepare을 사용해 이 작업을 수행하세요."

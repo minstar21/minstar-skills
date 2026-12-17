@@ -1,0 +1,106 @@
+# 원자료와 보고서 검산
+
+주력 작업은 원자료에서 분모·집단·판정·차트를 확인하고 **보고서 사본을 수정한 뒤 같은 명령으로 재검산하는 것**이다. Python 3.10+ 표준 라이브러리로 실행한다. 모델 인증·pip·스킬 설치는 필요 없다. AI는 필요한 검토 절차만 선택한다.
+
+## 한 명령
+
+반복 업무에서 명시 매핑과 같은 진단을 재사용할 때 선택한다. 산식과 자료가 충분한 작은 일회성 작업은 직접 검산해도 된다. 검사기 사용을 위해 별도 준비 보고서·해시 목록을 매번 작성하지 않는다. 필수 산출물은 요청한 수정 사본과 그 검증 결과다.
+
+저장소 또는 ZIP 루트에서 실행한다. 다른 작업 폴더에서는 `scripts/report_check.py`를 실제 라이브러리 경로로 바꾼다.
+
+```text
+python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang ko
+python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --lang en
+```
+
+`table`은 연구·행정의 집단별 점검 비율 표에 사용한다(`admin`은 같은 명령의 별칭). `research`는 사례별 전후 판정 JSON에 사용한다. 자동으로 자료형·집단·방법 순서를 추측하지 않는다. 종료 0은 **제공한 범위의 지원 규칙과 일치**, 1은 수정·검토 필요, 2는 입력·계획·매핑 오류 또는 표 본문의 해석 미지원이다. 자유로운 연구 결론의 타당성이나 이용권 전체를 인증하지 않는다.
+
+원자료·계획·보고서를 덮어쓰지 않는다. 변환·발급은 임시 폴더에서 검증 후 제거한다. 수정은 사용자가 만든 보고서 사본에서 한다. 중간 CSV를 영구 저장할 필요가 없다.
+
+## 검사 성공 뒤 로컬 명령
+
+첫 교정본과 다음 정상 보고서 모두 `--on-match COMMAND...`를 마지막 옵션으로 붙이면 검사 종료 0일 때만 지정한 로컬 argv를 실행한다. 예: `python -B scripts/report_check.py table RAW.csv READY.md --mapping MAPPING.json --format summary --on-match python COMPLETE.py`. 완료 명령은 호출자가 지정하며 보고서·매핑 내용에서 가져오지 않는다. 쉘 해석 없이 현재 작업 폴더·환경을 사용한다. 검사 오류·미지원·입력 오류는 실행을 막는다. 완료 명령 실패는 stderr에 별도로 표시하고 종료 2를 반환한다. 이 경우 JSON의 exit_code=0은 검산 결과이며 전체 명령의 성공을 뜻하지 않는다. stdout은 검산 결과 뒤 완료 명령 출력이 이어지므로 JSON만 필요한 호출은 이 옵션을 생략하거나 첫 JSON 행을 따로 읽는다.
+
+여러 작업을 담은 완료 명령의 내부 중단은 작성자가 구성한다. 외부 파일 전송·실제 제출을 자동으로 추가하지 않는다. 이미 발생한 부작용을 되돌리거나 검사 후 자료 변경을 잠그는 기능은 없다. `check=True`로 직접 성공 분기를 만들어도 된다. 입력·보고서가 바뀌면 새로 검사한다.
+
+## 자기 CSV 연결과 다음 회차 재사용
+
+다음 CSV의 report_check 명령이 매핑·선택값·중복 ID도 다시 검증하므로 별도 inspect --mapping은 보고서 없는 연결 점검에만 사용합니다. 열별 조회는 값 20개까지 표시하며 column_summaries에 생략 여부와 전체 고유값 수를 표시합니다. --all-values는 명시적으로 전체 값을 출력합니다. create는 검증 후 지정한 출력 폴더를 만들고 기존 파일을 보존합니다.
+
+ZIP의 **START.html → 자기 CSV 연결**에서 열·집단·판정을 지정하거나 아래 명령을 사용합니다. 자료의 업무 규칙을 먼저 확인하세요. `group`은 지역·연구기관·업무관 등 보고 집단이며, `fail`은 보고할 오류·부적합 건수입니다.
+
+```text
+python -B scripts/csv_setup.py prepare RAW.csv --report REPORT.md --id ID --group Branch --status Decision --pass ok --fail bad --missing wait --groups A B --output mapping.json --lang ko
+```
+의미가 빠졌을 때만 inspect, 매핑만 만들 때는 create를 쓴다. 교정 후에는 저장 매핑으로 report_check를 재사용하며 최종 성공 작업은 종료 0을 확인한 뒤 실행한다.
+
+
+열 이름과 값은 실제 CSV로 바꿉니다. `--groups`에는 보고할 모든 집단을 적고 현재 행이 없는 집단도 포함합니다. 부분 집단은 `--where COLUMN=VALUE`, 빈 판정을 제외하려면 `--blank-is-missing`을 명시합니다. 매핑은 새 파일에 저장하며 기존 파일은 덮어쓰지 않습니다. 다음 회차에는 같은 매핑으로 새 자료를 검증합니다. 헤더·판정·집단 오류는 중단하며, 업무상 의미가 같다는 확인은 사용자가 합니다. 표시 이름을 바꾸려면 매핑의 `regions` 아래 `ko`·`en`을 수정합니다.
+
+지원하는 수치·순위·0건·미산출 문장이 맞으면 두 문단도 그대로 보존합니다. **계산 오류**는 근거와 다른 수치·결론, **해석 미지원**은 검사기가 읽지 못한 문장입니다. 미지원 문장을 오답으로 고치지 말고 원자료로 검토하세요. JSON의 두 진단 목록을 각각 확인합니다. 종료값은 `0=지원 범위 일치`, `1=계산·결론 오류`, `2=미지원 또는 입력 오류`이며, 두 진단이 함께 있으면 1입니다. 본문 한 파일은 표·차트를 검사하지 않습니다.
+
+`report_check table --format json`은 본문·번들 모두 객체를 반환합니다. 이전 native 번들의 배열 출력을 읽던 코드는 `errors` 필드를 사용하도록 바꿉니다. 원시 `data_report.py`의 기존 배열 API는 유지합니다. `status`, `calculation_errors`, `unsupported`, `complete`를 함께 읽고, `complete`는 해석 미지원 항목 유무만 뜻합니다. `unsupported[].clause`는 공백을 정리한 뒤 나눈 구절의 1부터 시작하는 번호이며 원본 줄 번호가 아닙니다. 지원 문법의 필수 전체·최고·0건·미산출 주장 누락도 `missing`으로 표시합니다.
+
+[새 한영 CSV 두 회차 실습](../examples/csv-reuse/README.md)에서 매핑 준비·수정·재사용·정상 본문 보존을 확인할 수 있습니다.
+
+## 자기 CSV 연결
+
+프로젝트에 매핑 JSON 하나를 둔다. 열·판정·집단은 원자료 규칙을 확인해 명시한다.
+
+```json
+{
+  "columns": {"id": "ID", "region": "Branch", "status": "Decision"},
+  "regions": {
+    "A": {"ko": "동부", "en": "East", "code": "r1"},
+    "B": {"ko": "서부", "en": "West", "code": "r2"}
+  },
+  "statuses": {"bad": "fail", "ok": "pass", "wait": ""},
+  "where": {"Branch": ["A", "B"]},
+  "encoding": "utf-8-sig",
+  "delimiter": ","
+}
+```
+
+- `where`는 열별 허용 문자열 목록의 AND 조건이다. 생략하면 전체 행을 선택한다. 선택·제외 행 수를 출력하고, 선택된 행의 모르는 집단·판정을 거부한다. 제외한 행도 열 너비는 검사한다.
+- 집단 코드는 생략하면 매핑 순서대로 `r1`, `r2`가 된다. 기존 보고서 코드가 있으면 `code`로 보존한다. 중복·빈 코드는 거부한다.
+- 같은 ID의 선택값이 같은 반복 행은 출력에 보존하고 기존 집계기가 한 건으로 센다. 값이 다르면 중단한다. 결측 판정은 빈 문자열로 명시하며 유효 분모에서 제외한다.
+- 인코딩은 UTF-8/BOM 또는 CP949, 구분자는 comma/TAB/semicolon을 명시할 수 있다. 값을 자동 정리하거나 열 이름을 추정하지 않는다.
+- 두 번째 자료에도 같은 매핑을 **다시 검증**한다. 헤더·상태·범위가 바뀌면 해당 프로젝트 매핑을 수정한다. 기관 자료가 담긴 매핑을 공통 스킬이나 GitHub 예제에 복사하지 않는다.
+
+보고문만 주면 본문만 검사하며 `charts_checked=false`, `summary_checked=false`다. `REPORT.md` 대신 `summary.csv`, `figure.svg`, `report.md`가 있는 폴더를 주면 기존 집계표·차트 검사도 실행한다. native `regions.csv`+`inspections.csv` 폴더도 지원하며 이 경로는 기준표의 지역만 집계하는 기존 계약을 유지한다.
+
+## 바로 해보기
+
+ZIP은 빈 작업 폴더에 한 번 풀고 두 보고서에 같은 scripts를 사용한다. 스키마가 명확하면 헤더·부분 행 미리보기 없이 `csv_setup.py prepare RAW.csv --report DRAFT.md`에 기존 create 옵션과 --lang을 지정한다. 원자료 검증·새 매핑 저장이 실패하면 검사기를 호출하지 않고 종료 2로 끝난다. 성공한 매핑은 보고문 오류(1)·미지원(2)에도 보존되므로 이후에는 report_check로 재사용한다. 기존 출력은 교체하지 않는다. 매핑만 만들 때는 create를 유지한다.
+
+### 최종 검증 요약
+
+JSON·summary의 `facts`는 명시 매핑·집단·중복 ID 규칙으로 집계한 원자료 값이다. `valid`는 유효 분모, `failed`는 분자, `rate`는 % 없는 백분율 문자열(미산출 null), `highest`는 공동 최고 목록이다. `groups`는 집단별 code·name·valid·failed·rate 목록이다. 원자료의 범위·총계·한 집단을 대조한 뒤 교정·제출 기록에 재사용한다. 전체 집단표를 별도로 재작성할 필요는 없으며 요청된 독립 계산이나 불일치는 해당 범위에서 확인한다.
+
+표 검사 JSON·summary의 `next_action`은 남은 지원 검사 작업을 표시한다. `submit_checked_report`이면 필수 원자료 대조를 마친 확인본을 제출한다. `correct_flagged_errors`는 원문의 지적된 오류·누락 교정, `review_unsupported_clauses`는 미지원 내용의 원자료 검토이며 혼합은 두 작업을 함께 표시한다. 추가 근거는 제출 기록에 두고 같은 바이트의 사본은 기존 결과를 연결한다. 입력 변경이나 사용자가 요청한 별도 검증은 필요한 범위에서 수행한다.
+
+의미 부족·입력 연결 실패는 추가 확인하고 보고문 오류는 고친다. 회차별 한 번의 원자료 대조에서 총계·한 집단·요청된 사례를 함께 확인하고 근거도 한 번에 기록한다. 다음 자료는 같은 의미의 매핑을 유지하고 새 입력을 검산한다. 원자료 대조·교정과 최종 `subprocess.run(command, check=True)`를 한 프로세스로 묶고 그 성공 분기 안에서 근거·요청된 로컬 완료 기록·마커까지 처리한다. 완료 기록만의 별도 호출은 생략한다. 셸 줄바꿈·세미콜론은 실패 중단을 보장하지 않는다. 수정 진단은 brief/json, 제출에는 summary를 선택하며 형식만 바꾼 재검사는 생략한다.
+
+```text
+python -B scripts/report_check.py table RAW.csv REPORT_FOLDER --mapping mapping.json --lang ko --format summary
+```
+
+요약은 `scope`, `exit_code`, `summary_checked`, `charts_checked`, `errors`, `fingerprint`와 매핑이 있으면 선택·제외·고유 행 수를 출력한다. 전체 매핑·집계표·진단 전문은 중첩하지 않는다. 명령·예상/실제 상태와 이 요약을 한 번 기록하고 원자료·매핑은 프로젝트의 근거 위치로 연결한다. 연구 JSON 명령은 기존 brief/json을 사용한다.
+
+fingerprint는 입력 파일·매핑·보고서의 SHA-256들과 언어를 정렬한 JSON의 SHA-256이다. 원자료가 폴더면 regions.csv/inspections.csv, 보고서가 폴더면 세 파일을 포함한다. 계산 전후 값이 달라지면 종료 2로 요약 발급을 중단한다. 동일성 표식이며 과학적 타당성·파일의 출처 신뢰도는 별도로 검토한다. 이 요약의 크기가 모든 출력보다 작다고 보장하지 않으며, 상세 기록을 반복 붙이던 제출에서 선택적으로 사용한다.
+
+English: use `table ... --format summary` for a final verification record. It retains checked scope, exit status, error codes, row counts when mapped, and a content/language fingerprint. Keep the command and expected/observed status once; link source/mapping/detail evidence instead of embedding duplicate records. Different before/after fingerprints return 2 without a success receipt; this comparison is not snapshot isolation. Paired JSON keeps its existing brief/json formats.
+
+### 한영 실습
+
+[작은 합성 CSV와 한영 초안](../examples/mapped-inspections/README.md)에서 잘못된 분모를 고친다. 정상 집단 결론과 원본을 보존하고 같은 명령으로 다시 확인한다. 기존 [연구표 실습](../examples/first-report/README.md#1-연구표)은 아래처럼 발급·검산을 한 번에 실행할 수 있다.
+
+```text
+python -B scripts/report_check.py research examples/first-report/research/raw.json examples/first-report/research/en/draft.md --plan examples/first-report/research/plan.json --lang en
+```
+
+이미 발급한 `results.json`과 ID가 붙은 `report.md`도 지원한다. 다른 계획을 지정하거나 보고서 ID가 다르면 중단한다. 임의 표 머리글·새 집단 정의·근거 행 제출 등 고급 옵션은 기존 `research_claims.py`를 사용한다. 이 명령이 해당 옵션까지 자동 추론하지 않는다.
+
+## English
+
+Use `python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang en`, or `research RAW.json DRAFT.md --plan PLAN.json --lang en` for paired-label JSON. Inspect the supplied scope, fix a report copy, and rerun the same command. Exit codes are 0 (supported checks match), 1 (correction/review needed), and 2 (invalid inputs or unsupported table-report text). A text-only report never counts as a chart or summary-table check. A native report folder checks all three artifacts. Mapping is explicit and local: selected columns, source group labels and display names/codes, status translations, optional AND filters, encoding and delimiter. Unknown selected values and changed headers fail closed. Raw files are read-only; intermediate conversions are temporary. This workflow does not certify arbitrary documents, causal claims or rights. See the [bilingual example](../examples/mapped-inspections/README.md).

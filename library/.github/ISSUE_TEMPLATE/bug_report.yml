@@ -1,0 +1,29 @@
+name: Bug report / 오류 제보
+description: 설치 또는 로컬 도구의 오류를 작은 합성 입력으로 재현합니다.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        원자료·기관 내부문서·개인정보·API 키·인증 파일·전체 대화/로그를 첨부하지 마세요.
+        보안 취약점은 SECURITY.md의 비공개 절차를 따르세요. 단독 유지관리로 응답 기한을 보장하지 않습니다.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment / 버전과 환경
+      description: 배포 버전 또는 source_commit, OS, Python, 사용한 호스트와 설치 방식을 적으세요. 개인 경로는 일반 이름으로 바꾸세요.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction / 최소 재현
+      description: 작은 합성 입력과 실행 명령 또는 작업 순서를 적으세요. 실제 파일이나 인증정보는 필요하지 않습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual / 기대 결과와 실제 결과
+      description: 종료값·가린 오류 문구·보존 여부 등 직접 관측한 결과와 미확인을 구분하세요.
+    validations:
+      required: true

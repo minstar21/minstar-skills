@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>보고서 분모 검산 · Minstar</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f5f6f2;color:#182f2c;font:16px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main {width:min(100%,1080px);margin:auto;padding:30px 24px 48px}
+header {border-top:4px solid #194e43;padding:20px 0 14px}
+h1,h2,h3,p,blockquote {margin:0}
+h1 {font-size:clamp(28px,4vw,40px);letter-spacing:-.05em}
+h2 {font-size:21px;letter-spacing:-.04em;margin-bottom:12px}
+h3 {font-size:15px}
+header p,small,#source {color:#48605a}
+header p {margin-top:3px}
+section {background:#fff;border:1px solid #c6d3cb;border-radius:10px;padding:20px}
+.layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.sources,.grid {display:flex;flex-wrap:wrap;gap:8px}
+label {display:block;font-weight:600}
+label select {font-weight:400}
+input,select,textarea,button,.file-label {font:inherit;color:inherit;max-width:100%;min-height:42px}
+select,textarea,input:not([type=file]):not([type=checkbox]) {background:#fff;width:100%;padding:7px 8px;border:1px solid #82988e;border-radius:5px}
+button,.file-label {background:#fff;cursor:pointer;border:1px solid #82988e;border-radius:5px;padding:7px 13px}
+button[aria-pressed=true] {border-color:#275f51;background:#e3f0e8;color:#174d40;font-weight:bold}
+button:hover,.file-label:hover {background:#eff4ee}
+button[type=submit] {background:#205848;color:white;border-color:#205848;font-weight:700;margin-top:15px}
+button:disabled {background:#63756e;cursor:default}
+:focus-visible,.file-input:focus-visible + .file-label {outline:3px solid #a35300;outline-offset:3px}
+.file-input {position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#source {font-size:14px;margin-top:9px}
+#source[data-error=true] {color:#852c22;font-weight:bold}
+#example {background:#f1f5f0;border-left:3px solid #5e8b75;padding:10px 13px;margin-bottom:13px}
+#example:empty {display:none}
+.grid {margin:12px 0}
+.grid label {flex:1 1 110px;min-width:0;font-size:14px}
+.grid:empty {display:none}
+#claim {max-width:220px;display:block}
+small {display:block;font-size:14px;margin-top:5px}
+#result {border-top:4px solid #608778}
+#result[data-state=correction],#result[data-state=invalid] {border-top-color:#ac5c23}
+#output {display:grid;gap:12px}
+#output strong {font-size:21px}
+.counts {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.counts div {background:#f0f5ef;border-radius:5px;padding:9px 11px}
+.counts span {display:block;font-weight:700;font-size:clamp(19px,3vw,28px);font-variant-numeric:tabular-nums}
+.evidence {font-size:14px;border-top:1px solid #d4dfd7;padding-top:10px}
+details {margin-top:20px;border-top:1px solid #d4dfd7;padding-top:12px}
+summary {cursor:pointer;font-weight:600}
+details label,details .sources {margin-top:10px}
+textarea {display:block;resize:vertical;font-family:monospace;font-size:13px}
+#settings-status,#settings-summary {font-size:14px;margin-top:9px}
+#settings-status[data-error=true] {color:#852c22}
+#settings-confirm {width:20px;min-height:20px;vertical-align:middle}
+@media(max-width:760px) {.layout {grid-template-columns:1fr}}
+@media(max-width:480px) {main {padding:14px 12px 28px}section {padding:15px}.grid {display:grid;grid-template-columns:minmax(0,1fr)}.sources {gap:6px}}
+</style>
+</head>
+<body><main>
+<header><h1>보고서 분모 검산</h1>
+<p>보고서에 쓴 비율을 CSV에서 다시 셉니다. 파일은 이 브라우저 안에서만 읽습니다.</p></header>
+<section aria-labelledby="source-heading">
+<h2 id="source-heading">원자료 선택</h2>
+<div class="sources">
+<button type="button" id="research" aria-pressed="false">연구 예제 · 방문 원장</button>
+<button type="button" id="admin" aria-pressed="false">행정 예제 · 신청 원장</button>
+<input class="file-input" id="file" type="file" accept=".csv,text/csv"><label class="file-label" for="file">내 CSV 열기 (UTF-8)</label>
+</div><p id="source" role="status"></p>
+</section>
+<div class="layout"><form id="form"><section aria-labelledby="settings">
+<h2 id="settings">보고서 기준과 열 연결</h2>
+<blockquote id="example"></blockquote>
+<label for="metric">보고서 문장의 집계 기준</label><select id="metric">
+<option value="unknown">단위 또는 대상 집단 미명시 · 보류</option>
+<option value="people">한 번이라도 양성인 사람 / 고유 참여자</option>
+<option value="visits">양성 방문 / 전체 방문</option>
+<option value="eligible">적격 신청 중 처리 완료 / 적격 신청</option>
+<option value="applications">처리 완료 / 전체 신청</option></select>
+<div class="grid" id="mapping"></div>
+<label for="claim">보고된 분수 또는 백분율</label><input id="claim" placeholder="예: 18/46 또는 39.1%" aria-describedby="claim-help" autocomplete="off"><small id="claim-help">분수는 두 건수를 각각 비교합니다. 백분율은 입력한 소수 자릿수(최대 두 자리)에 맞춰 반올림합니다.</small>
+<button type="submit" id="submit">원자료로 검산</button>
+<details><summary>설정 재사용 / Reuse settings</summary>
+<small id="settings-help">집계 기준·선택한 열·전체 열 이름과 순서만 JSON에 담습니다. 새 CSV에서는 직접 가져오세요. / Export metric and column settings, then explicitly import for each CSV.</small>
+<label for="settings-json">설정 JSON / Settings JSON</label>
+<textarea id="settings-json" rows="7" aria-describedby="settings-help" spellcheck="false" autocomplete="off"></textarea>
+<div class="sources">
+<button type="button" id="settings-export">내보내기 / Export</button>
+<button type="button" id="settings-copy">복사 / Copy</button>
+<button type="button" id="settings-preview">가져오기 확인 / Check import</button>
+</div>
+<p id="settings-status" role="status"></p>
+<div id="settings-confirmation" hidden>
+<p id="settings-summary"></p>
+<small>같은 열 이름만으로 대상 집단과 방법이 같다고 확인할 수 없습니다. / Matching headers do not confirm meaning.</small>
+<label><input type="checkbox" id="settings-confirm"> 이 CSV의 대상 집단·방법이 위 기준과 같습니다. / I confirmed this CSV's cohort and method.</label>
+<button type="button" id="settings-apply" disabled>기준 적용 / Apply</button>
+</div></details></section></form>
+<section id="result" aria-labelledby="result-title" tabindex="-1"><h2 id="result-title">검산 결과</h2><div id="output"></div></section>
+</div></main>
+<script src="check.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+let data, sequence = 0, pendingSettings = null;
+const units = {people:"참여자", visits:"방문", eligible:"적격 신청", applications:"전체 신청"};
+const meanings = {
+  people:"한 번이라도 양성인 사람 / 고유 참여자 · Any positive person / unique participants",
+  visits:"양성 방문 / 전체 방문 · Positive visits / all visits",
+  eligible:"적격 신청 중 처리 완료 / 적격 신청 · Completed eligible applications / eligible applications",
+  applications:"처리 완료 / 전체 신청 · Completed applications / all applications"
+};
+function clearResult() {
+  byId("result").dataset.state = "";
+  byId("output").textContent = data ? "기준과 보고값을 확인하고 ‘원자료로 검산’을 누르세요." : "원자료를 선택하세요.";
+}
+function choices() {
+  const area = byId("mapping");
+  const previous = [...area.querySelectorAll("select")].map(s => s.value);
+  area.replaceChildren();
+  const m = byId("metric").value;
+  if (!data || m === "unknown") return;
+  const research = m === "people" || m === "visits";
+  const domain = research ? "research" : "admin";
+  const reuse = area.dataset.domain === domain;
+  area.dataset.domain = domain;
+  const titles = research ? ["방문 ID","참여자 ID","양성 여부 (0/1)"] : ["신청 ID","적격 여부 (0/1)","처리 완료 (0/1)"];
+  headers[domain].forEach((name,i) => {
+    const label = document.createElement("label");
+    label.textContent = titles[i];
+    const select = document.createElement("select");
+    select.add(new Option("원자료 열 선택",""));
+    data.keys.forEach(k => select.add(new Option(k,k)));
+    if (reuse && data.keys.includes(previous[i])) select.value = previous[i];
+    else if (data.keys.includes(name)) select.value = name;
+    label.append(select);
+    area.append(label);
+  });
+}
+function resetSource(type) {
+  data = null;
+  byId("mapping").replaceChildren();
+  resetReuse();
+  byId("source").dataset.error = "false";
+  for (const id of ["research","admin"]) byId(id).setAttribute("aria-pressed",String(id === type));
+}
+function loadDemo(type) {
+  sequence++;
+  resetSource(type);
+  byId("file").value = "";
+  data = parseCSV(demoCSV(type));
+  const research = type === "research";
+  byId("source").textContent = (research ? "합성 방문 원장" : "합성 신청 원장") + " · 데이터 " + data.rows.length + "행";
+  byId("metric").value = research ? "people" : "eligible";
+  byId("example").textContent = research ? "검토할 문장 · 참여자 중 한 번이라도 양성이었던 비율은 18/46이다." : "검토할 문장 · 적격 신청 중 처리 완료 비율은 74/120이다.";
+  byId("claim").value = research ? "18/46" : "74/120";
+  byId("submit").disabled = false;
+  choices();
+  clearResult();
+}
+byId("research").onclick = () => loadDemo("research");
+byId("admin").onclick = () => loadDemo("admin");
+byId("file").onchange = async e => {
+  const token = ++sequence, file = e.target.files[0];
+  resetSource("");
+  byId("source").textContent = file ? "파일을 읽고 있습니다." : "내 CSV 또는 합성 예제를 선택하세요.";
+  byId("claim").value = "";
+  byId("metric").value = "unknown";
+  byId("example").textContent = "";
+  byId("submit").disabled = true;
+  clearResult();
+  if (!file) return;
+  try {
+    const bytes = await file.arrayBuffer();
+    if (token !== sequence) return;
+    data = parseCSV(decodeCSV(bytes));
+    byId("source").textContent = file.name + " · 데이터 " + data.rows.length + "행 · 보고서 문장의 집계 기준을 선택하세요.";
+    byId("submit").disabled = false;
+    choices();
+    clearResult();
+  } catch (err) {
+    if (token !== sequence) return;
+    byId("source").dataset.error = "true";
+    byId("source").textContent = file.name + " · " + err.message;
+    byId("file").value = "";
+  }
+};
+byId("metric").onchange = () => {resetReuse(); choices(); clearResult();};
+byId("form").oninput = () => {
+  byId("submit").disabled = !data || !byId("claim").value.trim();
+  clearResult();
+};
+function resetReuse() {
+  pendingSettings = null;
+  byId("settings-confirmation").hidden = true;
+  byId("settings-confirm").checked = false;
+  byId("settings-apply").disabled = true;
+  byId("settings-summary").textContent = "";
+  byId("settings-status").textContent = "";
+  byId("settings-status").dataset.error = "false";
+}
+function settingsError(err) {
+  byId("settings-status").dataset.error = "true";
+  byId("settings-status").textContent = err.message;
+}
+byId("settings-json").oninput = resetReuse;
+byId("settings-export").onclick = () => {
+  resetReuse();
+  try {
+    if (!data) throw Error("원자료를 먼저 여세요. / Open a CSV first.");
+    byId("settings-json").value = exportSettings(data.keys, byId("metric").value, [...byId("mapping").querySelectorAll("select")].map(select => select.value));
+    byId("settings-status").textContent = "설정 JSON을 복사해 보관하세요. / Copy and save the settings JSON.";
+  } catch (err) { settingsError(err); }
+};
+byId("settings-copy").onclick = async () => {
+  const field = byId("settings-json");
+  if (!field.value) return;
+  try {
+    await navigator.clipboard.writeText(field.value);
+    byId("settings-status").textContent = "복사했습니다. / Copied.";
+  } catch {
+    field.focus(); field.select();
+    byId("settings-status").textContent = "선택한 JSON을 Ctrl+C로 복사하세요. / Press Ctrl+C to copy the selected JSON.";
+  }
+};
+byId("settings-preview").onclick = () => {
+  resetReuse();
+  byId("metric").value = "unknown";
+  byId("mapping").replaceChildren();
+  byId("claim").value = "";
+  byId("example").textContent = "";
+  byId("submit").disabled = true;
+  clearResult();
+  try {
+    if (!data) throw Error("새 CSV를 먼저 여세요. / Open the new CSV first.");
+    pendingSettings = previewSettings(byId("settings-json").value, data.keys);
+    byId("settings-summary").textContent = meanings[pendingSettings.metric] + " · " + pendingSettings.columns.join(" / ");
+    byId("settings-confirmation").hidden = false;
+    byId("settings-status").textContent = "열 이름과 순서가 같습니다. 아래 의미를 확인하세요. / Headers match. Confirm the meaning below.";
+  } catch (err) { settingsError(err); }
+};
+byId("settings-confirm").onchange = () => {
+  byId("settings-apply").disabled = !pendingSettings || !byId("settings-confirm").checked;
+};
+byId("settings-apply").onclick = () => {
+  if (!data || !pendingSettings || !byId("settings-confirm").checked) return;
+  try {
+    const saved = importSettings(byId("settings-json").value, data.keys, pendingSettings.metric);
+    byId("metric").value = saved.metric;
+    choices();
+    [...byId("mapping").querySelectorAll("select")].forEach((select, i) => {select.value = saved.columns[i];});
+    byId("claim").value = "";
+    byId("submit").disabled = true;
+    resetReuse();
+    byId("settings-status").textContent = "기준을 적용했습니다. 새 보고값을 입력하세요. / Settings applied. Enter the new reported value.";
+    clearResult();
+  } catch (err) { resetReuse(); settingsError(err); }
+};
+function element(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+byId("form").onsubmit = e => {
+  e.preventDefault();
+  if (!data) return;
+  const output = byId("output"), metric = byId("metric").value, claim = byId("claim").value;
+  output.replaceChildren();
+  try {
+    const r = auditRows(data, metric, claim, [...byId("mapping").querySelectorAll("select")].map(s => s.value));
+    byId("result").dataset.state = r.status;
+    output.append(element("strong", {supported:"일치",correction:"수정 필요",insufficient:"보류"}[r.status]));
+    if (r.message) output.append(element("p", r.message));
+    else {
+      const counts = element("div","");
+      counts.className = "counts";
+      for (const [title,value] of [["보고값",claim],["원자료",r.numerator + "/" + r.denominator]]) {
+        const card = element("div",title);
+        card.append(element("span", value));
+        counts.append(card);
+      }
+      output.append(counts);
+      const percent = (100 * r.numerator / r.denominator).toLocaleString("ko-KR",{maximumFractionDigits:2});
+      output.append(element("p", units[metric] + " 기준 " + r.denominator + (metric === "people" ? "명 중 " : "건 중 ") + r.numerator + (metric === "people" ? "명" : "건") + " (" + percent + "%)"));
+      for (const [key,record] of Object.entries(r.examples)) {
+        const box = element("div","");
+        box.className = "evidence";
+        box.append(element("h3",key === "numerator" ? "분자에 포함된 사례" : "분모에만 포함된 사례"));
+        box.append(element("p",record ? "데이터 레코드 " + record.record + " · ID " + record.record_id + (metric === "people" ? " · 참여자 " + record.unit_id : "") : "해당 사례 0건"));
+        output.append(box);
+      }
+    }
+  } catch (err) {
+    byId("result").dataset.state = "invalid";
+    output.append(element("strong","입력 확인"), element("p",err.message));
+  }
+  byId("result").focus();
+};
+loadDemo("research");
+</script></body></html>

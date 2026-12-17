@@ -1,0 +1,42 @@
+{
+  "columns": {
+    "id": "ID",
+    "region": "Branch",
+    "status": "Decision"
+  },
+  "regions": {
+    "A": {
+      "ko": "동부",
+      "en": "East",
+      "code": "r1"
+    },
+    "B": {
+      "ko": "서부",
+      "en": "West",
+      "code": "r2"
+    },
+    "C": {
+      "ko": "남부",
+      "en": "South",
+      "code": "r3"
+    },
+    "D": {
+      "ko": "대기",
+      "en": "Pending",
+      "code": "r4"
+    }
+  },
+  "statuses": {
+    "bad": "fail",
+    "ok": "pass",
+    "wait": ""
+  },
+  "where": {
+    "Branch": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  }
+}

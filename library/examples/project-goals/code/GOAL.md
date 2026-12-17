@@ -1,0 +1,1 @@
+배송비 합계 함수에서 canceled=True인 주문을 제외하도록 고치세요. 입력은 shipping_fee가 비음수 정수이고 canceled가 bool인 dict 목록입니다. 함수 이름과 입력 자료는 유지하고, 기존 동작과 취소 주문 회귀를 로컬에서 확인하세요. 결과 구현은 shipping.py, 간단한 결과 설명은 outputs/change.md에 둡니다.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 252" role="img" aria-label="지역별 부적합률 (%)" font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" fill="#17283d">
+  <rect width="920" height="252" fill="#ffffff" />
+  <text x="20" y="28" font-size="21">지역별 부적합률 (%)</text>
+  <line x1="240.0" x2="240.0" y1="60" y2="240" stroke="#cbd5e1" />
+  <text x="240.0" y="53" text-anchor="middle">0</text>
+  <line x1="352.5" x2="352.5" y1="60" y2="240" stroke="#cbd5e1" />
+  <text x="352.5" y="53" text-anchor="middle">25</text>
+  <line x1="465.0" x2="465.0" y1="60" y2="240" stroke="#cbd5e1" />
+  <text x="465.0" y="53" text-anchor="middle">50</text>
+  <line x1="577.5" x2="577.5" y1="60" y2="240" stroke="#cbd5e1" />
+  <text x="577.5" y="53" text-anchor="middle">75</text>
+  <line x1="690.0" x2="690.0" y1="60" y2="240" stroke="#cbd5e1" />
+  <text x="690.0" y="53" text-anchor="middle">100</text>
+  <g data-code="A">
+    <text x="20" y="87">해솔시</text>
+    <rect x="240" y="73" width="225.000" height="18" fill="#21698c" />
+    <text x="716" y="87">50.00%</text>
+  </g>
+  <g data-code="B">
+    <text x="20" y="129">온빛시</text>
+    <rect x="240" y="115" width="225.000" height="18" fill="#21698c" />
+    <text x="716" y="129">50.00%</text>
+  </g>
+  <g data-code="C">
+    <text x="20" y="171">달샘시</text>
+    <circle cx="240" cy="166" r="5" fill="#21698c" />
+    <text x="716" y="171">0.00%</text>
+  </g>
+  <g data-code="D">
+    <text x="20" y="213">가람시</text>
+    <text x="716" y="213">산출 불가</text>
+  </g>
+</svg>

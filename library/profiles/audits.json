@@ -1,0 +1,7 @@
+{
+  "description": "연구 근거 검토와 코드·파일 정리 검토를 함께 맡는 프로젝트용. research-review는 research와 동일하므로 research를 함께 설치할 필요는 없다. 설치만으로 전체 감사·수정·삭제를 시작하지 않는다.",
+  "skills": [
+    "minstar-research-review",
+    "minstar-code-review"
+  ]
+}

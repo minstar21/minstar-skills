@@ -1,0 +1,70 @@
+# Minstar Skills
+
+[English](README.en.md) · [다운로드](https://github.com/minstar21/minstar-skills/releases/latest) · [일반 문의](https://github.com/minstar21/minstar-skills/issues) · [보안 제보](SECURITY.md)
+
+**연구·행정·데이터 업무를 AI에게 맡길 때 필요한 작업 지침 11개입니다.** 원자료를 확인하고, 수치와 해석을 검토하고, 독자가 이해할 수 있는 결과물을 작성하도록 안내합니다. 필요한 지침만 현재 프로젝트에서 사용합니다.
+
+## 바로 시작
+
+1. [공개 배포 ZIP](https://github.com/minstar21/minstar-skills/releases/latest)에서 `minstar-skills-public.zip`을 받아 압축을 풉니다. 또는 이 저장소를 내려받습니다.
+2. 아래 목록에서 현재 업무에 필요한 스킬 하나를 엽니다. 이미 목적과 자료가 있으면 예제 실습을 거치지 않습니다.
+3. AI에게 다음과 같이 요청합니다. 대괄호는 실제 경로와 목적에 맞게 바꿉니다.
+
+> 작업 폴더는 [프로젝트 경로]입니다. [Minstar 폴더]/library/skills/[선택한 스킬]/SKILL.md를 읽고, [자료]로 [목적]에 맞는 [결과 파일]을 작성하세요. 원자료와 정상 문장은 보존하고, 자료에 없는 값·담당자·기한은 만들지 마세요. 요청한 결과물과 짧은 검증 범위만 남기세요. 다른 프로젝트는 변경하지 마세요.
+
+스킬을 직접 읽는 방식은 현재 대화에서 바로 쓸 수 있습니다. 다음 대화에서도 프로젝트에 두려면 아래 설치를 사용합니다. 설치가 모델의 자동 선택을 보장하지 않으므로, 첫 작업에서는 선택한 본문을 읽도록 요청하세요.
+
+## 프로젝트 설치
+
+**아래 명령은 압축을 푼 폴더의 `library` 안에서 실행합니다.** Python 도구는 Windows x64·Python 3.12.12에서 확인했습니다. 별도 Python 패키지나 유료 API가 필요하지 않으며, AI 호스트 이용 비용은 각 서비스 정책을 따릅니다.
+
+예: 연구자료 검토를 위해 `minstar-research-review` 하나를 설치합니다. `PROJECT_PATH`를 실제 프로젝트 폴더로 바꿉니다.
+
+```text
+python -X utf8 -B scripts/manage.py install --skills minstar-research-review --runtime codex --project "PROJECT_PATH"
+```
+
+출력의 대상 폴더·변경 목록을 확인한 뒤 같은 명령 끝에 `--apply`를 붙입니다. 오류가 나면 중단합니다. 성공하면 출력의 `read_after_install` 경로를 AI가 읽고 원래 과제를 이어가게 하세요.
+
+| 호스트 | 설치 옵션 | 프로젝트 경로 |
+|---|---|---|
+| Codex | `--runtime codex` | `.agents/skills` |
+| Gemini | `--runtime gemini` | `.agents/skills` |
+| Claude Code | `--runtime claude` | `.claude/skills` |
+
+Gemini·Claude는 파일 배치 호환 범위이며 실제 CLI 효과는 미측정입니다. 프로젝트 폴더 안에서만 접근하도록 제한된 작업은 첫 미리보기부터 `--home "PROJECT_PATH/TASK_HOME"`을 붙여 사용자 홈의 기존 스킬 대조를 피합니다. 파일 접근 권한은 사용하는 호스트에서 별도로 설정합니다. 일반 작업에서 전역 설치·다른 프로젝트 전파를 자동 수행하지 않습니다.
+
+## 업무별 스킬
+
+| 업무 | 스킬 ID |
+|---|---|
+| [요청 정리](library/skills/minstar-clarify-intent/SKILL.md) | `minstar-clarify-intent` |
+| [작업 범위 점검](library/skills/minstar-task-focus/SKILL.md) | `minstar-task-focus` |
+| [결과 설명·인수인계](library/skills/minstar-project-report/SKILL.md) | `minstar-project-report` |
+| [연구 근거 검토](library/skills/minstar-research-review/SKILL.md) | `minstar-research-review` |
+| [데이터 전처리](library/skills/minstar-data-prepare/SKILL.md) | `minstar-data-prepare` |
+| [분석·보고 수치 검산](library/skills/minstar-data-analysis/SKILL.md) | `minstar-data-analysis` |
+| [차트 작성·검토](library/skills/minstar-data-visualization/SKILL.md) | `minstar-data-visualization` |
+| [코드 검토](library/skills/minstar-code-review/SKILL.md) | `minstar-code-review` |
+| [코드 수정](library/skills/minstar-code-edit/SKILL.md) | `minstar-code-edit` |
+| [행정 보고서 작성](library/skills/minstar-admin-report/SKILL.md) | `minstar-admin-report` |
+| [대화 교정 반영](library/skills/minstar-skill-update/SKILL.md) | `minstar-skill-update` |
+
+기존 지침으로 충분한 단순 작업에는 설치를 생략하세요. 연구 검토는 비교·가설·해석, 데이터 분석은 집계·분모, 행정 보고는 기관 서식·후속 업무에 씁니다. 모든 스킬을 한꺼번에 읽을 필요는 없습니다.
+
+## 선택 실습과 검증 기록
+
+수치 검산 도구가 필요하면 [원자료→수정→재검산 실습](snapshot/DEMO.md)을 따라갑니다. 이 공개본의 `library`는 이미 풀려 있으므로 **안쪽 ZIP을 다시 풀지 않고 `library`에서 실습 명령을 실행**합니다. 실습에 쓰는 합성 자료와 기대 종료 코드는 자기 업무의 정답을 대신하지 않습니다. [도구 시작 화면](library/START.html)은 내려받은 파일을 브라우저에서 엽니다.
+
+- 기반 판본: `skills-v0.3.35`, 공개 후보: `snapshot-v0.1.9`.
+- 가림 후 새 환경에서 설치→오류 진단→보고서 사본 수정→재검산을 한 번 확인했습니다. 잘못된 분모 `7건 중 2건`을 원자료의 유효 5건에 맞춰 `5건 중 2건(40.00%)`으로 고친 뒤 통과했습니다.
+- [가림·권리 검토](snapshot/PUBLIC-REVIEW.md), [감사 기록](snapshot/AUDIT.json), [설치·재검산 기록](verification/post-redaction-lifecycle.json)을 보존했습니다.
+- AI 대리 점검 결과와 실제 사람의 업무 개선은 구분합니다. 쉬운 과제 비교에서는 추가 정확도 효과가 관측되지 않았습니다. 보편적인 시간·토큰 절감, 모든 모델의 자동 호출, 모든 보고서 형식 지원은 검증되지 않았습니다.
+
+## 공개본 구성과 문의
+
+`library/`는 검증된 스킬·도구의 원본 파일입니다. `snapshot/`은 과거 가림 처리·평가·승인 전 문서를 그대로 보존한 기록입니다. 그 안과 라이브러리의 기존 문서에 나오는 비공개 상태·미확보 제보 경로·원본 저장소 링크는 당시 기록이며, 현재 공개 상태와 문의 경로는 **이 README와 SECURITY.md**를 따릅니다. 과거 기록의 `false` 값을 사후 변경하지 않았습니다. [해시·공개 변경 범위](PUBLICATION.md)
+
+일반 오류·사용 질문·문서 개선은 [Issues](https://github.com/minstar21/minstar-skills/issues)에 올려 주세요. 인증정보·개인정보·기관 내부자료는 첨부하지 마세요. 보안 취약점은 [비공개 제보 양식](https://github.com/minstar21/minstar-skills/security/advisories/new)을 사용합니다. Actions는 비활성화하며, 원본 저장소와 과거 Git 이력은 비공개로 보존합니다.
+
+[MIT 라이선스](LICENSE) · [외부 자료 고지](NOTICE.md)

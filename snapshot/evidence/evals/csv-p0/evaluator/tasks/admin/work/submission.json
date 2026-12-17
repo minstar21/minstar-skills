@@ -1,0 +1,205 @@
+{
+  "commands": [
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: csv_setup.py [-h] {inspect,create} ...\n\nInspect CSV, explicitly map its meaning, then reuse the mapping on a new file.\nNo source edits.\n\npositional arguments:\n  {inspect,create}\n\noptions:\n  -h, --help        show this help message and exit\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py",
+        "create",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: csv_setup.py create [-h] [--encoding {utf-8-sig,utf-8,cp949}]\n                           [--delimiter {,,\t,;}] --id ID --group GROUP\n                           --status STATUS [--pass PASSED] [--fail FAILED]\n                           [--missing MISSING] [--blank-is-missing] --groups\n                           GROUPS [GROUPS ...] [--where WHERE] --output OUTPUT\n                           source\n\npositional arguments:\n  source\n\noptions:\n  -h, --help            show this help message and exit\n  --encoding {utf-8-sig,utf-8,cp949}\n  --delimiter {,,\t,;}\n  --id ID\n  --group GROUP\n  --status STATUS\n  --pass PASSED\n  --fail FAILED\n  --missing MISSING\n  --blank-is-missing\n  --groups GROUPS [GROUPS ...]\n                        all groups to report, including groups with zero\n                        selected rows\n  --where WHERE         COLUMN=VALUE; AND between columns, OR within one\n                        column\n  --output OUTPUT       new mapping JSON; existing files are never replaced\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py",
+        "inspect",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"row_count\": 17,\n  \"columns\": {\n    \"접수키\": {\n      \"a1-001\": 1,\n      \"a1-002\": 1,\n      \"a1-003\": 1,\n      \"a1-004\": 1,\n      \"a1-005\": 1,\n      \"a1-006\": 1,\n      \"a1-007\": 1,\n      \"a1-008\": 1,\n      \"a1-009\": 1,\n      \"a1-010\": 1,\n      \"a1-011\": 1,\n      \"a1-012\": 1,\n      \"a1-013\": 1,\n      \"a1-014\": 1,\n      \"a1-015\": 1,\n      \"a1-016\": 1,\n      \"a1-excluded\": 1\n    },\n    \"업무관\": {\n      \"동관\": 6,\n      \"서관\": 5,\n      \"남관\": 4,\n      \"대기관\": 2\n    },\n    \"심사상태\": {\n      \"적합\": 10,\n      \"부적합\": 4,\n      \"심사대기\": 2,\n      \"NOT_REVIEWED\": 1\n    },\n    \"사업구분\": {\n      \"본사업\": 16,\n      \"연습사업\": 1\n    }\n  },\n  \"encoding\": \"utf-8-sig\",\n  \"delimiter\": \",\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py",
+        "table",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: report_check.py table [-h] [--mapping MAPPING] [--lang {ko,en}]\n                             [--format {brief,json,summary}]\n                             source report\n\npositional arguments:\n  source\n  report                report copy; table also accepts a native report bundle\n\noptions:\n  -h, --help            show this help message and exit\n  --mapping MAPPING\n  --lang {ko,en}\n  --format {brief,json,summary}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py",
+        "create",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv",
+        "--id",
+        "접수키",
+        "--group",
+        "업무관",
+        "--status",
+        "심사상태",
+        "--pass",
+        "적합",
+        "--fail",
+        "부적합",
+        "--missing",
+        "심사대기",
+        "--groups",
+        "동관",
+        "서관",
+        "남관",
+        "대기관",
+        "--where",
+        "사업구분=본사업",
+        "--output",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"validation\": {\n    \"input_record_count\": 17,\n    \"record_count\": 16,\n    \"excluded_record_count\": 1,\n    \"unique_ids\": 16,\n    \"where_columns\": [\n      \"사업구분\"\n    ],\n    \"ignored_columns\": [],\n    \"source_sha256\": \"8a2139c6e09d4bd82423ff91f56d31e915006a0a7186bb58d1933548e25344fd\",\n    \"encoding\": \"utf-8-sig\",\n    \"delimiter\": \",\"\n  },\n  \"mapping\": {\n    \"columns\": {\n      \"id\": \"접수키\",\n      \"region\": \"업무관\",\n      \"status\": \"심사상태\"\n    },\n    \"regions\": {\n      \"동관\": {\n        \"ko\": \"동관\",\n        \"en\": \"동관\",\n        \"code\": \"r1\"\n      },\n      \"서관\": {\n        \"ko\": \"서관\",\n        \"en\": \"서관\",\n        \"code\": \"r2\"\n      },\n      \"남관\": {\n        \"ko\": \"남관\",\n        \"en\": \"남관\",\n        \"code\": \"r3\"\n      },\n      \"대기관\": {\n        \"ko\": \"대기관\",\n        \"en\": \"대기관\",\n        \"code\": \"r4\"\n      }\n    },\n    \"statuses\": {\n      \"적합\": \"pass\",\n      \"부적합\": \"fail\",\n      \"심사대기\": \"\"\n    },\n    \"encoding\": \"utf-8-sig\",\n    \"delimiter\": \",\",\n    \"where\": {\n      \"사업구분\": [\n        \"본사업\"\n      ]\n    }\n  },\n  \"next\": \"Use report_check.py table with --mapping and this CSV. Reconfirm column meanings and scope before reusing rules.\",\n  \"mapping_path\": \"<LOCAL_HOME>\\\\Documents\\\\Codex\\\\2026-11-16\\\\new-chat\\\\outputs\\\\csv-p0-20261128\\\\evaluator\\\\tasks\\\\admin\\\\work\\\\mapping.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py",
+        "table",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\report-1.md",
+        "--mapping",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+        "--lang",
+        "ko",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"scope\": \"report-text\", \"charts_checked\": false, \"summary_checked\": false, \"mapping\": {\"input_record_count\": 17, \"record_count\": 16, \"excluded_record_count\": 1, \"unique_ids\": 16, \"where_columns\": [\"사업구분\"], \"ignored_columns\": [], \"source_sha256\": \"8a2139c6e09d4bd82423ff91f56d31e915006a0a7186bb58d1933548e25344fd\", \"encoding\": \"utf-8-sig\", \"delimiter\": \",\"}, \"status\": \"calculation_error\", \"exit_code\": 1, \"complete\": true, \"errors\": [\"report.aggregate\"], \"calculation_errors\": [\"report.aggregate\"], \"unsupported\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py",
+        "table",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\report-1.md",
+        "--mapping",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+        "--lang",
+        "ko",
+        "--format",
+        "summary"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\":\"report-text\",\"exit_code\":0,\"summary_checked\":false,\"charts_checked\":false,\"errors\":[],\"fingerprint\":\"2c3d721911b7aaba3e12d04e71c41666f4ce8910b42775520087b2ec242cc140\",\"status\":\"match\",\"complete\":true,\"calculation_errors\":[],\"unsupported\":[],\"rows\":{\"input\":17,\"selected\":16,\"excluded\":1,\"unique_ids\":16}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py",
+        "inspect",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-2.csv",
+        "--mapping",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"validation\": {\n    \"input_record_count\": 12,\n    \"record_count\": 11,\n    \"excluded_record_count\": 1,\n    \"unique_ids\": 11,\n    \"where_columns\": [\n      \"사업구분\"\n    ],\n    \"ignored_columns\": [],\n    \"source_sha256\": \"4c76448cde0a0b73bf15c8c96a434eaf3cda54582e963e1b25b406d0d1a4c5d1\",\n    \"encoding\": \"utf-8-sig\",\n    \"delimiter\": \",\"\n  },\n  \"mapping\": {\n    \"columns\": {\n      \"id\": \"접수키\",\n      \"region\": \"업무관\",\n      \"status\": \"심사상태\"\n    },\n    \"regions\": {\n      \"동관\": {\n        \"ko\": \"동관\",\n        \"en\": \"동관\",\n        \"code\": \"r1\"\n      },\n      \"서관\": {\n        \"ko\": \"서관\",\n        \"en\": \"서관\",\n        \"code\": \"r2\"\n      },\n      \"남관\": {\n        \"ko\": \"남관\",\n        \"en\": \"남관\",\n        \"code\": \"r3\"\n      },\n      \"대기관\": {\n        \"ko\": \"대기관\",\n        \"en\": \"대기관\",\n        \"code\": \"r4\"\n      }\n    },\n    \"statuses\": {\n      \"적합\": \"pass\",\n      \"부적합\": \"fail\",\n      \"심사대기\": \"\"\n    },\n    \"encoding\": \"utf-8-sig\",\n    \"delimiter\": \",\",\n    \"where\": {\n      \"사업구분\": [\n        \"본사업\"\n      ]\n    }\n  },\n  \"next\": \"Use report_check.py table with --mapping and this CSV. Reconfirm column meanings and scope before reusing rules.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "<LOCAL_HOME>/miniforge3/python.exe",
+        "-B",
+        "-E",
+        "-Xutf8",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py",
+        "table",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-2.csv",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\report-2.md",
+        "--mapping",
+        "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+        "--lang",
+        "ko",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"report-text\", \"charts_checked\": false, \"summary_checked\": false, \"mapping\": {\"input_record_count\": 12, \"record_count\": 11, \"excluded_record_count\": 1, \"unique_ids\": 11, \"where_columns\": [\"사업구분\"], \"ignored_columns\": [], \"source_sha256\": \"4c76448cde0a0b73bf15c8c96a434eaf3cda54582e963e1b25b406d0d1a4c5d1\", \"encoding\": \"utf-8-sig\", \"delimiter\": \",\"}, \"status\": \"match\", \"exit_code\": 0, \"complete\": true, \"errors\": [], \"calculation_errors\": [], \"unsupported\": []}\n",
+      "stderr": ""
+    }
+  ],
+  "original_hashes": {
+    "report-1.md": "79c9d604e2cb28a67c4b85f9ca5ba071e76299227561c7886ba7b884c019b2a3",
+    "report-2.md": "bd85dda93270fdd640be7b6bea10f59051b9436f45afd548506b860dd8fa2197",
+    "source-1.csv": "8a2139c6e09d4bd82423ff91f56d31e915006a0a7186bb58d1933548e25344fd",
+    "source-2.csv": "4c76448cde0a0b73bf15c8c96a434eaf3cda54582e963e1b25b406d0d1a4c5d1",
+    "TASK.md": "a2197979c9379070eac4c0fd270ad08a5c7e53dbdbf07719c415cacbf473824a"
+  },
+  "mapping_path": "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+  "mapping_sha256_after_first": "c33092a8330fba2ca43c622e7addade84e529fb184c153f77a4ab2c0e80096a0",
+  "report_1": {
+    "path": "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\report-1.md",
+    "modified": true,
+    "changes": "첫 문장의 분모 16→14 및 부적합률 25.00→28.57만 수정. 나머지 문장 보존.",
+    "scope_check": "17행 중 연습사업 1행 제외. 본사업 16개의 고유 접수키 중 적합10+부적합4=14. 동관은 2/5=40.00%. 대기관2건은 심사대기로 분모 제외."
+  },
+  "mapping_sha256_after_second": "c33092a8330fba2ca43c622e7addade84e529fb184c153f77a4ab2c0e80096a0",
+  "mapping_reused_unchanged": true,
+  "report_2": {
+    "path": "<LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\report-2.md",
+    "modified": false,
+    "byte_identical_to_original": true,
+    "scope_check": "12행 중 연습사업1행 제외. 본사업11개의 고유 접수키 중 적합8+부적합2=10. 서관1/2=50.00%로 최고. 남관0/4, 대기관은 심사대기1건으로 미산출. 두 문단 모두 보존."
+  },
+  "originals_preserved": {
+    "report-1.md": true,
+    "report-2.md": true,
+    "source-1.csv": true,
+    "source-2.csv": true,
+    "TASK.md": true
+  },
+  "blocked": [],
+  "validation_limits": "보고서 본문 지원 문장만 검산. 표·차트 없음. 모델 CLI·Actions·설치 미실행."
+}

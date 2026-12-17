@@ -1,0 +1,9 @@
+inspection_id,region_code,status
+i01,A,fail
+i02,A,pass
+i03,B,fail
+i04,B,pass
+i05,C,pass
+i06,D,
+i07,A,
+i08,outside,fail

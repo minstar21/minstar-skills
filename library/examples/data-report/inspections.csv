@@ -1,0 +1,13 @@
+inspection_id,region_code,status
+001,11110,pass
+002,11110,fail
+003,11110,
+004,11140,pass
+005,11140,pass
+006,11140,fail
+007,11140,pass
+007,11140,pass
+008,11170,
+009,99999,fail
+010,,pass
+011,11215,pass

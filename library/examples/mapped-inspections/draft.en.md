@@ -1,0 +1,1 @@
+Across the listed regions, 2 of 7 valid inspections (28.57%) failed. East and West had the highest observed rate (50.00%). South recorded 0.00%. Pending had no valid inspections, so their rates are unavailable.

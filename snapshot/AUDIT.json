@@ -1,0 +1,68 @@
+{
+  "scope": "selected 0.3.35 library and separate public candidate, not full Git history",
+  "library_version": "skills-v0.3.35",
+  "library_sha256": "d02c79b4190480eba50eb64930615061a9195a54d702aed3770e6b3ae7818786",
+  "library_source_commit": "6c5915df2a84e80976a8dc8fdc7043acd98f4e32",
+  "library_unchanged": true,
+  "privacy_redactions": {
+    "changed_members": 224,
+    "local_root_replacements": 7633,
+    "contact_replacements": 0
+  },
+  "historical_evidence_byte_identical_to_018": 18,
+  "license_notices": {
+    "minstar_MIT_matches": 11,
+    "fixed_upstream_matches": [
+      {
+        "path": "skills/minstar-data-visualization/scripts/LICENSE-upstream.txt",
+        "fixed_upstream_text_matches": true,
+        "payload_sha256": "95346b360a2a8e462e07d4766e886a648ef6a49e952002ebb4fd9cc105e00552"
+      },
+      {
+        "path": "evals/tabular-work/LICENSE-kosis.txt",
+        "fixed_upstream_text_matches": true,
+        "payload_sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"
+      }
+    ],
+    "original_notices_preserved": true
+  },
+  "pdf": {
+    "metadata_privacy_candidates": [],
+    "author_metadata_present": false,
+    "text_extracted": true,
+    "fonts": [
+      {
+        "font": "AAAAAA+MalgunGothicBold",
+        "embedded": true,
+        "subset": true,
+        "os2_fsType": 8
+      },
+      {
+        "font": "BAAAAA+MalgunGothic",
+        "embedded": true,
+        "subset": true,
+        "os2_fsType": 8
+      }
+    ],
+    "javascript_or_embedded_file_markers": false,
+    "image_objects": 0,
+    "metadata_values_published": false,
+    "pdf_sha256": "9519bec2d2f9717d8e52880dd38cce997c5e517c3443f8aeb6344ed405166dcd"
+  },
+  "known_secret_scanner": {
+    "name": "Gitleaks",
+    "version": "8.30.1",
+    "detections": 0,
+    "redact_percent": 100,
+    "archive_depth": 4,
+    "decode_depth": 5
+  },
+  "git_history_included": false,
+  "public_release_approved": false,
+  "security_contact_ready": false,
+  "limits": [
+    "pattern and PDF metadata/text checks, not proof of absence of all free-form personal data",
+    "no new model, benchmark or full-history audit",
+    "separate final artifact scan is in release verification"
+  ]
+}

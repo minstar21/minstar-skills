@@ -1,0 +1,6 @@
+{
+  "description": "기관 서식·기획·회의·실적 보고와 결재 상태를 다루는 프로젝트용. 일반 개발 결과 설명은 core의 project-report로 구분한다.",
+  "skills": [
+    "minstar-admin-report"
+  ]
+}

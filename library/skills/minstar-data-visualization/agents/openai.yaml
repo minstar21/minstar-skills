@@ -1,0 +1,4 @@
+interface:
+  display_name: "차트 작성·검토"
+  short_description: "비교 목적에 맞는 차트를 작성하고 축·단위·라벨을 검토합니다."
+  default_prompt: "$minstar-data-visualization을 사용해 이 작업을 수행하세요."

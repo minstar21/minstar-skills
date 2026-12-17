@@ -1,0 +1,17 @@
+﻿specimen_key,site,qc_outcome,cohort
+r2-001,Cedar,accepted,holdout
+r2-002,Cedar,accepted,holdout
+r2-003,Cedar,accepted,holdout
+r2-004,Cedar,accepted,holdout
+r2-005,Cedar,rejected,holdout
+r2-006,Maple,accepted,holdout
+r2-007,Maple,accepted,holdout
+r2-008,Maple,rejected,holdout
+r2-009,Maple,rejected,holdout
+r2-010,Pine,accepted,holdout
+r2-011,Pine,accepted,holdout
+r2-012,Pine,accepted,holdout
+r2-013,Birch,pending,holdout
+r2-014,Birch,pending,holdout
+r2-015,Birch,pending,holdout
+r2-excluded,Cedar,NOT_REVIEWED,training

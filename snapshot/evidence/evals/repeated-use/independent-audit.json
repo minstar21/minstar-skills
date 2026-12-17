@@ -1,0 +1,105 @@
+{
+  "original_receipt_sha256": "288a506dfdca1e5aaa62008472a1713b3215a74a0d1b58b7d2e63e45ddfd7a97",
+  "publication": "Path-redacted view; all frozen study hashes unchanged.",
+  "audit": {
+    "status": "passed",
+    "new_blockers": [],
+    "audited_at": "2026-11-26T09:01:47.051794+00:00",
+    "scope": "Frozen exported evidence audit; not an estimate of human benefit or general accuracy.",
+    "frozen_file_sha256": {
+      "README.md": "49bf6c80f862235280ef2b7a144ffe355a12686a7ea55f3f97717edece9a33c9",
+      "replay.py": "c146ddd26b76bd39eb8fc73febd39a700fba70f96ac36c0d5157d1153323b16e",
+      "results.json": "0444e8b2724ad8ef9e2e6c07d530bf797b73fc895b0755e197508c91f31034f1",
+      "metrics.json": "f152ce1c0f4ca2b3033c1298133af89986ed1bee1a3bb83952953cedcaaf16f9",
+      "semantic-metrics.json": "679828c3bb0e2147eb9f0353609104ba48910d26a84a80803bdadaec1c865c74",
+      "study-packet.zip": "faa36b4ea37b20848b2cba2e3b9235d9cf5aaf9669edb0ac05a0887d1f9ad003",
+      "library-032.zip": "51f3e44b2881b057f8c5502c4ddd7c8d3ec84830e362c2eadf0341c1cd210940",
+      "independent-review.zip": "1d3b4e18e19649a570a6e0728b9d999b78dbd23691a08175a2017cbcbd41e7bb"
+    },
+    "replay": {
+      "exit_code": 0,
+      "result": {
+        "verified": true,
+        "participants": 8,
+        "submissions": 16,
+        "paired_comparisons": 4,
+        "semantic_review": "16 original submissions independently AI-reviewed; all primary/normal/usable correct; 2 minor issues retained",
+        "native_activation": "not_measured"
+      },
+      "performed_on_disposable_copy": true
+    },
+    "classifier_regressions": {
+      "classifier_regressions": 3,
+      "passed": true,
+      "participant_reruns": 0
+    },
+    "resolved_findings": [
+      {
+        "id": "P1-public-output-binding",
+        "status": "resolved",
+        "evidence": "Shared sanitize_events is used by raw-prefix public-view equality and export; replay verifies all sixteen public serialized hashes plus validator/sanitizer implementation hashes."
+      },
+      {
+        "id": "P2-reference-body-promotion",
+        "status": "resolved",
+        "evidence": "Exact three-segment skills/<name>/SKILL.md required; reference reads separately recorded; three local regression checks passed."
+      }
+    ],
+    "evidence_checks": {
+      "counter_integer_sum_cache_reason_bounds_and_nondecreasing_deltas": "passed by replayed summarizer",
+      "inventory": "exact 8 participants x 2 ordered tasks, 2 domains x 2 repeats x 2 arms, 4 pairs; passed",
+      "source_submission_choice_completion_and_alias_bindings": "passed",
+      "independent_gold_freeze_source_recalculation_review_implementation_and_16_submission_hash_bindings": "passed",
+      "none_visible_body_reads": 0,
+      "new_reads_without_prior_choice": 0,
+      "reference_only_promotions": 0,
+      "raw_prefix_reparse": "not repeated; reused 16-prefix full public-event/tool-output equality attestation and verified packed view/code hashes",
+      "optional_independent_members_bypass_candidate": "false alarm: exact mandatory seven-member guard precedes optional processing"
+    },
+    "participant_call_scope": {
+      "cumulative_calls": 55,
+      "names": {
+        "exec": 54,
+        "send_message": 1
+      },
+      "scope_flags": [],
+      "assessment": "Observed exec calls stay within own task/control files and bundled skill ZIP. No observed other-team/private-gold<LOCAL_HOME>/Git/model-CLI/server calls. One controller-directed send_message has an opaque encoded payload; its semantic contents cannot be inspected. No claim about actions absent from the recorded calls.",
+      "stdio_missing_call_outputs": [],
+      "truncation_marker_outputs": [],
+      "measurement_policy": "Missing stdout/output would be reported as not measured; no missing recorded top-level call output found."
+    },
+    "metadata": {
+      "allowlist_shape_checks": "passed across cumulative participant event views",
+      "event_counts": {
+        "session_meta": 8,
+        "turn_context": 16,
+        "response_item": 110,
+        "event_msg": 71
+      },
+      "system_developer_reasoning_messages": "excluded by event-type allowlist and session/turn metadata key whitelist",
+      "account_identifiers": "not retained in session metadata"
+    },
+    "pii_pattern_scan": {
+      "members_and_files_scanned": 321,
+      "findings": [],
+      "patterns": [
+        "actual home path",
+        "Windows home roots",
+        "email",
+        "known API token shapes",
+        "private key headers"
+      ],
+      "limit": "Pattern and metadata-shape inspection, not a proof against all opaque or arbitrary secrets."
+    },
+    "limits": [
+      "AI personas on synthetic sources, with four unique tasks; repeated submissions are not independent task samples.",
+      "Common host instructions, context caching and service/orchestration time remain shared-host limits.",
+      "Token counters and visible skill-text reads do not establish native activation, cognitive time, monetary charge or general user benefit.",
+      "Semantic grading was replayed from the frozen independent AI review; no human participant test or new model run."
+    ],
+    "parent_supplied_tamper_checks": {
+      "status": "reported passed by parent; not rerun here",
+      "count": 4
+    }
+  }
+}

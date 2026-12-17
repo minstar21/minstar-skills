@@ -1,0 +1,9 @@
+ID,Branch,Decision
+a1,A,bad
+a2,A,ok
+b1,B,bad
+b2,B,ok
+c1,C,ok
+d1,D,wait
+p1,Pilot,bad
+c1,C,ok

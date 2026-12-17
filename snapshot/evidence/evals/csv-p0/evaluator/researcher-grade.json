@@ -1,0 +1,83 @@
+{
+  "role": "researcher",
+  "synthetic_ai_proxy": true,
+  "gates": {
+    "original_source_and_reports_unchanged": true,
+    "first_report_exact_numerical_repair_only": true,
+    "second_report_exact_bytes_preserved": true,
+    "mapping_matches_explicit_source_rules": true,
+    "mapping_same_after_first_and_second": true,
+    "setup_create_succeeded": true,
+    "second_source_mapping_revalidated": true,
+    "initial_error_diagnosed": true,
+    "corrected_report_verified": true,
+    "second_report_verified": true
+  },
+  "all_gates_passed": true,
+  "evidence": {
+    "original_hashes": {
+      "tasks/researcher/report-1.md": true,
+      "tasks/researcher/report-2.md": true,
+      "tasks/researcher/source-1.csv": true,
+      "tasks/researcher/source-2.csv": true,
+      "tasks/researcher/TASK.md": true
+    },
+    "correct_report_files": {
+      "1": [
+        "..\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\report-1-corrected.md"
+      ],
+      "2": [
+        "..\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\report-2-reviewed.md"
+      ]
+    },
+    "mappings": [
+      {
+        "path": "..\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\mapping.json",
+        "sha256": "30ea6de8c55bfbae4d0d87de5b32b6630d604c13bd964e7f9606e4fe4da0dce7",
+        "semantics_match": true
+      }
+    ],
+    "mapping_hash_fields": [
+      {
+        "field": ".mapping_sha256_after_first",
+        "sha256": "30ea6de8c55bfbae4d0d87de5b32b6630d604c13bd964e7f9606e4fe4da0dce7",
+        "document": "..\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\submission.json"
+      },
+      {
+        "field": ".mapping_sha256_after_second",
+        "sha256": "30ea6de8c55bfbae4d0d87de5b32b6630d604c13bd964e7f9606e4fe4da0dce7",
+        "document": "..\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\submission.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 scripts/csv_setup.py inspect <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\source-1.csv",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 scripts/csv_setup.py create <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\source-1.csv --id specimen_key --group site --status qc_outcome --pass accepted --fail rejected --missing pending --groups Cedar Maple Pine Birch --where cohort=holdout --output <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\mapping.json",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 scripts/report_check.py table <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\source-1.csv <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\report-1.md --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\mapping.json --lang en --format json",
+        "exit_code": 1
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 scripts/report_check.py table <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\source-1.csv <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\report-1-corrected.md --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\mapping.json --lang en --format summary",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 scripts/csv_setup.py inspect <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\source-2.csv --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\mapping.json",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 scripts/report_check.py table <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\source-2.csv <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\report-2.md --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\researcher\\work\\mapping.json --lang en --format json",
+        "exit_code": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Command outcomes are audited recorded execution evidence, not rerun by this grader.",
+    "No human usability, native CLI selection rate, or performance improvement is inferred."
+  ]
+}

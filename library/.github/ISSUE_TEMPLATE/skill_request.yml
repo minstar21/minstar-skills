@@ -1,0 +1,29 @@
+name: Skill request / 절차 제안
+description: 기존 스킬에서 빠진 반복 작업과 필요한 절차를 제안합니다.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        원자료·기관 내부문서·개인정보·인증정보·대화 전문을 첨부하지 마세요. 합성 예로 설명하세요.
+        제안이 새 스킬이나 구현 일정으로 확정되지는 않습니다. 기존 스킬의 작은 보완을 우선합니다.
+  - type: textarea
+    id: task
+    attributes:
+      label: Task and missing step / 작업과 빠진 절차
+      description: 누가 어떤 결과를 얻으려는지, 지금 어느 단계가 빠졌는지 적으세요.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Existing skills / 기존 스킬과 비교
+      description: 살펴본 스킬·프로필과 해결되지 않은 점을 적으세요. 아직 사용하지 않았다면 그렇게 적어도 됩니다.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example and limits / 적용 예와 제외 사례
+      description: 비식별 입력·기대 행동과 적용하면 안 되는 상황을 적으세요. 관측 결과와 제안을 구별하세요.
+    validations:
+      required: true

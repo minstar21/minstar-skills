@@ -1,0 +1,8 @@
+{
+  "description": "표 정제·병합, 집계·검산, 수치 차트를 직접 만드는 프로젝트용. 실제 작업에 해당하는 스킬만 호출하며 연구 타당성 검토는 research로 구분한다.",
+  "skills": [
+    "minstar-data-prepare",
+    "minstar-data-analysis",
+    "minstar-data-visualization"
+  ]
+}

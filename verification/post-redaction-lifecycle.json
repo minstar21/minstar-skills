@@ -1,0 +1,164 @@
+{
+  "candidate": "snapshot-v0.1.9",
+  "library": "skills-v0.3.35",
+  "source_commit": "6c5915df2a84e80976a8dc8fdc7043acd98f4e32",
+  "snapshot_sha256": "bed6b7b9e929f1a41e28abc4ee6597c554a060424f9906380968cf01a0a27f24",
+  "inner_library_sha256": "d02c79b4190480eba50eb64930615061a9195a54d702aed3770e6b3ae7818786",
+  "outer_manifest_files": 28,
+  "inner_manifest_files": 197,
+  "public_release_approved": false,
+  "security_contact_ready": false,
+  "Actions": 0,
+  "blocked_CLI_runs": 0,
+  "benchmarks": 0,
+  "lifecycle_runs": 1,
+  "harness_recovery": {
+    "command": "csv_setup.py inspect with undocumented -I",
+    "exit": 1,
+    "error": "ModuleNotFoundError: report_mapping",
+    "change": "removed -I; continued in the same venv with documented command flags",
+    "product_changed": false
+  },
+  "passed": true,
+  "initial_check_exit": 1,
+  "recheck_exit": 0,
+  "independent_source_counts": {
+    "input_rows": 8,
+    "selected_rows": 7,
+    "unique_cases": 6,
+    "valid_cases": 5,
+    "failures": 2,
+    "failure_rate_percent": 40.0
+  },
+  "changed_phrase": {
+    "before": "7건 중 2건(28.57%)",
+    "after": "5건 중 2건(40.00%)"
+  },
+  "report_only_requested_edit": true,
+  "correct_sentences_preserved": true,
+  "source_files_preserved": true,
+  "all_library_manifest_files_preserved": true,
+  "all_outer_manifest_files_preserved": true,
+  "redacted_evidence_copies_preserved": true,
+  "required_notices_preserved": true,
+  "installed_skill_matches": true,
+  "isolated_home_unchanged": true,
+  "dependencies_downloaded": false,
+  "native_model_activation_tested": false,
+  "environment": "fresh offline Windows CPython 3.12.12 venv; standard library; no pip",
+  "commands": [
+    {
+      "args": [
+        "scripts/csv_setup.py",
+        "inspect",
+        "examples/mapped-inspections/raw.csv",
+        "--mapping",
+        "examples/mapped-inspections/mapping.json"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "args": [
+        "scripts/manage.py",
+        "install",
+        "--skills",
+        "minstar-data-analysis",
+        "--runtime",
+        "codex",
+        "--scope",
+        "project",
+        "--project",
+        "FIRST_WORK",
+        "--home",
+        "FIRST_HOME"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "args": [
+        "scripts/manage.py",
+        "install",
+        "--skills",
+        "minstar-data-analysis",
+        "--runtime",
+        "codex",
+        "--scope",
+        "project",
+        "--project",
+        "FIRST_WORK",
+        "--home",
+        "FIRST_HOME",
+        "--apply"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "args": [
+        "scripts/manage.py",
+        "status",
+        "--runtime",
+        "codex",
+        "--scope",
+        "project",
+        "--project",
+        "FIRST_WORK",
+        "--home",
+        "FIRST_HOME"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "args": [
+        "scripts/report_check.py",
+        "table",
+        "examples/mapped-inspections/raw.csv",
+        "FIRST_WORK/report.md",
+        "--mapping",
+        "examples/mapped-inspections/mapping.json",
+        "--lang",
+        "ko"
+      ],
+      "exit": 1,
+      "expected": 1
+    },
+    {
+      "args": [
+        "scripts/report_check.py",
+        "table",
+        "examples/mapped-inspections/raw.csv",
+        "FIRST_WORK/report.md",
+        "--mapping",
+        "examples/mapped-inspections/mapping.json",
+        "--lang",
+        "ko"
+      ],
+      "exit": 0,
+      "expected": 0
+    }
+  ],
+  "initial_diagnostic": "[범위] 입력 8행 · 선택 7행 · 제외 1행 · 고유 ID 6개\n[범위] 보고문 검산 · 집계표·차트 미검사\n[계산 오류]\nreport.md [report.aggregate] 부적합 건수의 합을 유효 판정 건수의 합으로 나누어 본문의 분모와 비율을 확인하세요.\n  기준표에 속한 전체 지역의 부적합률은 유효 판정 5건 중 2건(40.00%)이다.\n",
+  "final_diagnostic": "[범위] 입력 8행 · 선택 7행 · 제외 1행 · 고유 ID 6개\n[범위] 보고문 검산 · 집계표·차트 미검사\n[]\n[다음 단계] 확인한 보고서를 그대로 제출하고 근거는 제출 기록에 적으세요.\n",
+  "report_sha256": "c5c2ae981a73a120e967c6e501a64d43e513a20af6204f894dde64f3b2b507a9",
+  "completion_scope": {
+    "complete": [
+      "trusted artifact and inner hashes",
+      "project-only skill preview/apply/status/body read",
+      "CSV inspection and one report correction/recheck",
+      "sources, evidence, notices and correct sentences preserved"
+    ],
+    "not_tested": [
+      "native model CLI activation",
+      "charts or unsupported report semantics",
+      "human usability",
+      "new OS or model coverage"
+    ],
+    "public_blockers": [
+      "real private security reporting route",
+      "owner public-release approval"
+    ]
+  }
+}

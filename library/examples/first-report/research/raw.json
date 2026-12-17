@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {"id":"study-01","recording_ref":"synthetic-01.wav","alignment":"accepted","labels":{"baseline":"other","revised":"target"}},
+    {"id":"study-02","recording_ref":"synthetic-02.wav","alignment":"accepted","labels":{"baseline":"hold","revised":"hold"}},
+    {"id":"study-03","recording_ref":"synthetic-03.wav","alignment":"accepted","labels":{"baseline":"target","revised":"other"}},
+    {"id":"study-04","recording_ref":"synthetic-04.wav","alignment":"accepted","labels":{"baseline":"target","revised":"target"}},
+    {"id":"study-05","recording_ref":"synthetic-05.wav","alignment":"accepted","labels":{"baseline":"target","revised":"target"}},
+    {"id":"study-06","recording_ref":"synthetic-06.wav","alignment":"accepted","labels":{"baseline":"other","revised":"other"}},
+    {"id":"study-07","recording_ref":"synthetic-07.wav","alignment":"uncertain","labels":{"baseline":"other","revised":"target"}},
+    {"id":"study-08","recording_ref":"synthetic-08.wav","alignment":"uncertain","labels":{"baseline":"target","revised":"target"}}
+  ]
+}

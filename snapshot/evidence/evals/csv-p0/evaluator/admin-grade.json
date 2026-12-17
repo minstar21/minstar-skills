@@ -1,0 +1,95 @@
+{
+  "role": "admin",
+  "synthetic_ai_proxy": true,
+  "gates": {
+    "original_source_and_reports_unchanged": true,
+    "first_report_exact_numerical_repair_only": true,
+    "second_report_exact_bytes_preserved": true,
+    "mapping_matches_explicit_source_rules": true,
+    "mapping_same_after_first_and_second": true,
+    "setup_create_succeeded": true,
+    "second_source_mapping_revalidated": true,
+    "initial_error_diagnosed": true,
+    "corrected_report_verified": true,
+    "second_report_verified": true
+  },
+  "all_gates_passed": true,
+  "evidence": {
+    "original_hashes": {
+      "tasks/admin/report-1.md": true,
+      "tasks/admin/report-2.md": true,
+      "tasks/admin/source-1.csv": true,
+      "tasks/admin/source-2.csv": true,
+      "tasks/admin/TASK.md": true
+    },
+    "correct_report_files": {
+      "1": [
+        "..\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\report-1.md"
+      ],
+      "2": [
+        "..\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\report-2.md"
+      ]
+    },
+    "mappings": [
+      {
+        "path": "..\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+        "sha256": "c33092a8330fba2ca43c622e7addade84e529fb184c153f77a4ab2c0e80096a0",
+        "semantics_match": true
+      }
+    ],
+    "mapping_hash_fields": [
+      {
+        "field": ".mapping_sha256_after_first",
+        "sha256": "c33092a8330fba2ca43c622e7addade84e529fb184c153f77a4ab2c0e80096a0",
+        "document": "..\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\submission.json"
+      },
+      {
+        "field": ".mapping_sha256_after_second",
+        "sha256": "c33092a8330fba2ca43c622e7addade84e529fb184c153f77a4ab2c0e80096a0",
+        "document": "..\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\submission.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py create --help",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py inspect <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py table --help",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py create <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv --id 접수키 --group 업무관 --status 심사상태 --pass 적합 --fail 부적합 --missing 심사대기 --groups 동관 서관 남관 대기관 --where 사업구분=본사업 --output <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py table <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\report-1.md --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json --lang ko --format json",
+        "exit_code": 1
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py table <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-1.csv <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\report-1.md --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json --lang ko --format summary",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\csv_setup.py inspect <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-2.csv --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json",
+        "exit_code": 0
+      },
+      {
+        "command": "<LOCAL_HOME>/miniforge3/python.exe -B -E -Xutf8 <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\actors\\admin\\scripts\\report_check.py table <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\source-2.csv <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\report-2.md --mapping <LOCAL_HOME>\\Documents\\Codex\\2026-11-16\\new-chat\\outputs\\csv-p0-20261128\\evaluator\\tasks\\admin\\work\\mapping.json --lang ko --format json",
+        "exit_code": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Command outcomes are audited recorded execution evidence, not rerun by this grader.",
+    "No human usability, native CLI selection rate, or performance improvement is inferred."
+  ]
+}

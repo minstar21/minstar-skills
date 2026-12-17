@@ -1,0 +1,7 @@
+region_code,region,inspections,valid,failed,failure_pct
+11110,Jongno,3,2,1,50.00
+11140,Jung,4,4,1,25.00
+11170,Yongsan,1,0,0,
+11200,Seongdong,0,0,0,
+11215,Gwangjin,1,1,0,0.00
+,Overall,9,7,2,28.57

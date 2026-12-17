@@ -1,0 +1,4 @@
+interface:
+  display_name: "코드 검토·정리"
+  short_description: "코드 결함·과한 구조와 불필요한 파일의 정리 후보를 검토합니다."
+  default_prompt: "$minstar-code-review을 사용해 이 작업을 수행하세요."

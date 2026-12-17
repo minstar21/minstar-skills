@@ -1,0 +1,4 @@
+interface:
+  display_name: "연구 근거 검토"
+  short_description: "원문 근거·비교 설계·재현 조건을 대조해 연구 주장을 검토합니다."
+  default_prompt: "$minstar-research-review을 사용해 이 작업을 수행하세요."

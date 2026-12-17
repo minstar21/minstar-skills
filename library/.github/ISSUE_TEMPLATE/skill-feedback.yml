@@ -1,0 +1,22 @@
+name: Skill feedback
+description: 실제 사용에서 관측한 실패·불필요한 발동·개선 제안
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: 비식별 요청과 기대 행동
+      description: 개인정보·기관 원문·토큰을 넣지 마세요.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 실제 관측과 근거
+      description: 스킬 버전, 런타임, 재현 조건, 확인한 결과와 미확인을 구분하세요.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 필요한 적용 범위와 대조 사례
+      description: 이 규칙이 적용되면 안 되는 상황도 있으면 적어주세요.

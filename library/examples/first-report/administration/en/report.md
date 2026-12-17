@@ -1,0 +1,1 @@
+Across the listed regions, 2 of 8 valid inspections (25.00%) failed. Haesol had the highest observed rate (50.00%). Dalsaem recorded 0.00%. Garam had no valid inspections, so their rates are unavailable.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "요청 정리"
+  short_description: "해석에 따라 결과가 달라지는 요청의 목표와 조건을 정리합니다."
+  default_prompt: "$minstar-clarify-intent을 사용해 이 작업을 수행하세요."

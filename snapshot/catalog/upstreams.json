@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-25",
+  "note": "Initial review on 2026-11-16. Each entry records its review date. Data-profile adaptations are recorded in NOTICE.md and evals/tabular-work/README.md; persona methods and decisions are in evals/report-repair/user-tasks.md.",
+  "sources": [
+    {
+      "repository": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "reviewed_on": "2026-11-25",
+      "license_review": "MIT; pinned LICENSE read. No upstream code copied.",
+      "decision": "Adapted smallest complete change, caller tracking and preservation of safety/verification in original prose. No hooks, mode files, dashboards, telemetry or webhook installed.",
+      "inspected_paths": [
+        "skills/ponytail/SKILL.md",
+        "hooks/claude-codex-hooks.json",
+        "benchmarks/agentic/run.py",
+        "LICENSE"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "Mte90/linus-torvalds-skill",
+      "url": "https://github.com/Mte90/linus-torvalds-skill",
+      "commit": "457df0df022ca2fce694589b51eb1fde111b338c",
+      "reviewed_on": "2026-11-25",
+      "license_review": "CC0; no generated corpus or quotes copied.",
+      "decision": "Adapted correctness-first severity and concrete failure evidence; excluded aggressive persona, kernel-specific universal rules and model-specific long texts.",
+      "inspected_paths": [
+        "linus-torvalds-skill/gpt-oss/skill.md",
+        "scripts/verify_skill.py",
+        "scripts/compare_blind_reviews.py",
+        "docs/validation.md",
+        "report/cross_matrix.md",
+        "LICENSE"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "branch": "main",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "commit_date": "2026-11-20T01:13:45Z",
+      "reviewed_on": "2026-11-21",
+      "license_review": "MIT, root LICENSE, Affaan Mustafa.",
+      "decision": "Adapted task-to-profile selection and scoped skill review in original prose. No plugin, scripts, hooks, or telemetry imported.",
+      "inspected_paths": [
+        "the-shortform-guide.md",
+        "skills/ecc-guide/SKILL.md",
+        "skills/skill-stocktake/SKILL.md",
+        "LICENSE"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "branch": "main",
+      "commit": "e91a134584eb798bac7fb0379358006a2b63b965",
+      "commit_date": "2026-11-13T22:21:49Z",
+      "reviewed_on": "2026-11-19",
+      "license_review": "product-management/LICENSE: Apache-2.0.",
+      "decision": "Applied the research synthesis method to existing work evidence; independently authored a short optional reference.",
+      "inspected_paths": [
+        "product-management/skills/synthesize-research/SKILL.md",
+        "product-management/LICENSE"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "phuryn/pm-skills",
+      "url": "https://github.com/phuryn/pm-skills",
+      "branch": "main",
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "commit_date": "2026-11-08T22:45:25Z",
+      "reviewed_on": "2026-11-19",
+      "license_review": "Root LICENSE: MIT.",
+      "decision": "Applied task, friction and product fit questions to two provisional tasks; no fixed persona count or demographic fields.",
+      "inspected_paths": [
+        "pm-market-research/skills/user-personas/SKILL.md",
+        "LICENSE"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "branch": "main",
+      "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+      "commit_date": "2026-11-14T15:16:42Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "README currently states Apache-2.0 for examples and document skills; verify each skill's LICENSE.txt before copying.",
+      "decision": "reference-only; reuse installed document tools rather than duplicate",
+      "inspected_paths": [
+        "README.md",
+        "skills/internal-comms/SKILL.md",
+        "skills/doc-coauthoring/SKILL.md"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "branch": "main",
+      "commit": "d420d13051bffe4543ed39e30fa46b87148e47dd",
+      "commit_date": "2026-11-06T19:08:34Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "Package-specific; no repository-wide license inferred.",
+      "decision": "official packaging reference, no package installed",
+      "inspected_paths": [
+        "README.md"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "multica-ai/andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "branch": "main",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "commit_date": "2026-04-20T10:05:04Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "SKILL.md declares MIT; no repository-root LICENSE file observed in reviewed root listing. No text vendored.",
+      "decision": "principles referenced; original Minstar code-change workflow authored",
+      "inspected_paths": [
+        "CLAUDE.md",
+        "skills/karpathy-guidelines/SKILL.md"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "branch": "main",
+      "commit": "2d2065fb4520fa3f3f2bcf61cff26ec8b7eba4b5",
+      "commit_date": "2026-11-09T09:17:47Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "LICENSE.md is MIT; retain notices if vendoring later.",
+      "decision": "selective research reference; no provider-dependent scripts installed",
+      "inspected_paths": [
+        "LICENSE.md",
+        "skills/literature-review/SKILL.md",
+        "skills/citation-management/SKILL.md",
+        "skills/scientific-critical-thinking/SKILL.md",
+        "skills/research-lookup/SKILL.md"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "ComposioHQ/awesome-claude-skills",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "branch": "master",
+      "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "commit_date": "2026-07-24T07:48:01Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "Repository API license=null and no root LICENSE in reviewed root listing; file-level rights need confirmation.",
+      "decision": "discovery/reference-only; no text vendored",
+      "inspected_paths": [
+        "content-research-writer/SKILL.md",
+        "changelog-generator/SKILL.md"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "branch": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit_date": "2026-11-03T22:17:07Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "MIT in repository metadata; local installed plugin instructions used.",
+      "decision": "existing installed workflow preserved; no duplicate installation",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "branch": "main",
+      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "commit_date": "2026-11-12T08:42:38Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "MIT in repository metadata.",
+      "decision": "composable engineering approach reference; no duplicate installation",
+      "inspected_paths": [
+        "README.md",
+        "skills/productivity/teach/SKILL.md"
+      ],
+      "vendored": false
+    },
+    {
+      "repository": "ratiertm/hwpx-skill",
+      "url": "https://github.com/ratiertm/hwpx-skill",
+      "branch": "main",
+      "commit": "9e3807917e84eb0b02b15fff8dde9830c81214fd",
+      "commit_date": "2026-05-10T10:52:27Z",
+      "reviewed_on": "2026-11-16",
+      "license_review": "Mixed Apache-2.0 derivatives and PolyForm-Noncommercial-1.0.0 for other files per README; institutional use requires separate review.",
+      "decision": "deferred; no installation or reuse of code",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "vendored": false
+    }
+  ],
+  "documentation_review": {
+    "reviewed_on": "2026-12-07",
+    "sources": [
+      "https://github.com/openai/plugins",
+      "https://raw.githubusercontent.com/openai/plugins/main/plugins/notion/skills/notion-research-documentation/SKILL.md",
+      "https://github.com/anthropics/skills",
+      "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md"
+    ],
+    "access": "Current main README and skill text read; branch content is mutable, not a pinned implementation import.",
+    "applied": "Task-oriented names and entry conditions; concise quick start; conditional format-specific references. Original Minstar wording, no upstream code or text copied.",
+    "not_applied": "No service connections, broad mandatory workflow, model benchmark, or new runtime installed."
+  }
+}

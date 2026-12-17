@@ -1,0 +1,262 @@
+{
+  "source_commit": "1dfd7db5aaaf2dc8ab80e7719de000b6ebdd07b6",
+  "scope": "all locally stored objects including unreachable; nested ZIP text; no remote-deleted objects/OCR/arbitrary encoding",
+  "objects": {
+    "blob": 1566,
+    "tree": 998,
+    "commit": 177,
+    "tag": 5
+  },
+  "nested_members": 10613,
+  "pattern_counts": {
+    "user_home_path": 7635,
+    "korean_mobile": 195
+  },
+  "classifications": {
+    "redact_local_absolute_root": 7633,
+    "keep_integrity_hash": 195,
+    "keep_detector_definition": 1,
+    "keep_rejected_path_fixture": 1
+  },
+  "skips": [],
+  "identities": [
+    {
+      "id": "identity-1",
+      "kind": "github_noreply_alias",
+      "role_counts": {
+        "author": 3,
+        "committer": 3
+      },
+      "owner_noreply_alias": false,
+      "decision": "preserve_attribution_verify_alias_before_public_history",
+      "values_disclosed": false
+    },
+    {
+      "id": "identity-2",
+      "kind": "github_service_identity",
+      "role_counts": {
+        "committer": 68
+      },
+      "owner_noreply_alias": false,
+      "decision": "keep_platform_attribution",
+      "values_disclosed": false
+    },
+    {
+      "id": "identity-3",
+      "kind": "github_noreply_alias",
+      "role_counts": {
+        "author": 71,
+        "committer": 3
+      },
+      "owner_noreply_alias": true,
+      "decision": "keep_pseudonymous_attribution_owner_scope",
+      "values_disclosed": false
+    },
+    {
+      "id": "identity-4",
+      "kind": "contact_email_not_cleared_for_publication",
+      "role_counts": {
+        "author": 103,
+        "committer": 103,
+        "tagger": 5
+      },
+      "owner_noreply_alias": false,
+      "decision": "redact_contact_in_public_export_preserve_private_original",
+      "values_disclosed": false
+    }
+  ],
+  "files": [
+    {
+      "path": "evals/compact-cost/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 965,
+        "keep_integrity_hash": 30
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/csv-cost/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 669,
+        "keep_integrity_hash": 3
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/csv-p0/evaluator/admin-grade.json",
+      "classifications": {
+        "redact_local_absolute_root": 32
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/csv-p0/evaluator/researcher-grade.json",
+      "classifications": {
+        "redact_local_absolute_root": 20
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/csv-p0/evaluator/tasks/admin/work/submission.json",
+      "classifications": {
+        "redact_local_absolute_root": 36
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/csv-p0/evaluator/tasks/researcher/work/submission.json",
+      "classifications": {
+        "redact_local_absolute_root": 36
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/first-goal/evidence.zip",
+      "classifications": {
+        "keep_integrity_hash": 1,
+        "redact_local_absolute_root": 42
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/guard-cost/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 969,
+        "keep_integrity_hash": 17
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/overedit/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 992,
+        "keep_integrity_hash": 3
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/repeated-use/independent-audit.json",
+      "classifications": {
+        "redact_local_absolute_root": 1
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/repeated-use/library-032.zip",
+      "classifications": {
+        "keep_integrity_hash": 1
+      },
+      "decision": "keep_hash_or_test_definition"
+    },
+    {
+      "path": "evals/research-efficiency/research-efficiency-packet.zip",
+      "classifications": {
+        "redact_local_absolute_root": 5,
+        "keep_integrity_hash": 28
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/research-plan/receipts.jsonl",
+      "classifications": {
+        "keep_integrity_hash": 1
+      },
+      "decision": "keep_hash_or_test_definition"
+    },
+    {
+      "path": "evals/scoped-first-use/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 33
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/scoped-first-use/test_broker.py",
+      "classifications": {
+        "keep_rejected_path_fixture": 1
+      },
+      "decision": "keep_hash_or_test_definition"
+    },
+    {
+      "path": "evals/selective-use/submissions.zip",
+      "classifications": {
+        "keep_integrity_hash": 2
+      },
+      "decision": "keep_hash_or_test_definition"
+    },
+    {
+      "path": "evals/skill-choice/skill-choice-packet.zip",
+      "classifications": {
+        "redact_local_absolute_root": 64,
+        "keep_integrity_hash": 35
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/skill-choice/whole-diff-review.json",
+      "classifications": {
+        "redact_local_absolute_root": 2
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/skill-cost/skill-cost-packet.zip",
+      "classifications": {
+        "redact_local_absolute_root": 5,
+        "keep_integrity_hash": 2
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/source-to-report/source-to-report-packet.zip",
+      "classifications": {
+        "keep_integrity_hash": 5
+      },
+      "decision": "keep_hash_or_test_definition"
+    },
+    {
+      "path": "evals/stage-cost/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 994,
+        "keep_integrity_hash": 22
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/submit-cost/evidence.zip",
+      "classifications": {
+        "keep_integrity_hash": 10,
+        "redact_local_absolute_root": 756
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "evals/workflow-cost/evidence.zip",
+      "classifications": {
+        "redact_local_absolute_root": 2012,
+        "keep_integrity_hash": 35
+      },
+      "decision": "restricted_original__redact_public_copy"
+    },
+    {
+      "path": "scripts/audit_release.py",
+      "classifications": {
+        "keep_detector_definition": 1
+      },
+      "decision": "keep_hash_or_test_definition"
+    }
+  ],
+  "private_reporting": {
+    "owner_confirmed_external_route": false,
+    "github_PVR": "public repositories only",
+    "public_release_blocker": true
+  },
+  "release_decision": {
+    "private_beta": "usable_with_documented_support",
+    "existing_full_history_publication": "hold",
+    "curated_library_ZIP": "candidate_only__reporting_route_and_owner_approval_required",
+    "history_rewritten": false,
+    "old_evidence_changed": false
+  },
+  "values_disclosed": false
+}
