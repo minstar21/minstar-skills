@@ -24,3 +24,7 @@ Some old evaluation summaries and design notes were never included in the approv
 ## End-to-end first-use review
 
 `snapshot-v0.1.9-docs.2` records two first-use AI walkthroughs of docs.1 and an independent source/output review. It adds an English task table and a purpose-only selection example, narrows page-verification scope and separates administrative process notes from business content. The administrative skill/brief-format wording is refined; Python code, the other skill procedures and frozen snapshot files are preserved. Existing docs.1 statements describe that earlier revision. The walkthrough submissions remain unedited. No new performance benchmark, Actions or native model CLI run was performed. See verification/first-use019 for inputs, outputs, observations and limits.
+
+## Maintenance closeout
+
+`snapshot-v0.1.9-docs.3` adds a concise useful-work, completion and limitations statement to both READMEs and records maintenance driven by reproducible issues from actual use. It aligns the support page-count wording with the existing guide. No new feature, model trial, benchmark or Actions run is included. Prior assets and frozen snapshot evidence remain unchanged.

@@ -41,7 +41,7 @@
     "docs/report-check.md": "c833f9ae9d9232c1d67d3ad358d3936b8ca9a727ea54e0ee04ef0aab13225eb5",
     "docs/runtime-compatibility.md": "fff947d6d19837a64fefd25146a4f5c10ceb373fa2a50d32c3779d6d763fe33d",
     "docs/skill-map.md": "20208ce04bfdac943983a0b0f2512e261157995722eb131af5ce7ec27e3d4638",
-    "docs/support.md": "3d007f840218394f2af119d3c5dad73800a43043546dbb34aa0f3df8f66236a8",
+    "docs/support.md": "67c3179af81c73de0c6482ad49ab66b9b1f7b18026673b709eb88903e636c603",
     "docs/user-guide.en.md": "f471d42e82483e7e9db3686e0d04faa4fb51290b53f6f26ab70edac976fef293",
     "docs/user-guide.md": "8231ac8b366b308d3cd9965dd136b2d9cedca1cc6be928cc07f1447a54173fcf",
     "evals/tabular-work/LICENSE-kosis.txt": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
@@ -214,5 +214,5 @@
     "templates/projects/common/GEMINI.md": "02b8f7e72b3047cb86863262cfbf9e954ea48fa83f76684110ab345ada395c5d",
     "templates/projects/research/AGENTS.md": "8a90f32936f1288dba341145c280bfd0ebb047d49ad6c60ae4f575bdbcb9aa91"
   },
-  "distribution": "snapshot-v0.1.9-docs.2"
+  "distribution": "snapshot-v0.1.9-docs.3"
 }
