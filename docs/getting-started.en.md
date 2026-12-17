@@ -6,7 +6,7 @@
 
 Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract once. No private-repository permission is required. You should see README.md, library/ and snapshot/. The original snapshot ZIP is historical, not the first-use download. Leave snapshot/ alone unless reviewing old evidence.
 
-For your own task, select a [skill](../README.md#업무별-스킬), let your AI read library/skills/NAME/SKILL.md, and provide the actual source files, goal and requested output. Direct reading needs no Python installation step. To keep a project copy, follow the steps below.
+For your own task, select a [skill](../README.en.md#skills-by-task), let your AI read library/skills/NAME/SKILL.md, and provide the actual source files, goal and requested output. Direct reading needs no Python installation step. To keep a project copy, follow the steps below.
 
 ## Install a project copy
 
@@ -31,13 +31,15 @@ python -X utf8 -B scripts/manage.py status --runtime codex --scope project --pro
 
 Stop on any command failure. Managed files should show status ok. Codex and Gemini use .agents/skills; Claude uses .claude/skills. Replace --runtime codex with --runtime gemini or --runtime claude in all commands when needed. These are file-layout contracts; native Gemini/Claude effects are unmeasured.
 
-For task-folder-only access, create an empty TASK_HOME within the project and pass --home "C:/work/my-research/TASK_HOME" to **preview, apply and status**. This changes the user-skill comparison home, not the project destination. Normal installation checks existing user skills. See [scope/update/removal options](../library/docs/choose-skills.md).
+For task-folder-only access, choose a task-home path within the project (no need to create it first for project installation) and pass --home "C:/work/my-research/TASK_HOME" to **preview, apply and status**. This changes the user-skill comparison home, not the project destination. Normal installation checks existing user skills. See [scope/update/removal options](../library/docs/choose-skills.md).
 
 ## First output and reuse
 
 Give your AI the returned read_after_install path and a concrete task:
 
 > In C:/work/my-research, read .agents/skills/minstar-research-review/SKILL.md. Use experiment.csv and notes.md to create review.md. Explain comparison conditions, numerical evidence and remaining checks briefly. Preserve sources; do not infer causal effects from observations alone or modify other projects.
+
+Keep process notes in the delivery message when needed; retain missing business facts such as the reporting period in the document itself. A short Markdown report does not require a PDF conversion unless the output request calls for it.
 
 For administrative reporting, select minstar-admin-report and provide your work table, required form and output name. Python installs instructions; your AI writes the document. Check the actual output for correct figures, traceable sources and next work; do not invent owners, dates or approvals. Reuse the installed copy for the second task without reinstalling. Installation is not a guarantee of automatic discovery. AI-host login, access controls and pricing are separate from the local tools.
 

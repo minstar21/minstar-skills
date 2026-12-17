@@ -20,3 +20,7 @@ No new feature, model benchmark, paid API, GPU, blocked model CLI or Actions run
 ## Historical private records
 
 Some old evaluation summaries and design notes were never included in the approved public candidate. Current pages label those references as unavailable private material instead of linking to a login/404 page. No result in an unavailable record is newly validated by this edit. The evidence approved for public distribution remains in snapshot/.
+
+## End-to-end first-use review
+
+`snapshot-v0.1.9-docs.2` records two first-use AI walkthroughs of docs.1 and an independent source/output review. It adds an English task table and a purpose-only selection example, narrows page-verification scope and separates administrative process notes from business content. The administrative skill/brief-format wording is refined; Python code, the other skill procedures and frozen snapshot files are preserved. Existing docs.1 statements describe that earlier revision. The walkthrough submissions remain unedited. No new performance benchmark, Actions or native model CLI run was performed. See verification/first-use019 for inputs, outputs, observations and limits.

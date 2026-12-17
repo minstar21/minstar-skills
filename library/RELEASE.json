@@ -30,7 +30,7 @@
     "catalog/disclosure-review.json": "4d848c2d6023eb5c2b20f56a5f8d239b64c43e5be20c832107e33c2b0417a6b0",
     "catalog/tasks.json": "5965ea84646c1f9efa17bd99d16bd254b0236d7a8ab7de4f2a561d46d35df923",
     "catalog/upstreams.json": "674864d80d064d6c46d5f646b86e67d3ded249c563e5a842c606d16b3bfbfd01",
-    "docs/choose-skills.md": "6619461ae2221a58b5752d323dbbe43d0edfa741a4b2e12f525a8ef0f02f1fab",
+    "docs/choose-skills.md": "d2d80251b61fa7c9407e34b716844c50a5fddb680280e4facf658f6bd9604a31",
     "docs/disclosure-review.md": "df0ccbcc3a5cb9a866e4c3891d6dd52bdadcf8c1b6b0fb07109b67ef02887a0a",
     "docs/input-compatibility.md": "5414926bea3e2540d3f384a019f44b7672ce740bdd6039bf495367dea0469552",
     "docs/prepublish-review.md": "5b102e6b44ebb87ef6488bab3b3f3bfaac5ee200d0b6fc2dd411d8e6781cf7dd",
@@ -41,7 +41,7 @@
     "docs/report-check.md": "c833f9ae9d9232c1d67d3ad358d3936b8ca9a727ea54e0ee04ef0aab13225eb5",
     "docs/runtime-compatibility.md": "fff947d6d19837a64fefd25146a4f5c10ceb373fa2a50d32c3779d6d763fe33d",
     "docs/skill-map.md": "20208ce04bfdac943983a0b0f2512e261157995722eb131af5ce7ec27e3d4638",
-    "docs/support.md": "38994d5baab7382033bd99fedeb0efc3efb8cf5a0deb0d8bbc4e494bfa2c69d5",
+    "docs/support.md": "3d007f840218394f2af119d3c5dad73800a43043546dbb34aa0f3df8f66236a8",
     "docs/user-guide.en.md": "f471d42e82483e7e9db3686e0d04faa4fb51290b53f6f26ab70edac976fef293",
     "docs/user-guide.md": "8231ac8b366b308d3cd9965dd136b2d9cedca1cc6be928cc07f1447a54173fcf",
     "evals/tabular-work/LICENSE-kosis.txt": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
@@ -147,10 +147,10 @@
     "scripts/research_sources.py": "49e7c73dc33d6902ceeae21a17cfe5f8913e170b44f0cfe413564fda815d01aa",
     "scripts/research_tables.py": "e3c5cf1a3e645a3fdf35781054a88aa6f388019e6868eff0530b9652f4c754ba",
     "skills/minstar-admin-report/LICENSE.txt": "13b1b385fe1871812831be5b1663f5c3d5ab768d3ca43e5aae0f6f6645502f14",
-    "skills/minstar-admin-report/SKILL.md": "cc23913d135ec1be54d7ede7d0d5721b8ae540e07601def379c471fdd08db6fe",
+    "skills/minstar-admin-report/SKILL.md": "7ecdcc858d27b8c2dbc0ab5aff3ce2a65b1d2192383ae7883179ad310e0027c3",
     "skills/minstar-admin-report/agents/openai.yaml": "69ea1514bab4d16b93cfa245813b7ace888a98577c875288b429917b67bc4518",
     "skills/minstar-admin-report/references/admin-workflow.md": "8e4282b553c2e531d0125923a71c37066ca8df8b8f111abf35cff837aa5f6953",
-    "skills/minstar-admin-report/references/brief-formats.md": "7e41d47b3a0bcf94f8d0a6e889a7bd84c68625cdb7f613421fd794ad78ce4792",
+    "skills/minstar-admin-report/references/brief-formats.md": "ee1801aae075cfe6266abb0d7c1d3723c4a889ecdbc829c3369f6f8df49888b1",
     "skills/minstar-clarify-intent/LICENSE.txt": "13b1b385fe1871812831be5b1663f5c3d5ab768d3ca43e5aae0f6f6645502f14",
     "skills/minstar-clarify-intent/SKILL.md": "d39d7505fa48524e1c69452f035c4eef47672261fbad08c020358a1bb4f4acad",
     "skills/minstar-clarify-intent/agents/openai.yaml": "311108f5af1b0aed1ef5bea876945482c990d0c14a69b44eaebe0ca063dd3aee",
@@ -214,5 +214,5 @@
     "templates/projects/common/GEMINI.md": "02b8f7e72b3047cb86863262cfbf9e954ea48fa83f76684110ab345ada395c5d",
     "templates/projects/research/AGENTS.md": "8a90f32936f1288dba341145c280bfd0ebb047d49ad6c60ae4f575bdbcb9aa91"
   },
-  "distribution": "snapshot-v0.1.9-docs.1"
+  "distribution": "snapshot-v0.1.9-docs.2"
 }

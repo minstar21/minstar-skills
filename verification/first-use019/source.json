@@ -1,0 +1,8 @@
+{
+  "release": "https://github.com/minstar21/minstar-skills/releases/tag/snapshot-v0.1.9-docs.1",
+  "download_sha256": "0db8f3acff3d08e62efa89eb7892ccb70e0cb061559f5b5dfb109717810de346",
+  "asset": "https://github.com/minstar21/minstar-skills/releases/download/snapshot-v0.1.9-docs.1/minstar-skills-public.zip",
+  "repository_commit": "8b7360c8782be9e1e324ee1f00bf02c7b321aac0",
+  "actions_enabled": false,
+  "actions_runs": 0
+}

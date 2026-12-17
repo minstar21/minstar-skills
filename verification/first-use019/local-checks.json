@@ -1,0 +1,25 @@
+{
+  "revision": "snapshot-v0.1.9-docs.2",
+  "reviewed_public_zip": "snapshot-v0.1.9-docs.1",
+  "walkthroughs": 2,
+  "separate_independent_reviewer": true,
+  "source_input_files_preserved": 6,
+  "business_outputs": 2,
+  "extra_business_outputs": 0,
+  "local_entry_file_links_checked": 90,
+  "english_task_links": 11,
+  "skill_catalog_validate": "passed",
+  "python_and_frozen_snapshot_preserved": true,
+  "original_walkthrough_outputs_unedited": true,
+  "verification_type": "first-use AI walkthroughs, independent source/output review, post-edit static review; not a comparative benchmark",
+  "native_model_cli_used": false,
+  "actions_run": false,
+  "second_task_executed": false,
+  "human_participants": 0,
+  "post_review_resolutions": [
+    "english_skill_change_description",
+    "english_task_table_link",
+    "no_precreated_task_home_for_project_install"
+  ],
+  "post_edit_user_ai_rerun": false
+}
