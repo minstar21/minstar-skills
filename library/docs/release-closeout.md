@@ -1,3 +1,5 @@
+> **과거 검토 기록 / Historical audit.** 이 문서의 비공개 상태·공개 전 조건은 당시 기록입니다. 현재 다운로드·지원·문의는 [공개 README](../../README.md)와 [SECURITY.md](../../SECURITY.md)를 따릅니다. / Follow the public README and security policy for current use.
+
 # 제품 범위와 개발 마무리
 
 Minstar는 **프로젝트에서 부족한 작업 절차를 골라 연결하는 라이브러리**입니다. 연구·행정·데이터·개발의 확인 절차 11개를 7개 프로필로 제공합니다. 기존 지침으로 충분하면 추가 스킬 없이 실제 작업을 끝냅니다. 유지관리자는 minstar21 한 명이며 현재 비공개 베타입니다.
@@ -11,10 +13,10 @@ Minstar는 **프로젝트에서 부족한 작업 절차를 골라 연결하는 �
 | 기준 | 확인한 결과 | 판단 범위 |
 |---|---|---|
 | 제품·설치 | 11개 스킬·7개 프로필, 미리보기·선택 적용·갱신·제거와 수정본 보존 | 유지관리 기준은 Windows x64 Python 3.12.12. 다른 OS 전체 실행과 실제 모델 호환은 별도 |
-| 자기 자료의 첫 작업 | [새 연구·행정 과제](https://github.com/minstar21/minstar-agent-skills/blob/skills-v0.3.34/evals/fresh-purpose0334/README.md)에서 두 AI가 목적·자료로 본문을 선택하고 요청 문서 두 편 완성 | 실행 판본은 0.3.33이며 0.3.34는 같은 스킬 본문을 유지. 두 합성 과제·동일 호스트 범위 |
+| 자기 자료의 첫 작업 | 새 연구·행정 과제 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))에서 두 AI가 목적·자료로 본문을 선택하고 요청 문서 두 편 완성 | 실행 판본은 0.3.33이며 0.3.34는 같은 스킬 본문을 유지. 두 합성 과제·동일 호스트 범위 |
 | 예제·원본·산출물 | 예제 데이터 우회·필수 누락·추가 업무 산출물이 기록되지 않았고 원본 407개 유지 | 참가자 요약 기록과 현재 파일·해시의 대조. 모든 실제 호출·접근의 완전 추적은 아님 |
-| 기능·배포 재현 | 0.3.34 로컬 검사 274건, 실패 0·생략 3. [배포 ZIP](https://github.com/minstar21/minstar-agent-skills/releases/tag/skills-v0.3.34)의 197개 파일 해시·151개 진입 링크와 새 offline 설치·검산·제거 확인 | 3종 호스트는 파일 배치 검증. 네이티브 모델 호출 성공으로 해석하지 않음 |
-| 추가 효과 | [스킬 미제공과의 이전 비교](https://github.com/minstar21/minstar-agent-skills/blob/skills-v0.3.32/evals/unnamed-routing0332-work/README.md)에서 두 조건의 정확도 동률 | 새 자료 두 과제에는 미적용 대조군이 없음. 일반적인 정확도·시간·토큰 개선을 주장하지 않음 |
+| 기능·배포 재현 | 0.3.34 로컬 검사 274건, 실패 0·생략 3. [배포 ZIP](https://github.com/minstar21/minstar-skills/releases/latest)의 197개 파일 해시·151개 진입 링크와 새 offline 설치·검산·제거 확인 | 3종 호스트는 파일 배치 검증. 네이티브 모델 호출 성공으로 해석하지 않음 |
+| 추가 효과 | 스킬 미제공과의 이전 비교 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))에서 두 조건의 정확도 동률 | 새 자료 두 과제에는 미적용 대조군이 없음. 일반적인 정확도·시간·토큰 개선을 주장하지 않음 |
 
 실용성은 원자료·분모·승인 상태·수정 범위를 확인하는 절차를 반복해서 가져다 쓰고, 지원 형식의 수치를 로컬 도구로 재검산할 수 있다는 데 있습니다. 규칙이 없는 새 프로젝트나 검토·인계 기준을 남겨야 할 업무에 맞습니다. 이미 요청·프로젝트 지침으로 충분한 간단한 계산이나 문장 수정에는 생략하는 편이 낫습니다. 별도 기업용 실행 하네스·권한 통제·호스팅·장기 기억 서비스를 제공하지 않습니다.
 
@@ -96,9 +98,9 @@ python -B tests/run_release_checks.py --zip PATH_TO_COMMITTED_ZIP --sha256 TRUST
 
 ## 완료와 남은 범위
 
-현재 지원 기능의 주요 결함 해소, 사용 안내 일치, 로컬 출시 검사와 배포물 확인, 독립 검토를 개발 종료 기준으로 삼습니다. 검증한 커밋·파일·제외된 검사는 [릴리스](https://github.com/minstar21/minstar-agent-skills/releases)의 release-verification.json과 SHA256SUMS에서 확인합니다. 현재 소스에 대한 검토 결과와 실제 게시 상태를 구분합니다.
+현재 지원 기능의 주요 결함 해소, 사용 안내 일치, 로컬 출시 검사와 배포물 확인, 독립 검토를 개발 종료 기준으로 삼습니다. 검증한 커밋·파일·제외된 검사는 [릴리스](https://github.com/minstar21/minstar-skills)의 release-verification.json과 SHA256SUMS에서 확인합니다. 현재 소스에 대한 검토 결과와 실제 게시 상태를 구분합니다.
 
-남은 범위는 실제 사용자 편익, 모델별 네이티브 자동 선택, Gemini·Claude 실제 CLI, 다른 OS·Python 판본 전체 실행, 임의 문서/스키마의 의미 검증, 기관 실제 서식·승인, 마켓플레이스 등록입니다. [과거 측정](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/evaluation-history.md)과 [지원 환경](support.md)을 참고합니다. 공개 전환은 별도 소유자 승인과 [공개 조건](public-readiness.md)을 따릅니다. 실제 비공개 보안 제보 경로는 아직 없으며 공개 전 필수 조건입니다. 비공개 베타 개발 종료를 상업 적합성·무결함·스타 수의 보장으로 표현하지 않습니다.
+남은 범위는 실제 사용자 편익, 모델별 네이티브 자동 선택, Gemini·Claude 실제 CLI, 다른 OS·Python 판본 전체 실행, 임의 문서/스키마의 의미 검증, 기관 실제 서식·승인, 마켓플레이스 등록입니다. 과거 측정 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))과 [지원 환경](support.md)을 참고합니다. 공개 전환은 별도 소유자 승인과 [공개 조건](public-readiness.md)을 따릅니다. 실제 비공개 보안 제보 경로는 아직 없으며 공개 전 필수 조건입니다. 비공개 베타 개발 종료를 상업 적합성·무결함·스타 수의 보장으로 표현하지 않습니다.
 
 ## English
 

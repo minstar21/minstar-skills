@@ -4,11 +4,19 @@ The owner explicitly authorized a separate public repository. The private origin
 
 - Reviewed source: snapshot-v0.1.9 ZIP SHA256 `bed6b7b9e929f1a41e28abc4ee6597c554a060424f9906380968cf01a0a27f24`.
 - Unchanged nested library SHA256 `d02c79b4190480eba50eb64930615061a9195a54d702aed3770e6b3ae7818786`.
-- All 197 library manifest entries and the original RELEASE.json are preserved under library/.
+- The frozen original 197-file manifest and original RELEASE.json remain inside snapshot/library/minstar-agent-skills.zip. The working library/ has public-facing documentation and navigation updates; its RELEASE.json hashes describe those current files. Skill procedures and Python code are unchanged; adapted reference links and public-source template links are recorded in the documentation change receipt.
 - snapshot/ preserves the entire extracted candidate, including its own pre-publication SNAPSHOT.json, AUDIT.json, notices and evidence. Those manifests intentionally retain the approval/contact state at the time of the candidate audit. Their paths are relative to snapshot/.
-- Public launch additions: root README.md, README.en.md, SECURITY.md, NOTICE.md, this provenance note, SHA256SUMS, issue templates and a sanitized lifecycle receipt. LICENSE is copied unchanged. No skill, script, numerical result or historical evidence was rewritten for publication.
-- library/ documents also preserve older private-source links and historical state; use the root README and SECURITY.md for current download and contact routes. Private-only background sources are not automatically published.
+- Public launch additions: root README.md, README.en.md, SECURITY.md, NOTICE.md, this provenance note, SHA256SUMS, issue templates and a sanitized lifecycle receipt. LICENSE is copied unchanged. The initial publication preserved the library. The docs.1 follow-up updates current guidance and links without changing skill procedures, Python scripts, numerical results or frozen snapshot evidence.
+- Current library entry pages use public download/contact routes. Archived audit pages carry historical labels. Private-only background sources are not automatically published or presented as accessible evidence.
 
 The original reviewed ZIP is retained as a separately named immutable release asset. `minstar-skills-public.zip` packages this public layout and current instructions; it has a separate hash and does not claim the original ZIP hash. SHA256SUMS covers public files except itself. Publication settings and remote asset readback are recorded separately to avoid circular hashes.
 
 No new feature, model benchmark, paid API, GPU, blocked model CLI or Actions run is part of this launch. Earlier privacy/license inspections have bounded coverage; retaining a report does not certify every future contribution or dependency.
+
+## Public documentation revision
+
+`snapshot-v0.1.9-docs.1` corrects first-use navigation: one public ZIP, one extraction, explicit library/ working directory, preview/apply/status commands, current Korean/English user guides, security policy links and public template source. This is a documentation revision, not a new skill or benchmark. Original snapshot-v0.1.9 release assets remain unchanged.
+
+## Historical private records
+
+Some old evaluation summaries and design notes were never included in the approved public candidate. Current pages label those references as unavailable private material instead of linking to a login/404 page. No result in an unavailable record is newly validated by this edit. The evidence approved for public distribution remains in snapshot/.

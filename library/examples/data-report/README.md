@@ -50,7 +50,7 @@ python scripts/data_report.py check examples/data-report report-en --lang en --e
 
 ### 오답과 실제 진단
 
-`check --explain`은 각 오류의 코드·파일과 해당 언어의 수정 안내를 출력한다. 예를 들어 점이 사라진 차트는 확인할 지역 이름을 알려준다. 기본 `check`의 종료 값과 코드 배열은 그대로 사용할 수 있다. 같은 안내를 읽은 사람이 더 정확하고 빠르게 수정하는지 시험하는 절차는 [한영 보고서 수정 과제](https://github.com/minstar21/minstar-agent-skills/blob/main/evals/report-repair/README.md)에 있다.
+`check --explain`은 각 오류의 코드·파일과 해당 언어의 수정 안내를 출력한다. 예를 들어 점이 사라진 차트는 확인할 지역 이름을 알려준다. 기본 `check`의 종료 값과 코드 배열은 그대로 사용할 수 있다. 같은 안내를 읽은 사람이 더 정확하고 빠르게 수정하는지 시험하는 절차는 한영 보고서 수정 과제 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))에 있다.
 
 | 오류 | 바꾼 부분 | 한국어·영어 진단 |
 |---|---|---|
@@ -114,7 +114,7 @@ python evals/tabular-work/threshold_holdout.py . threshold-results
 | 분모·분자·순위·미산출 이유가 틀린 문장 | 20/20 거부 | 20/20 거부 |
 | 새 자료의 0점 누락·막대 교환·미산출 막대 추가 | 6/6 검출 | 6/6 검출 |
 
-영어 ‘Seven of the twenty-three valid inspections failed’와 ‘스물세 건’처럼 단위 앞을 띄어 쓴 한국어를 확인했다. 데이터상 세 곳 모두 미산출이어도 `neither`로 설명한 문장은 거부됐다. 별도의 유효 판정 1,003건 자료와 소수 표현 시험에서는 정상 4건이 통과하고 잘못 쓴 비율·소수 8건이 거부됐다. 당시 단수 표현과 하이픈을 바꾼 문장은 통과했고, 두 지역을 `it`으로 가리키거나 분수 단위로 쓴 비율은 거부됐다. 이 결과는 [PR #13](https://github.com/minstar21/minstar-agent-skills/pull/13) 기준이다.
+영어 ‘Seven of the twenty-three valid inspections failed’와 ‘스물세 건’처럼 단위 앞을 띄어 쓴 한국어를 확인했다. 데이터상 세 곳 모두 미산출이어도 `neither`로 설명한 문장은 거부됐다. 별도의 유효 판정 1,003건 자료와 소수 표현 시험에서는 정상 4건이 통과하고 잘못 쓴 비율·소수 8건이 거부됐다. 당시 단수 표현과 하이픈을 바꾼 문장은 통과했고, 두 지역을 `it`으로 가리키거나 분수 단위로 쓴 비율은 거부됐다. 이 결과는 [PR #13](https://github.com/minstar21/minstar-skills) 기준이다.
 
 ### 이전 보고문 독립 검증
 
@@ -153,4 +153,4 @@ python evals/tabular-work/threshold_holdout.py . threshold-results
 
 분수 단위는 영어 `tenths`, `hundredths`, `thousandths`, `ten-thousandths`와 한국어 십·백·천·만분의를 지원한다. 예를 들어 `forty-three hundredths of a percent`는 0.43%, ‘삼십과 백분의 사십삼 퍼센트’는 30.43%다. 비율 문장에는 퍼센트 단위가 필요하고, 분수 부분의 분모와 유효 판정 건수는 각각 확인한다. 대분수의 분수 부분은 1 미만이어야 한다. `one hundred and five hundredths`처럼 1.05와 100.05로 모두 해석할 수 있는 표현은 거부한다. ‘105 hundredths’처럼 분자를 숫자로 쓰거나 정수와 분수 사이에 `plus`를 쓰면 해석이 하나로 정해진다.
 
-검사 범위는 한 단락과 지원하는 집계·지역별 문장 구조, 이 예제의 SVG 서식이다. `report.aggregate`가 나오면 전체 집계의 분자·유효 분모·비율·단위를 확인한다. `report.conclusion`은 지역별 사실 또는 읽을 수 없는 주장에 대한 진단이다. 지역명·공동 순위·0%·미산출을 차례로 확인하고, 수치가 맞으면 위 예제의 문장 구조로 다시 검사한다. 기존 Codex 58회 비교는 [이전 실험](https://github.com/minstar21/minstar-agent-skills/blob/main/evals/tabular-work/README.md)에서 확인할 수 있다.
+검사 범위는 한 단락과 지원하는 집계·지역별 문장 구조, 이 예제의 SVG 서식이다. `report.aggregate`가 나오면 전체 집계의 분자·유효 분모·비율·단위를 확인한다. `report.conclusion`은 지역별 사실 또는 읽을 수 없는 주장에 대한 진단이다. 지역명·공동 순위·0%·미산출을 차례로 확인하고, 수치가 맞으면 위 예제의 문장 구조로 다시 검사한다. 기존 Codex 58회 비교는 이전 실험 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))에서 확인할 수 있다.

@@ -1,3 +1,5 @@
+> **과거 검토 기록 / Historical audit.** 이 문서의 비공개 상태·공개 전 조건은 당시 기록입니다. 현재 다운로드·지원·문의는 [공개 README](../../README.md)와 [SECURITY.md](../../SECURITY.md)를 따릅니다. / Follow the public README and security policy for current use.
+
 # 0.3.20 공개 전 점검
 
 최신 판정: [과거 기록·Git 식별정보 상세 분류](disclosure-review.md)가 후보 처리와 제보 경로 상태를 갱신합니다. 홈 경로 후보 중 7,633건은 공개 사본 가림, 해시 후보 195건과 코드/fixture 2건은 보존입니다. 소유자는 별도 연락 경로가 없다고 확인했으며 GitHub PVR는 공개 저장소용입니다. 현재 이력 공개는 보류하고 비공개 베타를 유지합니다.
@@ -20,7 +22,7 @@
 | 비공개 제보 | 기존 GitHub 인증으로 private-vulnerability-reporting 조회가 404여서 활성 여부 미확인. PRIVATE 저장소 유지 | 공개 전에 비공개 제보 기능 또는 실제 연락 경로를 설정·확인. 작동하는 보안 메일이 있다고 표시하지 않음 |
 | main 보호 | GitHub 보호 설정 조회가 403. 설정 내용을 확인했다고 주장하지 않음 | 기존 PR 경로를 사용하고 서버가 강제하는 검사·리뷰·보호를 우회하지 않음 |
 
-Gitleaks의 인증정보 검사와 개인정보 후보 판정은 다른 작업이다. 탐지 0건을 모든 개인정보의 부재로 표현하지 않는다. 이 점검은 로컬에 가져온 객체와 이번 배포 대상의 범위이며 모든 과거 릴리스 ZIP을 다시 다운로드한 결과는 아니다. 이전 [2026-11-24 감사](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/release-audit.md)의 범위·고지는 보존한다. 검사 과정에서 인증값·개인 주소·전체 실행 로그를 새 문서에 복사하지 않았다.
+Gitleaks의 인증정보 검사와 개인정보 후보 판정은 다른 작업이다. 탐지 0건을 모든 개인정보의 부재로 표현하지 않는다. 이 점검은 로컬에 가져온 객체와 이번 배포 대상의 범위이며 모든 과거 릴리스 ZIP을 다시 다운로드한 결과는 아니다. 이전 2026-11-24 감사 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))의 범위·고지는 보존한다. 검사 과정에서 인증값·개인 주소·전체 실행 로그를 새 문서에 복사하지 않았다.
 
 ## 직접 포함한 외부 자료
 

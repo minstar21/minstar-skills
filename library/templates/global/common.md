@@ -15,5 +15,5 @@
 - Codex·Gemini CLI는 `~/.agents/skills`와 프로젝트 `.agents/skills`, Claude Code는 `.claude/skills`의 해당 업무 스킬을 선택한다. 설치만으로 모든 스킬을 읽거나 매 작업에 같은 긴 절차를 적용하지 않는다.
 - 연구 데이터, 기관 내부자료, 인증정보를 재사용 스킬이나 GitHub에 섞지 않는다. 기관 업무는 해당 프로젝트가 지정한 자료 등급·승인 도구·서식을 따른다.
 
-Minstar 원본은 [minstar21/minstar-agent-skills](https://github.com/minstar21/minstar-agent-skills)다. 사용자가 프로젝트에 스킬 적용·갱신을 요청하면 원본 README와 필요한 프로필을 확인해 해당 프로젝트에만 설치한다. 기존 지침과 수정본을 보존하며, 일반 작업 중 자동으로 새 스킬을 설치하거나 다른 프로젝트로 전파하지 않는다.
+Minstar 원본은 [minstar21/minstar-skills](https://github.com/minstar21/minstar-skills)다. 사용자가 프로젝트에 스킬 적용·갱신을 요청하면 원본 README와 필요한 프로필을 확인해 해당 프로젝트에만 설치한다. 기존 지침과 수정본을 보존하며, 일반 작업 중 자동으로 새 스킬을 설치하거나 다른 프로젝트로 전파하지 않는다.
 

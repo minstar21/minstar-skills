@@ -22,12 +22,12 @@
 | 범위 | Codex | Gemini CLI | Claude Code |
 |---|---|---|---|
 | 설치 경로·동일 파일·지침 연결 | 임시 폴더 회귀 검사 | 임시 폴더 회귀 검사 | 임시 폴더 회귀 검사 |
-| 실제 모델의 설치→수정→보고 비교 | [합성 과제 10회](https://github.com/minstar21/minstar-agent-skills/blob/main/evals/skill-utility/README.md), 단일 모델 | 인증 부족으로 미측정 | 미측정 |
-| 현재 판본의 네이티브 암묵적 활성화 | 미측정. [과거 제한된 시험](https://github.com/minstar21/minstar-agent-skills/blob/main/evals/native-feedback/README.md)은 해당 기록의 범위로 보존 | 미측정 | 미측정 |
+| 실제 모델의 설치→수정→보고 비교 | 합성 과제 10회 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)), 단일 모델 | 인증 부족으로 미측정 | 미측정 |
+| 현재 판본의 네이티브 암묵적 활성화 | 미측정. 과거 제한된 시험 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))은 해당 기록의 범위로 보존 | 미측정 | 미측정 |
 | 네이티브 플러그인 관리 | 7개 카탈로그·스킬 메타데이터, 임시 홈의 데이터 캐시 설치·CSV·제거 | 기존 복사 설치 사용 | manifest·파일 검사, 네이티브 미실행 |
 | 실제 사람의 업무 효과 | 미측정 | 미측정 | 미측정 |
 
-설치 호환성과 작업 효과를 따로 읽는다. CLI 업데이트 후에는 해당 버전에서 발견 경로와 연결 파일을 다시 확인한다. Antigravity 공식 문서의 경로 정합은 실제 실행 검증을 대신하지 않는다. [플러그인 빌더](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/plugins.md)는 OpenAI portable/Codex 호환 manifest와 Claude manifest·로컬 카탈로그를 생성한다. Codex CLI 0.171.0-alpha.13.2에서 네이티브 읽기·임시 캐시 설치·enabled 상태·실행·제거를 확인했다. 모델 세션이 스킬을 골라 적용하는 동작은 별도다. Gemini는 기존 복사 설치를 사용하고 당시 Claude 실행은 확인하지 않았다. 웹앱·클라우드의 실제 적용은 추가 확인이 필요하다.
+설치 호환성과 작업 효과를 따로 읽는다. CLI 업데이트 후에는 해당 버전에서 발견 경로와 연결 파일을 다시 확인한다. Antigravity 공식 문서의 경로 정합은 실제 실행 검증을 대신하지 않는다. 플러그인 빌더 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))는 OpenAI portable/Codex 호환 manifest와 Claude manifest·로컬 카탈로그를 생성한다. Codex CLI 0.171.0-alpha.13.2에서 네이티브 읽기·임시 캐시 설치·enabled 상태·실행·제거를 확인했다. 모델 세션이 스킬을 골라 적용하는 동작은 별도다. Gemini는 기존 복사 설치를 사용하고 당시 Claude 실행은 확인하지 않았다. 웹앱·클라우드의 실제 적용은 추가 확인이 필요하다.
 
 | 도구 | 사용자 지침 | 프로젝트 지침 | 스킬 경로 | 설치 옵션 |
 |---|---|---|---|---|

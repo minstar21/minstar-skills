@@ -13,7 +13,7 @@
 3. 설치 미리보기와 대상 경로를 확인하고 --apply 성공 뒤 install 결과의 read_after_install 본문을 AI에 읽게 한다. 현재 대화에서 목적의 산출물까지 계속한다. 새 대화로 시작하면 프로젝트 경로·목표도 함께 준다.
 4. 각 GOAL.md의 산출물을 열어 원자료와 대조한다. 문서 인쇄 매수·특정 서식까지 필요하면 해당 최종 형식에서 확인한다. 코드 과제는 프로젝트에서 `python -B -m unittest discover -s tests -v`로 확인한다.
 
-설치는 실제 AI 모델을 실행하지 않는다. AI 작업은 사용하는 호스트의 계정·권한·사용량을 따른다. 실제 Gemini·Claude 모델·자동 선택과 사람의 편익은 미측정이다. 첫 독립 AI 사용자의 산출물·선택·막힌 안내와 경계 이탈은 [검수 기록](https://github.com/minstar21/minstar-agent-skills/tree/main/evals/first-goal)에 따로 보관한다.
+설치는 실제 AI 모델을 실행하지 않는다. AI 작업은 사용하는 호스트의 계정·권한·사용량을 따른다. 실제 Gemini·Claude 모델·자동 선택과 사람의 편익은 미측정이다. 첫 독립 AI 사용자의 산출물·선택·막힌 안내와 경계 이탈은 검수 기록 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))에 따로 보관한다.
 
 ## English
 

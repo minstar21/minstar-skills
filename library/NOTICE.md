@@ -7,7 +7,7 @@ Minstar 스킬 지침과 설치기는 프로젝트에서 작성했다. 데이터
 
 각 스킬의 `LICENSE.txt`는 Minstar MIT 전문이다. 선택 설치 후 해당 스킬 폴더를 전달할 때도 이 파일과 해당 폴더의 외부 라이선스 고지를 함께 보존한다.
 
-다른 데이터 자료의 참조·비교 범위는 [실험 기록](https://github.com/minstar21/minstar-agent-skills/tree/main/evals/tabular-work)에, 초기 조사 출처는 [조사 목록](catalog/upstreams.json)에 기록했다. 한글 폰트는 실행 환경에 설치된 글꼴을 사용한다.
+다른 데이터 자료의 참조·비교 범위는 [실험 기록](https://github.com/minstar21/minstar-skills/blob/main/library/evals/tabular-work)에, 초기 조사 출처는 [조사 목록](catalog/upstreams.json)에 기록했다. 한글 폰트는 실행 환경에 설치된 글꼴을 사용한다.
 
 외부 자료의 권리는 각 원저작자와 파일별 조건을 따른다. 이 저장소의 MIT 라이선스는 링크된 외부 자료·기관 문서·사용자 데이터의 권리를 바꾸지 않는다. Karpathy에서 착안한 커뮤니티 지침과 Karpathy 본인의 공식 배포물을 구별한다.
 

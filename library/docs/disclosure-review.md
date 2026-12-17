@@ -1,3 +1,5 @@
+> **과거 검토 기록 / Historical audit.** 이 문서의 비공개 상태·공개 전 조건은 당시 기록입니다. 현재 다운로드·지원·문의는 [공개 README](../../README.md)와 [SECURITY.md](../../SECURITY.md)를 따릅니다. / Follow the public README and security policy for current use.
+
 # 과거 기록 공개 범위와 출시 판단
 
 검토일: 2026-12-04. 기준 커밋: `1dfd7db5aaaf2dc8ab80e7719de000b6ebdd07b6`. **비공개 베타는 사용 가능하며, 현재 저장소의 이력을 그대로 공개하는 것은 보류한다.** 이번 작업은 공개할 내용·가릴 내용·연락 경로를 판정한 것이다. 과거 평가 원본·해시·Git 이력을 다시 쓰거나 삭제하지 않았다. [값을 제외한 파일별 분류](../catalog/disclosure-review.json)를 함께 본다.
