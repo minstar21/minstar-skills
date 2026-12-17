@@ -1,12 +1,12 @@
 # Minstar Skills
 
-[English](README.en.md) · [다운로드](https://github.com/minstar21/minstar-skills/releases/latest) · [일반 문의](https://github.com/minstar21/minstar-skills/issues) · [보안 제보](SECURITY.md)
+[English](README.en.md) · [ZIP 다운로드](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) · [처음부터 따라하기](docs/getting-started.md) · [일반 문의](https://github.com/minstar21/minstar-skills/issues) · [보안 제보](SECURITY.md)
 
 **연구·행정·데이터 업무를 AI에게 맡길 때 필요한 작업 지침 11개입니다.** 원자료를 확인하고, 수치와 해석을 검토하고, 독자가 이해할 수 있는 결과물을 작성하도록 안내합니다. 필요한 지침만 현재 프로젝트에서 사용합니다.
 
 ## 바로 시작
 
-1. [공개 배포 ZIP](https://github.com/minstar21/minstar-skills/releases/latest)에서 `minstar-skills-public.zip`을 받아 압축을 풉니다. 또는 이 저장소를 내려받습니다.
+1. [minstar-skills-public.zip 받기](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)를 눌러 압축을 한 번 풉니다. `README.md`와 `library` 폴더가 보이면 맞게 푼 것입니다. `minstar-public-snapshot-original.zip`은 과거 기록 보존용이므로 첫 사용에는 받지 않아도 됩니다. GitHub의 **Code → Download ZIP**으로 받아도 같은 `library` 폴더를 사용합니다.
 2. 아래 목록에서 현재 업무에 필요한 스킬 하나를 엽니다. 이미 목적과 자료가 있으면 예제 실습을 거치지 않습니다.
 3. AI에게 다음과 같이 요청합니다. 대괄호는 실제 경로와 목적에 맞게 바꿉니다.
 
@@ -21,10 +21,17 @@
 예: 연구자료 검토를 위해 `minstar-research-review` 하나를 설치합니다. `PROJECT_PATH`를 실제 프로젝트 폴더로 바꿉니다.
 
 ```text
-python -X utf8 -B scripts/manage.py install --skills minstar-research-review --runtime codex --project "PROJECT_PATH"
+python -X utf8 -B scripts/manage.py install --skills minstar-research-review --runtime codex --scope project --project "PROJECT_PATH"
 ```
 
-출력의 대상 폴더·변경 목록을 확인한 뒤 같은 명령 끝에 `--apply`를 붙입니다. 오류가 나면 중단합니다. 성공하면 출력의 `read_after_install` 경로를 AI가 읽고 원래 과제를 이어가게 하세요.
+출력의 대상 폴더·변경 목록이 맞으면 아래 적용 명령을 실행합니다. `PROJECT_PATH`는 위와 같은 실제 경로를 사용합니다. 오류가 나면 다음 명령을 실행하지 않습니다.
+
+```text
+python -X utf8 -B scripts/manage.py install --skills minstar-research-review --runtime codex --scope project --project "PROJECT_PATH" --apply
+python -X utf8 -B scripts/manage.py status --runtime codex --scope project --project "PROJECT_PATH"
+```
+
+상태 출력의 파일이 `ok`인지 확인합니다. AI에게 설치 출력의 `read_after_install` 경로를 읽고 원래 과제를 이어가도록 요청하세요. 설치는 Python 실행이며, 보고서 작성은 AI 대화에서 진행합니다. [폴더 예시·순서·오류 해결](docs/getting-started.md)
 
 | 호스트 | 설치 옵션 | 프로젝트 경로 |
 |---|---|---|
@@ -54,7 +61,7 @@ Gemini·Claude는 파일 배치 호환 범위이며 실제 CLI 효과는 미측�
 
 ## 선택 실습과 검증 기록
 
-수치 검산 도구가 필요하면 [원자료→수정→재검산 실습](snapshot/DEMO.md)을 따라갑니다. 이 공개본의 `library`는 이미 풀려 있으므로 **안쪽 ZIP을 다시 풀지 않고 `library`에서 실습 명령을 실행**합니다. 실습에 쓰는 합성 자료와 기대 종료 코드는 자기 업무의 정답을 대신하지 않습니다. [도구 시작 화면](library/START.html)은 내려받은 파일을 브라우저에서 엽니다.
+수치 검산 도구가 필요하면 [현재 배포본의 검산 실습](docs/getting-started.md#선택-검산-실습)을 따라갑니다. **압축은 한 번만 풀고 `library`에서 명령을 실행**합니다. 실습에 쓰는 합성 자료와 기대 종료 코드는 자기 업무의 정답을 대신하지 않습니다. [도구 시작 화면](library/START.html)은 내려받은 파일을 브라우저에서 엽니다.
 
 - 기반 판본: `skills-v0.3.35`, 공개 후보: `snapshot-v0.1.9`.
 - 가림 후 새 환경에서 설치→오류 진단→보고서 사본 수정→재검산을 한 번 확인했습니다. 잘못된 분모 `7건 중 2건`을 원자료의 유효 5건에 맞춰 `5건 중 2건(40.00%)`으로 고친 뒤 통과했습니다.
@@ -63,7 +70,7 @@ Gemini·Claude는 파일 배치 호환 범위이며 실제 CLI 효과는 미측�
 
 ## 공개본 구성과 문의
 
-`library/`는 검증된 스킬·도구의 원본 파일입니다. `snapshot/`은 과거 가림 처리·평가·승인 전 문서를 그대로 보존한 기록입니다. 그 안과 라이브러리의 기존 문서에 나오는 비공개 상태·미확보 제보 경로·원본 저장소 링크는 당시 기록이며, 현재 공개 상태와 문의 경로는 **이 README와 SECURITY.md**를 따릅니다. 과거 기록의 `false` 값을 사후 변경하지 않았습니다. [해시·공개 변경 범위](PUBLICATION.md)
+`library/`는 현재 사용하는 스킬·도구와 공개용 안내입니다. 스킬의 작업 절차와 Python 코드는 그대로 두고 다운로드·문의·실행 위치 안내를 고쳤습니다. `snapshot/`과 과거 감사 문서는 보존용 기록입니다. 그 안의 비공개 상태·승인 전 조건은 당시 기록이며 현재 사용 조건이 아닙니다. 현재 문의 경로는 **이 README와 SECURITY.md**를 따릅니다. 과거 기록의 `false` 값을 사후 변경하지 않았습니다. [해시·공개 변경 범위](PUBLICATION.md)
 
 일반 오류·사용 질문·문서 개선은 [Issues](https://github.com/minstar21/minstar-skills/issues)에 올려 주세요. 인증정보·개인정보·기관 내부자료는 첨부하지 마세요. 보안 취약점은 [비공개 제보 양식](https://github.com/minstar21/minstar-skills/security/advisories/new)을 사용합니다. Actions는 비활성화하며, 원본 저장소와 과거 Git 이력은 비공개로 보존합니다.
 

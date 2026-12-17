@@ -2,9 +2,9 @@
 
 보고서에서 검토할 문장을 하나 선택한다. 원래 열 이름을 유지한 채 아래 한 줄을 채운다.
 
-아래 명령 예시는 작업 대상에 `scripts/research_claims.py`와 해당 판본의 사용 안내가 함께 있을 때만 적용한다. 이 도구는 설치 스킬에 포함되지 않으며, 없으면 원자료로 직접 검산한다. 검수 원장의 JSON에 `direct_full_text_panel`이 있거나 전후 비교 JSON에 사례별 `rows[].labels`가 있으면 제공된 도구로 원본과 보고문을 대조한다. 전후 비교에서는 승인된 기준 방법·비교 방법과 분석 집단을 확인한다. 발급한 연구표는 결과 파일의 계획과 표의 보고서 ID를 함께 사용한다. [한영 예제와 실행 명령](https://github.com/minstar21/minstar-agent-skills/tree/main/examples/research-json)
+아래 명령 예시는 작업 대상에 `scripts/research_claims.py`와 해당 판본의 사용 안내가 함께 있을 때만 적용한다. 이 도구는 설치 스킬에 포함되지 않으며, 없으면 원자료로 직접 검산한다. 검수 원장의 JSON에 `direct_full_text_panel`이 있거나 전후 비교 JSON에 사례별 `rows[].labels`가 있으면 제공된 도구로 원본과 보고문을 대조한다. 전후 비교에서는 승인된 기준 방법·비교 방법과 분석 집단을 확인한다. 발급한 연구표는 결과 파일의 계획과 표의 보고서 ID를 함께 사용한다. 한영 예제와 실행 명령 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))
 
-여러 방법을 나란히 실은 표는 머리글·구분선·행 이름을 함께 읽는다. 왼쪽 위 제목을 분석 집단에, 열 제목을 방법 키에, 복구·손상 행 이름을 기준 방법에 연결한다. 연구 고유 집단 제목은 연구 방법 절에서 확인한 별도 정의를 `--cohort-definitions`로 전달한다. [정상 표와 변경된 표의 검산](https://github.com/minstar21/minstar-agent-skills/tree/main/examples/research-json#오디오-결과표-검산)
+여러 방법을 나란히 실은 표는 머리글·구분선·행 이름을 함께 읽는다. 왼쪽 위 제목을 분석 집단에, 열 제목을 방법 키에, 복구·손상 행 이름을 기준 방법에 연결한다. 연구 고유 집단 제목은 연구 방법 절에서 확인한 별도 정의를 `--cohort-definitions`로 전달한다. 정상 표와 변경된 표의 검산 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))
 
 | 독자에게 전달할 주장 | 한 건의 단위 | 포함한 집단과 제외 조건 | 분자 / 분모 | 원자료 위치 | 검산한 문장 |
 |---|---|---|---|---|---|
@@ -14,4 +14,4 @@
 
 **같은 사례의 전후 비교.** 사례 ID로 두 판정을 짝짓고 중복·누락을 센다. 복구율의 분모는 처음 오답 또는 유보였던 사례, 손상률의 분모는 처음 정답이었던 사례다. 예를 들어 12건 중 기존 정답이 8건이고 오답 4건에서 2건을 복구한 경우, 복구율은 2/4다. 기존 정답을 1건 잃었다면 손상은 1/8이고 수정 후 정답은 9/12다. 검수 기준을 통과한 사례만 분석할 때는 해당 집단으로 다시 계산한다. 적격 사례가 0건이면 비율을 비워 둔다.
 
-**후속 검산의 근거 선택.** 다른 사례를 재검토하는 과제라면 지난번 확인한 ID를 제외하고, 분석 집단에서 분자에 든 사례 한 건과 분모에만 든 사례 한 건을 고른다. 각 ID의 녹음 참조값과 두 방법의 전후 판정을 원자료에서 대조한다. 발급본과 pilot.10 이상이 있으면 두 행을 `evidence.json`에 적어 `audio` 명령에 `--evidence evidence.json`을 추가하고, 복구율에는 `--metric recovery`, 손상률에는 `--metric damage`를 지정한다. [파일 서식과 검산 명령](https://github.com/minstar21/minstar-agent-skills/blob/v0.2.0-pilot.10/docs/research-pilot.md#직접-고른-두-근거-행의-대조)
+**후속 검산의 근거 선택.** 다른 사례를 재검토하는 과제라면 지난번 확인한 ID를 제외하고, 분석 집단에서 분자에 든 사례 한 건과 분모에만 든 사례 한 건을 고른다. 각 ID의 녹음 참조값과 두 방법의 전후 판정을 원자료에서 대조한다. 발급본과 pilot.10 이상이 있으면 두 행을 `evidence.json`에 적어 `audio` 명령에 `--evidence evidence.json`을 추가하고, 복구율에는 `--metric recovery`, 손상률에는 `--metric damage`를 지정한다. 파일 서식과 검산 명령 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))

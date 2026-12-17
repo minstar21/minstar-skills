@@ -1,3 +1,5 @@
+> **과거 검토 기록 / Historical audit.** 이 문서의 비공개 상태·공개 전 조건은 당시 기록입니다. 현재 다운로드·지원·문의는 [공개 README](../../README.md)와 [SECURITY.md](../../SECURITY.md)를 따릅니다. / Follow the public README and security policy for current use.
+
 # 공개 준비 검토
 
 현재 개발 완료 범위와 남은 공개 조건은 [최종 판정](release-closeout.md#최종-판정)을 봅니다. 아래 수치와 사전 점검은 당시 자료에 대한 기록이며 최신 스냅샷 전수 검사로 해석하지 않습니다.
@@ -12,7 +14,7 @@
 
 11개 스킬을 7개 프로필로 선택 설치하는 지침 라이브러리다. 연구·행정·표 데이터·코드 작업에 필요한 절차를 제공한다. 보고서 검산·입력 연결 도구는 선택 보조 도구이며, `evals/`의 평가 도구와 기록은 유지관리용이다. `core`는 의도 확인·목표 유지·결과 설명, `data`는 전처리·집계·시각화, `research`는 연구 검토, `administration`은 행정 보고, `software`는 코드 수정, `audits`는 연구·코드 검토, `maintainer`는 지침 갱신을 묶는다. 연구 검토가 두 프로필에 들어가므로 프로필 항목 12개와 고유 스킬 11개를 구별한다.
 
-검토한 원본은 `skills/*/SKILL.md`, `profiles/*.json`, [설치기](../scripts/manage.py), [라이브러리 빌더](https://github.com/minstar21/minstar-agent-skills/blob/main/scripts/build_release.py), [플러그인 빌더](https://github.com/minstar21/minstar-agent-skills/blob/main/scripts/build_plugins.py), [README](../README.md), [권리 고지](../NOTICE.md), [출처 기록](../catalog/upstreams.json), [지원 범위](support.md)다. 이 검토는 외부 원문·최신 플랫폼 규격을 새로 검증한 라이선스 심사나 호환성 인증이 아니다.
+검토한 원본은 `skills/*/SKILL.md`, `profiles/*.json`, [설치기](../scripts/manage.py), 라이브러리 빌더 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)), 플러그인 빌더 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)), [README](../README.md), [권리 고지](../NOTICE.md), [출처 기록](../catalog/upstreams.json), [지원 범위](support.md)다. 이 검토는 외부 원문·최신 플랫폼 규격을 새로 검증한 라이선스 심사나 호환성 인증이 아니다.
 
 ## 첫 설치
 
@@ -26,13 +28,13 @@
 | 로컬 검산 | 지원 JSON/CSV·문장·표·차트의 계산을 명시한 규칙으로 대조 | 임의 문서 의미·원자료 진위·연구 타당성·기관 승인은 별도 검토 |
 | 플러그인 | 같은 스킬 원본에서 portable/Codex/Claude manifest와 선택 카탈로그를 생성. 이전 Codex 메타데이터·임시 캐시 시험 기록 존재 | 모델 세션 활성화, Claude 네이티브 설치, 다른 CLI 판본·공식 디렉터리 심사는 미확인 |
 
-라이브러리 ZIP과 플러그인은 별도 판본이다. 현재 추천 대상·과거 배포본의 구분은 [지원 문서](support.md), 포장 구조·이전 영수증은 [플러그인 안내](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/plugins.md)를 따른다. 빌더는 커밋된 소스만 읽으므로 로컬 수정이 이미 받은 ZIP에 포함됐다고 설명하면 안 된다. `RELEASE.json` 또는 `PACKAGE.json`의 `source_commit`과 체크섬은 동일성 근거이며 안전성·플랫폼 승인의 보증은 아니다.
+라이브러리 ZIP과 플러그인은 별도 판본이다. 현재 추천 대상·과거 배포본의 구분은 [지원 문서](support.md), 포장 구조·이전 영수증은 플러그인 안내 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))를 따른다. 빌더는 커밋된 소스만 읽으므로 로컬 수정이 이미 받은 ZIP에 포함됐다고 설명하면 안 된다. `RELEASE.json` 또는 `PACKAGE.json`의 `source_commit`과 체크섬은 동일성 근거이며 안전성·플랫폼 승인의 보증은 아니다.
 
 ## 권리와 자료
 
 Minstar 작성물은 MIT이며 선택 설치한 스킬에도 `LICENSE.txt`가 있다. SNL-UCSB 시각화 스타일 수정본과 소스 검증용 KOSIS fixture는 각각 MIT 고지를 보존한다. KOSIS fixture는 설치 프로필·라이브러리 ZIP의 데이터에 포함되지 않는다. 출처 고지의 보존과 데이터 자체의 배포를 구별한다. 다른 조사 대상은 [출처 기록](../catalog/upstreams.json)의 참고·변형·미도입 결정을 따른다. 링크된 외부 데이터·폰트·기관 문서는 Minstar의 MIT 허가로 재배포 권한이 생기지 않는다.
 
-[2026-11-24 감사](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/release-audit.md)는 당시 수집한 Git 객체·기존 ZIP·고정 원문의 고지 대조 결과로 재사용한다. 이번 작업에서 이력·ZIP을 다시 전수 검사하거나 외부 라이선스 원문을 재조회하지 않았다. 이후 변경분·새 배포물·탐지 밖 자료·기여자 동의까지 그 감사가 보증하지 않는다. Git 기여자 식별 메타데이터는 이력에 남아 있으며, 공개 범위에 대한 소유자·해당 기여자의 확인이 필요하다.
+2026-11-24 감사 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))는 당시 수집한 Git 객체·기존 ZIP·고정 원문의 고지 대조 결과로 재사용한다. 이번 작업에서 이력·ZIP을 다시 전수 검사하거나 외부 라이선스 원문을 재조회하지 않았다. 이후 변경분·새 배포물·탐지 밖 자료·기여자 동의까지 그 감사가 보증하지 않는다. Git 기여자 식별 메타데이터는 이력에 남아 있으며, 공개 범위에 대한 소유자·해당 기여자의 확인이 필요하다.
 
 ## 유지관리
 

@@ -13,4 +13,4 @@
 
 지적에는 파일·위치, 재현 입력 또는 실제 호출자, 사용자 영향, 필요한 최소 수정과 검증을 붙인다. ‘긴 코드’와 ‘결함’을 동일시하지 않는다. 중대한 오류를 고치는 작업에 무관한 전면 리팩터링을 요구하지 않는다. 단위가 다른 작업·완료 조건이 다른 실행의 시간과 토큰을 생산성 순위로 비교하지 않는다.
 
-참고한 원리는 Linus distillation의 정확성 우선순위, Karpathy의 최소 변경, Ponytail의 최소한의 완전한 구현과 호출자 추적이다. [판본·구현·평가 한계](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/harness-review-20261125.md)를 확인한다. 이 참조는 Minstar 자체 문장이다. 외부 인물의 말투·고정 심각도·훅·사용량 수집·중단 장치를 설치하지 않는다.
+참고한 원리는 Linus distillation의 정확성 우선순위, Karpathy의 최소 변경, Ponytail의 최소한의 완전한 구현과 호출자 추적이다. 판본·구현·평가 한계 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))를 확인한다. 이 참조는 Minstar 자체 문장이다. 외부 인물의 말투·고정 심각도·훅·사용량 수집·중단 장치를 설치하지 않는다.

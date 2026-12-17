@@ -2,7 +2,7 @@
 
 처음 사용하는 경우 [사용 안내](user-guide.md)에서 준비부터 첫 작업까지 순서대로 따라가세요. 이 페이지는 선택 옵션과 설치 범위를 자세히 설명합니다.
 
-자기 자료가 있으면 [현재 목적부터 시작](../README.md#내-자료로-바로-시작)합니다. 이번 대화에서 허용된 라이브러리 본문을 직접 읽어 쓸 수 있으면 복사 설치는 생략할 수 있습니다. 프로젝트에서 계속 쓸 파일이 필요하거나 설치 요청이 있을 때 아래 명령을 사용합니다.
+자기 자료가 있으면 [현재 목적부터 시작](../../README.md#바로-시작)합니다. 이번 대화에서 허용된 라이브러리 본문을 직접 읽어 쓸 수 있으면 복사 설치는 생략할 수 있습니다. 프로젝트에서 계속 쓸 파일이 필요하거나 설치 요청이 있을 때 아래 명령을 사용합니다.
 
 현재 작업에 필요한 스킬 하나부터 고릅니다. 이미 설치된 본문을 읽을 수 있거나 프로젝트 지침으로 충분하면 바로 작업을 진행합니다. 전체 목록과 업무 이름은 [README](../README.md), 겹치는 역할은 [스킬별 역할](skill-map.md)에서 확인하세요.
 
@@ -27,7 +27,7 @@ python -B scripts/manage.py choose --task research --runtime codex --scope proje
 
 ## 설치 미리보기와 적용
 
-저장소나 ZIP 루트에서 실행하며 `PROJECT_PATH`를 기존 작업 폴더로 바꿉니다.
+공개 ZIP의 `library` 폴더에서 실행하며 `PROJECT_PATH`를 기존 작업 폴더로 바꿉니다.
 
 ```text
 python -B scripts/manage.py install --skills minstar-research-review --runtime codex --scope project --project "PROJECT_PATH"
@@ -93,7 +93,7 @@ python -B scripts/manage.py uninstall --skills minstar-research-review --runtime
 
 ## English
 
-Start with the actual goal and source files using the [own-materials route](../README.en.md#start-with-your-own-materials). Read permitted supplied bodies directly for the current conversation when sufficient; installation is a separate choice for a requested or persistent project copy. Choose needed roles using the [skill-role table](skill-map.md). If an installed skill or existing project guidance already suffices, continue the work. Optional `choose --task research|administration|data|software|report|review|maintenance` returns fixed candidates and preview commands; it does not inspect your project or install anything. Profiles are optional bundles.
+Start with the actual goal and source files using the [own-materials route](../../README.en.md#first-task). Read permitted supplied bodies directly for the current conversation when sufficient; installation is a separate choice for a requested or persistent project copy. Choose needed roles using the [skill-role table](skill-map.md). If an installed skill or existing project guidance already suffices, continue the work. Optional `choose --task research|administration|data|software|report|review|maintenance` returns fixed candidates and preview commands; it does not inspect your project or install anything. Profiles are optional bundles.
 
 ### Goal-only request
 
@@ -130,4 +130,4 @@ Use runtime `gemini` or `claude` as appropriate. Codex/Gemini use `.agents/skill
 
 For example: “Use minstar-data-analysis to calculate monthly counts and completion rates from this CSV. Exclude cancellations from the denominator, check duplicate IDs and zero denominators, and leave reproducible code and a result table in the analysis folder. Preserve sources and state calculation rules and remaining checks.”
 
-Use the status/update/removal commands above with the same project and runtime. Updates and removal remain previews until `--apply`; preserve local edits. User-wide installation (`--scope user`) and instruction templates (`--guidance codex|gemini|claude`) are separate choices. Keep project sources and institutional rules local. See [support and runtime limits](support.md) and [evaluation history](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/evaluation-history.md).
+Use the status/update/removal commands above with the same project and runtime. Updates and removal remain previews until `--apply`; preserve local edits. User-wide installation (`--scope user`) and instruction templates (`--guidance codex|gemini|claude`) are separate choices. Keep project sources and institutional rules local. See [support and runtime limits](support.md) and evaluation history ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)).

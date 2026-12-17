@@ -1,0 +1,142 @@
+{
+  "revision": "snapshot-v0.1.9-docs.1",
+  "changed_files": [
+    "PUBLICATION.md",
+    "README.en.md",
+    "README.md",
+    "docs/getting-started.en.md",
+    "docs/getting-started.md",
+    "library/CONTRIBUTING.md",
+    "library/NOTICE.md",
+    "library/PRIVACY.md",
+    "library/README.en.md",
+    "library/README.md",
+    "library/RELEASE.json",
+    "library/SECURITY.md",
+    "library/START.html",
+    "verification/public-onboarding-docs1.json",
+    "library/docs/choose-skills.md",
+    "library/docs/disclosure-review.md",
+    "library/docs/prepublish-review.md",
+    "library/docs/public-readiness.md",
+    "library/docs/release-closeout.md",
+    "library/docs/runtime-compatibility.md",
+    "library/docs/skill-map.md",
+    "library/docs/support.md",
+    "library/docs/user-guide.en.md",
+    "library/docs/user-guide.md",
+    "library/examples/data-report/README.md",
+    "library/examples/project-goals/README.md",
+    "library/skills/minstar-code-review/references/completion-review.md",
+    "library/skills/minstar-data-analysis/references/review-denominators.md",
+    "library/templates/global/common.md"
+  ],
+  "private_material_labels": [
+    {
+      "file": "library/docs/choose-skills.md",
+      "missing_private_path": "docs/evaluation-history.md"
+    },
+    {
+      "file": "library/docs/prepublish-review.md",
+      "missing_private_path": "docs/release-audit.md"
+    },
+    {
+      "file": "library/docs/public-readiness.md",
+      "missing_private_path": "scripts/build_release.py"
+    },
+    {
+      "file": "library/docs/public-readiness.md",
+      "missing_private_path": "scripts/build_plugins.py"
+    },
+    {
+      "file": "library/docs/public-readiness.md",
+      "missing_private_path": "docs/plugins.md"
+    },
+    {
+      "file": "library/docs/public-readiness.md",
+      "missing_private_path": "docs/release-audit.md"
+    },
+    {
+      "file": "library/docs/release-closeout.md",
+      "missing_private_path": "evals/fresh-purpose0334/README.md"
+    },
+    {
+      "file": "library/docs/release-closeout.md",
+      "missing_private_path": "evals/unnamed-routing0332-work/README.md"
+    },
+    {
+      "file": "library/docs/release-closeout.md",
+      "missing_private_path": "docs/evaluation-history.md"
+    },
+    {
+      "file": "library/docs/runtime-compatibility.md",
+      "missing_private_path": "evals/skill-utility/README.md"
+    },
+    {
+      "file": "library/docs/runtime-compatibility.md",
+      "missing_private_path": "evals/native-feedback/README.md"
+    },
+    {
+      "file": "library/docs/runtime-compatibility.md",
+      "missing_private_path": "docs/plugins.md"
+    },
+    {
+      "file": "library/docs/skill-map.md",
+      "missing_private_path": "docs/evaluation-history.md"
+    },
+    {
+      "file": "library/docs/support.md",
+      "missing_private_path": "evals/blind-reuse"
+    },
+    {
+      "file": "library/docs/support.md",
+      "missing_private_path": "evals/selective-use"
+    },
+    {
+      "file": "library/docs/support.md",
+      "missing_private_path": "evals/repeated-use"
+    },
+    {
+      "file": "library/docs/support.md",
+      "missing_private_path": "evals/scoped-first-use"
+    },
+    {
+      "file": "library/examples/data-report/README.md",
+      "missing_private_path": "evals/report-repair/README.md"
+    },
+    {
+      "file": "library/examples/data-report/README.md",
+      "missing_private_path": "evals/tabular-work/README.md"
+    },
+    {
+      "file": "library/examples/project-goals/README.md",
+      "missing_private_path": "evals/first-goal"
+    },
+    {
+      "file": "library/skills/minstar-code-review/references/completion-review.md",
+      "missing_private_path": "docs/harness-review-20261125.md"
+    },
+    {
+      "file": "library/skills/minstar-data-analysis/references/review-denominators.md",
+      "missing_private_path": "examples/research-json"
+    },
+    {
+      "file": "library/skills/minstar-data-analysis/references/review-denominators.md",
+      "missing_private_path": "examples/research-json"
+    },
+    {
+      "file": "library/skills/minstar-data-analysis/references/review-denominators.md",
+      "missing_private_path": "docs/research-pilot.md"
+    }
+  ],
+  "snapshot_preserved": true,
+  "python_code_unchanged": true,
+  "new_benchmarks": false,
+  "actions_run": false,
+  "entry_pages_checked": 14,
+  "local_file_links_checked": 92,
+  "documented_install_preview_apply_status": "passed",
+  "installed_files_ok": 8,
+  "skill_body_preserved": true,
+  "scope": "one local installer smoke; no model benchmark; no Actions; no native model CLI"
+}

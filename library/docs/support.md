@@ -12,7 +12,7 @@
 | Installer path protection | Reject symlinks and junction mount-point tags at the managed root and below before writes, including systems without `Path.is_junction` | Actual Windows root/internal/outside junctions tested; synthetic metadata for other reparse tags. Ancestors above the selected root and cloud-file behavior are not comprehensively checked |
 | Copied skill files | Preserve local edits; explicit preview/apply/update/remove; 11 skills, 7 profiles | Codex/Gemini/Claude directory and byte contracts tested as files |
 | Codex plugin metadata | Experimental native catalog API on CLI 0.171.0-alpha.13.2 | Catalog + isolated data cache install/check/remove. Different CLI versions and automatic model choice require a separate check |
-| Historical AI first-use trials | Guided walkthroughs plus blinded preparation/reuse with Codex-hosted researcher/admin subagents | Eight matched 0.3.0/no-added-body submissions and four new-record follow-ups. These historical trials shared host instructions; human benefit and native implicit selection remain unmeasured. [Receipts](https://github.com/minstar21/minstar-agent-skills/tree/skills-v0.3.1/evals/blind-reuse) |
+| Historical AI first-use trials | Guided walkthroughs plus blinded preparation/reuse with Codex-hosted researcher/admin subagents | Eight matched 0.3.0/no-added-body submissions and four new-record follow-ups. These historical trials shared host instructions; human benefit and native implicit selection remain unmeasured. Receipts ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)) |
 | Gemini CLI account access | Individual free / Google AI Pro / Ultra service ended 2026-06-18; enterprise schedules and API access are separate | Official account documentation checked 2026-12-14. Existing `gemini` installer alias remains a file-layout route, not an access guarantee |
 | Antigravity | Project `.agents/skills` and GEMINI/AGENTS context described by official migration documentation | Documentation alignment only; native installation, authentication and automatic activation unmeasured |
 | Gemini / Claude / Antigravity actual CLI | Excluded from current model-effect evaluation | No blocked CLI authentication attempts, executions or retries |
@@ -20,13 +20,11 @@
 
 Host/account details and current official links: [runtime compatibility](runtime-compatibility.md). File-copy success, native activation and observed task quality are separate claims.
 
-<!-- releases:start -->
-**Release target / 추천 배포 대상:** [skills-v0.3.35](https://github.com/minstar21/minstar-agent-skills/releases/tag/skills-v0.3.35). The manifest describes this source's release target; confirm actual publication and asset availability on the release page. [plugins-v0.1.2](https://github.com/minstar21/minstar-agent-skills/releases/tag/plugins-v0.1.2) is a separate older plugin snapshot; [v0.2.0-pilot.10](https://github.com/minstar21/minstar-agent-skills/releases/tag/v0.2.0-pilot.10) is archived. Neither automatically receives current skill changes. Old archives remain immutable: inspect `source_commit` in `RELEASE.json` / `PACKAGE.json` and the matching checksum/verification receipt.
+**Public download / 公開配布:** [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip). The baseline skills are skills-v0.3.35; current public documentation and its revision are identified in [PUBLICATION.md](../../PUBLICATION.md). Old assets are immutable and do not update automatically.
 
-`minstar21` maintains the skill library, installer and supported calculation schemas. No hosted service, automatic update or response-time SLA is provided.
-<!-- releases:end -->
+`minstar21` maintains the skills and local tools. No hosted service, automatic update or response-time SLA is provided.
 
-Release documentation is generated only inside marked blocks from `catalog/releases.json`. After an authorized release-target change, run `python -B scripts/release_docs.py --write`, then `python -B scripts/release_docs.py --check`. The check is read-only and exits 1 on drift; it does not query GitHub publication state.
+This separate public distribution maintains its download links in the root README and uses a new public documentation revision. Historical private release generators are not the source of current public download URLs.
 
 When Python/host APIs change, stop on incompatibility and retain the input/error/version. Validate the affected path locally before marking the new version supported. Reuse unchanged test receipts; do not run routine Actions or model benchmarks on every documentation edit. If an authentication or policy boundary blocks a CLI, leave that behavior unmeasured.
 
@@ -34,8 +32,8 @@ When Python/host APIs change, stop on incompatibility and retain the input/error
 
 Optional input inspection: `python -B scripts/check_input.py SOURCE [--plan PLAN.json] --lang en` (default language ko). `ready` confirms supported input compatibility and always has `report_checked=false`; run the proposed checker separately. [Supported shapes and next steps](input-compatibility.md). Report checks cover only the documented schemas and rules.
 
-Historical synthetic studies and their limits remain in [selective use](https://github.com/minstar21/minstar-agent-skills/tree/skills-v0.3.2/evals/selective-use), [repeated use](https://github.com/minstar21/minstar-agent-skills/tree/skills-v0.3.3/evals/repeated-use) and [scoped first use](https://github.com/minstar21/minstar-agent-skills/tree/main/evals/scoped-first-use). They do not establish human benefit, a stable speed gain, native automatic discovery or a host OS sandbox. Installer protections cover managed files; other AI access depends on host permissions. For page-limited outputs, inspect the actual PDF or print preview with an approved output tool.
+Historical synthetic studies and their limits remain in selective use ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)), repeated use ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)) and scoped first use ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)). They do not establish human benefit, a stable speed gain, native automatic discovery or a host OS sandbox. Installer protections cover managed files; other AI access depends on host permissions. For page-limited outputs, inspect the actual PDF or print preview with an approved output tool.
 
-The source remains private. A release target or this support document does not authorize publication; public release requires a separate owner decision and the [public-readiness checks](public-readiness.md).
+The public snapshot is available without private-source permissions. The original source history stays private. Current security reports use [GitHub private reporting](https://github.com/minstar21/minstar-skills/security/advisories/new). Earlier readiness documents are historical audits, not outstanding user setup steps.
 
 [제품 구조·고정 출시 검사 / Product scope and fixed local checks](release-closeout.md)

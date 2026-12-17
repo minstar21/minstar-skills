@@ -54,4 +54,4 @@
 | `audits` | 연구·코드 검토 | research-review, code-review |
 | `maintainer` | 지침 관리 | skill-update |
 
-프로필은 도구 설치·모델 실행·자료 전송 권한을 추가하지 않습니다. [지원·검증 범위](support.md) · [평가 기록](https://github.com/minstar21/minstar-agent-skills/blob/main/docs/evaluation-history.md)
+프로필은 도구 설치·모델 실행·자료 전송 권한을 추가하지 않습니다. [지원·검증 범위](support.md) · 평가 기록 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))
