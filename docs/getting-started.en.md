@@ -2,6 +2,10 @@
 
 [README](../README.en.md) · [한국어](getting-started.md)
 
+## Start with the repository and your goal
+
+Open your project in the AI host and copy the [Codex, Gemini or Claude starter prompt](../README.en.md#starter-prompts-by-host). Keep the repository URL and replace the goal line. Use available project sources; essential missing materials may require a question. Direct reading can skip installation and practice; follow the steps below only when downloading or installing a reusable copy.
+
 ## Download and locate the library
 
 Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract once. No private-repository permission is required. You should see README.md, library/ and snapshot/. The original snapshot ZIP is historical, not the first-use download. Leave snapshot/ alone unless reviewing old evidence.
