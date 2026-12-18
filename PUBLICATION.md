@@ -36,3 +36,7 @@ Some old evaluation summaries and design notes were never included in the approv
 ## Visual design extension
 
 `skills-v0.3.36` adds optional minstar-visual-design for document/image/video art direction (12 skills, 8 profiles). Open Color palette/MIT are vendored unchanged; frontend-design and Remotion are conceptual references. Scientific chart semantics stay under data visualization. Original evidence and frozen snapshot are preserved. Installation and catalog checks do not establish subjective design gains or native model activation.
+
+## Rendered visual-design examples
+
+`skills-v0.3.37` includes local A4 PDF, vector poster and 16-second H.264 MP4 X/Y demonstrations, editable source and an independent initial/final review. Content-preservation and visibility issues found in the first Y were corrected together and reflected in the design instructions. Same font family, changed hierarchy; no paid API, generative-image model, GPU, Actions, randomized model comparison or human reading-time study. The original snapshot/evidence remains unchanged.

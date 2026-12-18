@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+<rect x="0" y="0" width="1000" height="1400" fill="#212529"/>
+<text x="70" y="90" font-family="Malgun Gothic,sans-serif" font-size="29" font-weight="700" fill="#ffc078">도시기록 밤산책</text>
+<text x="70" y="211" font-family="Malgun Gothic,sans-serif" font-size="82" font-weight="700" fill="#ffffff">도시의 밤,</text>
+<text x="70" y="317" font-family="Malgun Gothic,sans-serif" font-size="82" font-weight="700" fill="#ffffff">기록을 걷다</text>
+<rect x="90.0" y="552.0" width="90.2" height="143.0" fill="#343a40"/>
+<rect x="108.7" y="579.5" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="108.7" y="627.9" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="108.7" y="676.3" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="205.5" y="453.0" width="90.2" height="242.00000000000003" fill="#343a40"/>
+<rect x="224.2" y="480.5" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="224.2" y="528.9" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="224.2" y="577.3" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="321.0" y="508.0" width="90.2" height="187.00000000000003" fill="#343a40"/>
+<rect x="339.7" y="535.5" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="339.7" y="583.9" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="339.7" y="632.3" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="436.5" y="387.0" width="90.2" height="308.0" fill="#343a40"/>
+<rect x="455.2" y="414.5" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="455.2" y="462.9" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="455.2" y="511.3" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="552.0" y="486.0" width="90.2" height="209.00000000000003" fill="#343a40"/>
+<rect x="570.7" y="513.5" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="570.7" y="561.9" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="570.7" y="610.3" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="667.5" y="431.0" width="90.2" height="264.0" fill="#343a40"/>
+<rect x="686.2" y="458.5" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="686.2" y="506.9" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<rect x="686.2" y="555.3" width="13.200000000000001" height="18.700000000000003" fill="#ffe066"/>
+<polyline points="50,750 210,820 440,765 740,845" fill="none" stroke="#ffc078" stroke-width="5"/>
+<text x="70" y="965" font-family="Malgun Gothic,sans-serif" font-size="91" font-weight="700" fill="#ffffff">02.20</text>
+<text x="490" y="948" font-family="Malgun Gothic,sans-serif" font-size="38" font-weight="400" fill="#ffffff">2027 · 18:30</text>
+<text x="70" y="1063" font-family="Malgun Gothic,sans-serif" font-size="35" font-weight="400" fill="#ffffff">온빛도서관 앞 집결</text>
+<text x="70" y="1126" font-family="Malgun Gothic,sans-serif" font-size="29" font-weight="400" fill="#ffffff">90분 · 정원 24명 · 신청 마감 02.17</text>
+<text x="70" y="1192" font-family="Malgun Gothic,sans-serif" font-size="28" font-weight="400" fill="#ffffff">준비물: 휴대전화·편한 신발</text>
+<text x="70" y="1244" font-family="Malgun Gothic,sans-serif" font-size="28" font-weight="400" fill="#ffffff">우천 시 실내 기록 워크숍</text>
+<rect x="70" y="1282" width="860" height="62" fill="#ffc078"/>
+<text x="92" y="1325" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="700" fill="#212529">신청: example.org/night-walk</text>
+<text x="70" y="1377" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="400" fill="#ffffff">합성 행사 · 실제 모집이 아닙니다</text>
+</svg>

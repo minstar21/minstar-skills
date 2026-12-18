@@ -1,5 +1,5 @@
 {
-  "version": "skills-v0.3.36",
+  "version": "skills-v0.3.37",
   "source_commit": "6c5915df2a84e80976a8dc8fdc7043acd98f4e32",
   "skill_count": 12,
   "skills": [
@@ -172,7 +172,7 @@
     "skills/minstar-task-focus/SKILL.md": "09a929c30ed0fd4021ff558f6dd84c7a7150877478e3458a165d98fc8a4ffe9b",
     "skills/minstar-visual-design/LICENSE-open-color.txt": "62f1f7f590dd772b61fe8e07eff8c52de11d545f3ba079bc25b38a82a6ea4bae",
     "skills/minstar-visual-design/LICENSE.txt": "13b1b385fe1871812831be5b1663f5c3d5ab768d3ca43e5aae0f6f6645502f14",
-    "skills/minstar-visual-design/SKILL.md": "6c28b87fd31ffb0c7fb060193759f935d4161fac2d5361843fe5211283fbbf85",
+    "skills/minstar-visual-design/SKILL.md": "0cdbd5d08dce5748d4d0f75297afc5e5cc0eac87cb30e9c8ff2483ebca32f4e1",
     "skills/minstar-admin-report/agents/openai.yaml": "69ea1514bab4d16b93cfa245813b7ace888a98577c875288b429917b67bc4518",
     "skills/minstar-admin-report/references/admin-workflow.md": "8e4282b553c2e531d0125923a71c37066ca8df8b8f111abf35cff837aa5f6953",
     "skills/minstar-admin-report/references/brief-formats.md": "ee1801aae075cfe6266abb0d7c1d3723c4a889ecdbc829c3369f6f8df49888b1",
@@ -211,7 +211,7 @@
     "skills/minstar-task-focus/agents/openai.yaml": "f3f690ceaceb24bfdf8e2e2d1013b9349a4ece7e9cf35fbf27017543d421bf67",
     "skills/minstar-visual-design/agents/openai.yaml": "f7074b46c4a0622418c842befce6471fc2203ae9043dca1444583374e42bb81e",
     "skills/minstar-visual-design/assets/open-color.json": "fdf2f910ba6dc9c907a46274ea74668813e65d6a5707f03167368bd3a671eb98",
-    "skills/minstar-visual-design/references/media.md": "375763ff469c4d8fc64e164613a36fd72c3128e1e9b11583c593efd88139be31",
+    "skills/minstar-visual-design/references/media.md": "051d85ed8dcd52eb62995522a8f7c08b7c861fcf0e682ebc0e3af4e26b088f19",
     "skills/minstar-visual-design/references/sources.json": "602750ef823123b40da16eac4e812c291509c062f92bc31f96f10836647d2d2d",
     "templates/global/common.md": "71d6fef5b1d4bd8b59fddaee86757af2053d3bbb14c40186f057adcffdb66c08",
     "templates/local-skills/README.md": "2651875871cd8a89b89b8528a6932cc8da2f44dcc13f3751659632527e9ae95a",
@@ -223,5 +223,5 @@
     "templates/projects/common/GEMINI.md": "02b8f7e72b3047cb86863262cfbf9e954ea48fa83f76684110ab345ada395c5d",
     "templates/projects/research/AGENTS.md": "8a90f32936f1288dba341145c280bfd0ebb047d49ad6c60ae4f575bdbcb9aa91"
   },
-  "distribution": "skills-v0.3.36"
+  "distribution": "skills-v0.3.37"
 }

@@ -80,6 +80,8 @@ No additional Python dependencies or paid API are required by these tools; your 
 
 For document, slide, image and video art direction, use [minstar-visual-design](library/skills/minstar-visual-design/SKILL.md). It chooses visual direction and color roles; media production still needs the host’s actual tools. Aesthetic improvements and native activation are unmeasured.
 
+[Document, poster and 16-second video examples with independent review](examples/visual-design/README.md) show composition, type hierarchy and information sequencing beyond palette changes. Initial defects and corrected artifacts are preserved. These are local authored demonstrations, not a causal model-effect study.
+
 ## Skills by task
 
 | Task | Skill ID |

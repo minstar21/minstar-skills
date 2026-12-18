@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1754" viewBox="0 0 1240 1754">
+<rect x="0" y="0" width="1240" height="1754" fill="#ffffff"/>
+<rect x="65" y="70" width="1110" height="150" fill="#edf2ff"/>
+<text x="100" y="152" font-family="Malgun Gothic,sans-serif" font-size="48" font-weight="700" fill="#212529">2월 교육 운영 보고</text>
+<rect x="65" y="285" width="1110" height="345" fill="#f1f3f5"/>
+<text x="100" y="352" font-family="Malgun Gothic,sans-serif" font-size="38" font-weight="700" fill="#212529">운영 현황</text>
+<text x="100" y="425" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">교육 6건 중 운영 종료 4건 (66.7%)</text>
+<text x="100" y="487" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">결과 확인 완료 2건 / 전체 6건 (33.3%)</text>
+<text x="100" y="549" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">운영 종료 중 결과 확인 2건 / 4건 (50.0%)</text>
+<rect x="65" y="700" width="1110" height="345" fill="#f1f3f5"/>
+<text x="100" y="767" font-family="Malgun Gothic,sans-serif" font-size="38" font-weight="700" fill="#212529">예산 현황 · 천원</text>
+<text x="100" y="840" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">승인액 2,250 / 지출액 1,160 (51.6%)</text>
+<text x="100" y="902" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">집행 예정 계약액 330</text>
+<text x="100" y="964" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">지출·계약 예정액 차감 잔액 760</text>
+<rect x="65" y="1115" width="1110" height="345" fill="#f1f3f5"/>
+<text x="100" y="1181" font-family="Malgun Gothic,sans-serif" font-size="38" font-weight="700" fill="#212529">다음 업무</text>
+<text x="100" y="1255" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">A02 결과 확인: 이담당 / 기한 확인 필요</text>
+<text x="100" y="1317" font-family="Malgun Gothic,sans-serif" font-size="30" font-weight="400" fill="#212529">A06 결과 확인: 담당·기한 확인 필요</text>
+<text x="80" y="1631" font-family="Malgun Gothic,sans-serif" font-size="25" font-weight="400" fill="#212529">근거: 합성 교육 원장 6건. 실제 기관 실적이 아닙니다.</text>
+<text x="80" y="1680" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="400" fill="#212529">합성 예제 · 같은 내용과 수치를 유지한 레이아웃 비교</text>
+</svg>

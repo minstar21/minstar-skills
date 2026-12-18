@@ -1,0 +1,33 @@
+{
+  "version": "skills-v0.3.37",
+  "document_pdf_extraction": {
+    "X": "key facts present; no unsupported year",
+    "Y": "key facts present; no unsupported year"
+  },
+  "video_decode": {
+    "X": {
+      "frames": 192,
+      "duration_seconds": 16,
+      "full_decode": "passed",
+      "realtime_human_viewing": false
+    },
+    "Y": {
+      "frames": 192,
+      "duration_seconds": 16,
+      "full_decode": "passed",
+      "realtime_human_viewing": false
+    }
+  },
+  "independent_review": "initial + revised artifacts inspected",
+  "generated_image_model_used": false,
+  "paid_api_gpu_actions_used": false,
+  "causal_skill_effect_measured": false,
+  "font_family_changed": false,
+  "same_family_hierarchy_changed": true,
+  "limits": [
+    "Authored baseline, not no-skill model output",
+    "Independent artifact review, not human usability trial",
+    "No real-time reading/comprehension test",
+    "Font/platform differences can change layout"
+  ]
+}
