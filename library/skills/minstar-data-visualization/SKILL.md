@@ -12,3 +12,5 @@ license: MIT
 - 한국어 글꼴은 출력 환경에 맞춘다. Matplotlib의 한글 글꼴·축 스타일이 필요하면 [figure_style.py](scripts/figure_style.py)의 `style_axis(ax, labels)`를 사용한다.
 - SVG 텍스트 선택이 필요하면 `svg.fonttype="none"`으로 저장하고 글자가 텍스트로 남는지 확인한다.
 - 저장한 그림을 실제 사용 크기로 열어 한글·잘림·범례를 확인한다. 표식 위치를 눈금과 대조하고 0과 미산출이 구분되는지 확인한다.
+
+문서·영상 전체의 아트 디렉션이 함께 필요할 때만 minstar-visual-design을 선택한다. 차트의 색은 범주·순서·불확실성의 의미를 유지하고, 장식 때문에 축·단위·범례·색 인코딩을 바꾸지 않는다.

@@ -95,3 +95,7 @@ python -X utf8 -B scripts/report_check.py table examples/mapped-inspections/raw.
 | 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/latest)에서 `minstar-skills-public.zip` 선택. 비공개 원본 접근 권한을 요청할 필요 없음 |
 
 파일 검증은 Releases의 SHA256SUMS와 `Get-FileHash ./minstar-skills-public.zip -Algorithm SHA256` 결과를 비교합니다. 일반 문의는 [Issues](https://github.com/minstar21/minstar-skills/issues), 취약점은 [비공개 보안 제보](https://github.com/minstar21/minstar-skills/security/advisories/new)를 사용하세요. 개인정보·인증정보·기관 내부자료는 첨부하지 마세요.
+
+## 디자인 업무
+
+문서·슬라이드·이미지·영상 제작은 목적에 “독자·매체·원하는 분위기·기존 브랜드”를 알려 주세요. 스킬은 `minstar-visual-design`, 선택 도구의 task는 `design`입니다. 이름을 몰라도 README의 업무 목록에서 선택할 수 있습니다. 생성·편집 도구가 없는 경우 기획 지침과 실제 렌더 완료를 구분합니다.

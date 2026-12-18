@@ -12,3 +12,5 @@ Minstar 스킬 지침과 설치기는 프로젝트에서 작성했다. 데이터
 외부 자료의 권리는 각 원저작자와 파일별 조건을 따른다. 이 저장소의 MIT 라이선스는 링크된 외부 자료·기관 문서·사용자 데이터의 권리를 바꾸지 않는다. Karpathy에서 착안한 커뮤니티 지침과 Karpathy 본인의 공식 배포물을 구별한다.
 
 본 저장소는 OpenAI, Google, Anthropic, Karpathy 또는 정부기관의 공식 제품·승인·보증을 의미하지 않는다. 연구 성능·법률 적합성·기관 사용 승인에 대한 인증을 제공하지 않는다.
+
+Open Color palette is copied unchanged from yeun/open-color at the commit recorded in skills/minstar-visual-design/references/sources.json. Copyright and MIT terms are preserved in skills/minstar-visual-design/LICENSE-open-color.txt. Anthropic and Remotion materials are conceptual references only; no upstream skill text or runtime is included.

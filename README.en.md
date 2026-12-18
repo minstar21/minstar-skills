@@ -2,13 +2,13 @@
 
 [한국어](README.md) · [Download ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) · [Step-by-step guide](docs/getting-started.en.md) · [Issues](https://github.com/minstar21/minstar-skills/issues) · [Security](SECURITY.md)
 
-Eleven focused instructions for research, administrative reports, data work and code review. Select only the missing procedure, read its SKILL.md, and complete your actual task while preserving source data and correct text. No example exercise is required for a supplied task.
+Twelve focused instructions for research, administrative reports, data work and code review. Select only the missing procedure, read its SKILL.md, and complete your actual task while preserving source data and correct text. No example exercise is required for a supplied task.
 
 ## Useful work and completion scope
 
 Use the library to review research comparisons, missing data and interpretation; prepare administrative reports with distinct work, budget and follow-up states; or check reported numbers in supported CSV/JSON schemas. Preparation, chart and code-review instructions are available when the task needs them.
 
-**The first public scope is complete:** 11 skills, project installation, bilingual guides, schema-specific local checks and public distribution. Two same-host AI first-use tasks and an independent review covered skill selection through research/admin document creation.
+**The first public scope is complete:** 12 skills, project installation, bilingual guides, schema-specific local checks and public distribution. Two same-host AI first-use tasks and an independent review covered skill selection through research/admin document creation.
 
 **Remaining limits:** general accuracy, time and token gains are unmeasured. Gemini/Claude support is file-layout compatibility, with native CLI effects unmeasured. Automatic selection, unsupported data shapes, output effects of the latest wording changes and actual second-task reuse have separate unverified boundaries. See the [first-use evidence and limits](verification/first-use019/README.md).
 
@@ -78,10 +78,13 @@ Files should have status `ok`. Tell the AI to read the returned `read_after_inst
 
 No additional Python dependencies or paid API are required by these tools; your AI host has its own usage terms. Installation does not guarantee autonomous skill selection. Skip installation when existing instructions suffice.
 
+For document, slide, image and video art direction, use [minstar-visual-design](library/skills/minstar-visual-design/SKILL.md). It chooses visual direction and color roles; media production still needs the host’s actual tools. Aesthetic improvements and native activation are unmeasured.
+
 ## Skills by task
 
 | Task | Skill ID |
 |---|---|
+| [Visual design and art direction](library/skills/minstar-visual-design/SKILL.md) | `minstar-visual-design` |
 | [Clarify an ambiguous request](library/skills/minstar-clarify-intent/SKILL.md) | `minstar-clarify-intent` |
 | [Keep work within scope](library/skills/minstar-task-focus/SKILL.md) | `minstar-task-focus` |
 | [Explain results and hand over work](library/skills/minstar-project-report/SKILL.md) | `minstar-project-report` |

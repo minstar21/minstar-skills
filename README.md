@@ -2,13 +2,13 @@
 
 [English](README.en.md) · [ZIP 다운로드](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) · [처음부터 따라하기](docs/getting-started.md) · [일반 문의](https://github.com/minstar21/minstar-skills/issues) · [보안 제보](SECURITY.md)
 
-**연구·행정·데이터 업무를 AI에게 맡길 때 필요한 작업 지침 11개입니다.** 원자료를 확인하고, 수치와 해석을 검토하고, 독자가 이해할 수 있는 결과물을 작성하도록 안내합니다. 필요한 지침만 현재 프로젝트에서 사용합니다.
+**연구·행정·데이터 업무를 AI에게 맡길 때 필요한 작업 지침 12개입니다.** 원자료를 확인하고, 수치와 해석을 검토하고, 독자가 이해할 수 있는 결과물을 작성하도록 안내합니다. 필요한 지침만 현재 프로젝트에서 사용합니다.
 
 ## 유용한 업무와 완료 범위
 
 연구 결과의 비교·결측·해석 검토, 행정 보고의 실적·예산·후속 업무 정리, 지원 CSV·JSON의 보고 수치 검산에 사용합니다. 전처리·차트·코드 검토 지침도 필요한 업무에 선택할 수 있습니다.
 
-**첫 공개 범위는 완료했습니다.** 스킬 11개, 프로젝트별 설치, 한영 사용 안내, 지원 입력 검사기와 공개 배포를 제공합니다. 새 연구·행정 자료의 같은 호스트 AI 첫 사용 2건과 독립 검토에서 필요한 스킬 선택부터 문서 작성까지 확인했습니다.
+**첫 공개 범위는 완료했습니다.** 스킬 12개, 프로젝트별 설치, 한영 사용 안내, 지원 입력 검사기와 공개 배포를 제공합니다. 새 연구·행정 자료의 같은 호스트 AI 첫 사용 2건과 독립 검토에서 필요한 스킬 선택부터 문서 작성까지 확인했습니다.
 
 **남은 한계:** 모든 업무·모델에서 정확도·시간·토큰이 개선된다는 효과는 미확인입니다. Gemini·Claude는 파일 배치 호환 범위이며 실제 CLI 효과는 미측정입니다. 자동 스킬 선택, 지원 형식 밖의 검산, 최신 문체 수정의 출력 효과, 두 번째 업무의 실제 재사용은 확인 범위를 구분해야 합니다. 상세 근거와 미실행은 [첫 사용 기록](verification/first-use019/README.md)에 있습니다.
 
@@ -94,10 +94,13 @@ python -X utf8 -B scripts/manage.py status --runtime codex --scope project --pro
 
 Gemini·Claude는 파일 배치 호환 범위이며 실제 CLI 효과는 미측정입니다. 프로젝트 폴더 안에서만 접근하도록 제한된 작업은 첫 미리보기부터 `--home "PROJECT_PATH/TASK_HOME"`을 붙여 사용자 홈의 기존 스킬 대조를 피합니다. 파일 접근 권한은 사용하는 호스트에서 별도로 설정합니다. 일반 작업에서 전역 설치·다른 프로젝트 전파를 자동 수행하지 않습니다.
 
+문서·슬라이드·이미지·영상의 창작 디자인에는 [minstar-visual-design](library/skills/minstar-visual-design/SKILL.md)을 선택합니다. 예: “이 스킬을 읽고 이번 주제에 맞는 구도·색·서체를 직접 정해 제작하세요. 기존 템플릿 반복은 줄이고 내용·수치는 보존하세요.” 이미지·영상 제작 도구는 현재 환경에서 별도로 제공되어야 합니다. 디자인 품질의 개선 효과는 아직 미측정입니다.
+
 ## 업무별 스킬
 
 | 업무 | 스킬 ID |
 |---|---|
+| [문서·이미지·영상 디자인](library/skills/minstar-visual-design/SKILL.md) | `minstar-visual-design` |
 | [요청 정리](library/skills/minstar-clarify-intent/SKILL.md) | `minstar-clarify-intent` |
 | [작업 범위 점검](library/skills/minstar-task-focus/SKILL.md) | `minstar-task-focus` |
 | [결과 설명·인수인계](library/skills/minstar-project-report/SKILL.md) | `minstar-project-report` |

@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "repository": "yeun/open-color",
+      "commit": "3a716ee1f5ff5456db33cb8a6e964afdca1e7bc3",
+      "inspected": [
+        {
+          "path": "open-color.json",
+          "sha256": "fdf2f910ba6dc9c907a46274ea74668813e65d6a5707f03167368bd3a671eb98",
+          "url": "https://raw.githubusercontent.com/yeun/open-color/3a716ee1f5ff5456db33cb8a6e964afdca1e7bc3/open-color.json"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "62f1f7f590dd772b61fe8e07eff8c52de11d545f3ba079bc25b38a82a6ea4bae",
+          "url": "https://raw.githubusercontent.com/yeun/open-color/3a716ee1f5ff5456db33cb8a6e964afdca1e7bc3/LICENSE"
+        }
+      ],
+      "use": "Palette and MIT license copied unchanged"
+    },
+    {
+      "repository": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "inspected": [
+        {
+          "path": "skills/frontend-design/SKILL.md",
+          "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+          "url": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md"
+        },
+        {
+          "path": "skills/frontend-design/LICENSE.txt",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "url": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt"
+        }
+      ],
+      "use": "Conceptual reference only; no upstream skill text/code copied"
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "inspected": [
+        {
+          "path": "skills/remotion-best-practices/SKILL.md",
+          "sha256": "78467079025caa1d3255a66f1a85270f531108f75477df472672650db872c43d",
+          "url": "https://raw.githubusercontent.com/remotion-dev/skills/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/SKILL.md"
+        }
+      ],
+      "use": "Conceptual reference only; no upstream skill text/code copied"
+    }
+  ],
+  "w3c": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "scope": "Original Minstar instructions; only Open Color palette and MIT license vendored. No subjective quality or native model effect measured."
+}

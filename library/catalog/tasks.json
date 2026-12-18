@@ -1,9 +1,30 @@
 {
-  "research": {"profile": "research"},
-  "administration": {"profile": "administration"},
-  "data": {"profile": "data"},
-  "software": {"profile": "software"},
-  "report": {"profile": "core", "skills": ["minstar-project-report"], "description": "작업 결과·근거·후속 작업과 필요한 작업흐름도를 독자에게 설명합니다."},
-  "review": {"profile": "audits"},
-  "maintenance": {"profile": "maintainer"}
+  "research": {
+    "profile": "research"
+  },
+  "administration": {
+    "profile": "administration"
+  },
+  "data": {
+    "profile": "data"
+  },
+  "software": {
+    "profile": "software"
+  },
+  "report": {
+    "profile": "core",
+    "skills": [
+      "minstar-project-report"
+    ],
+    "description": "작업 결과·근거·후속 작업과 필요한 작업흐름도를 독자에게 설명합니다."
+  },
+  "review": {
+    "profile": "audits"
+  },
+  "maintenance": {
+    "profile": "maintainer"
+  },
+  "design": {
+    "profile": "design"
+  }
 }

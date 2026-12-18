@@ -1,6 +1,6 @@
 # Support / 지원 범위
 
-**Product / 제품:** 11 unique skills in 7 profiles. Report/input helpers are optional local tools; evaluation scripts and receipts document maintenance evidence.
+**Product / 제품:** 12 unique skills in 8 profiles. Report/input helpers are optional local tools; evaluation scripts and receipts document maintenance evidence.
 
 **Version policy / 버전 기준:** Python 3.10은 코드 문법 하한입니다. 이번 판본의 유지관리 실행 기준은 **Windows x64 · CPython 3.12.12**입니다. 3.10/3.11·Linux·macOS 전체 실행은 미측정이며 아래 설치/파일 배치 지원과 구별합니다. 선택한 AI·그래프 도구의 의존성은 별도입니다. / Python 3.10 is the syntax floor; the maintained execution baseline for this release is Windows x64 CPython 3.12.12. Other Python/OS combinations require their own run before being advertised as tested.
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | Python CLI and installer | Python 3.10+ standard library; no pip or model key required for local checks | Windows Python 3.12.12 executed locally. Python 3.10 syntax checked; full 3.10/3.11 and other OS execution are not newly measured here |
 | Installer path protection | Reject symlinks and junction mount-point tags at the managed root and below before writes, including systems without `Path.is_junction` | Actual Windows root/internal/outside junctions tested; synthetic metadata for other reparse tags. Ancestors above the selected root and cloud-file behavior are not comprehensively checked |
-| Copied skill files | Preserve local edits; explicit preview/apply/update/remove; 11 skills, 7 profiles | Codex/Gemini/Claude directory and byte contracts tested as files |
+| Copied skill files | Preserve local edits; explicit preview/apply/update/remove; 12 skills, 8 profiles | Codex/Gemini/Claude directory and byte contracts tested as files |
 | Codex plugin metadata | Experimental native catalog API on CLI 0.171.0-alpha.13.2 | Catalog + isolated data cache install/check/remove. Different CLI versions and automatic model choice require a separate check |
 | Historical AI first-use trials | Guided walkthroughs plus blinded preparation/reuse with Codex-hosted researcher/admin subagents | Eight matched 0.3.0/no-added-body submissions and four new-record follow-ups. These historical trials shared host instructions; human benefit and native implicit selection remain unmeasured. Receipts ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)) |
 | Gemini CLI account access | Individual free / Google AI Pro / Ultra service ended 2026-06-18; enterprise schedules and API access are separate | Official account documentation checked 2026-12-14. Existing `gemini` installer alias remains a file-layout route, not an access guarantee |

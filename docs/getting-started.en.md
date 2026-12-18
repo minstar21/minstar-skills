@@ -64,3 +64,7 @@ The final command initially exits 1 for the deliberately incorrect draft. Read t
 Missing scripts/manage.py means you are outside library/. Installation conflicts require preserving and comparing local edits, not deleting the lock. If the AI does not use an installed skill, explicitly ask it to read read_after_install. If downloading fails, use the public [Releases page](https://github.com/minstar21/minstar-skills/releases/latest); private-source access is not required. SHA256SUMS can be compared with Get-FileHash ./minstar-skills-public.zip -Algorithm SHA256.
 
 [General questions and defects](https://github.com/minstar21/minstar-skills/issues) · [Private vulnerability reporting](https://github.com/minstar21/minstar-skills/security/advisories/new). Never attach secrets, personal data or internal institutional documents. [Support](../library/docs/support.md).
+
+## Creative work
+
+For documents, slides, images or video, describe the audience, medium, intended character and existing brand. Select minstar-visual-design or task design. The skill provides direction; generation/editing requires tools in your host. A plan or prompt is not a completed render.
