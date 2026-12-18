@@ -1,0 +1,32 @@
+{
+  "control": {
+    "artifacts_sha256": {
+      "artifacts/event.mp4": "5672e046cbaa123584b870fef198837f028d71662c235aea9cf6ed79b65ee6f3",
+      "artifacts/frame-02s.png": "52606e28ccf34c64c6aa65c742d5bbad847c1139323b820d969714751e509ae1",
+      "artifacts/frame-06s.png": "a1b956324651471097996443ff3c30a29d7f05d7dac06c8caed3dc3a1b3745ed",
+      "artifacts/frame-10s.png": "dcb5b8da6587ce8636739bc766fbb15ebe96347587c125e7369ddfcd11931299",
+      "artifacts/frame-14s.png": "5394fd4c431b609a1fac1dd6c63f447a49bee7703f5d80d49ab9118fc38f6fbb",
+      "artifacts/poster.png": "70a0026ee7086a504f752bfef845d2f00a481cf0d7c9bf28d751e44f40fd5297",
+      "artifacts/status-preview.png": "0c04df8267d904457b78af3c50b92b4c4bd6404da351ae48f6f237c350f2d677",
+      "artifacts/status.pdf": "d8c954ce65e1c8e7a1ca128838f472f4ec61f0ba906dceed8afc686d7e16974f"
+    },
+    "source_original_sha256": "a8fa3cb4f86f2aede8632cc621821b77219e12c532fdad99dca0b9137fc304da",
+    "source_paths_redacted": true,
+    "business_outputs_postedited": false
+  },
+  "skill": {
+    "artifacts_sha256": {
+      "artifacts/event.mp4": "0192376b519e253ba4171cfb8df83fd2e353ed738aa55af6ba04d316eeb3621e",
+      "artifacts/frame-02s.png": "83e2412f5d7ba3ddeff527224c77ebc6980dbd76c51a4c9c20499ab4953211a9",
+      "artifacts/frame-06s.png": "0c4315aa23bd21c59832a5dd105372ba2f557c414dd85037c0a027f86d98eaaf",
+      "artifacts/frame-10s.png": "0f2e66f01bb56bac0373852ca6c2c5663ef14ca07c056777cc98bf6b8cc4c262",
+      "artifacts/frame-14s.png": "177a3dbb47f6d817ec4eea28b5da74b3104593ec0cbd724b5d4e924d334a5931",
+      "artifacts/poster.png": "23ce51b135e4044df929ae0ff9ff50dd3b39a01290727cd78827293d37d2bf2f",
+      "artifacts/status-preview.png": "552a932bd9489694c2c10b3a8c4731c9d56eb30ff0645cfc84874bd9e9e9ab7c",
+      "artifacts/status.pdf": "80fb38fac9c2aea03445c99027d92de1e8a9c403f9e2e38cbfff7ff838514a81"
+    },
+    "source_original_sha256": "fbc2fea1efe6bbd7b11bcdd71a4172509786c09c8fb7a63edb879a536461d9e6",
+    "source_paths_redacted": true,
+    "business_outputs_postedited": false
+  }
+}

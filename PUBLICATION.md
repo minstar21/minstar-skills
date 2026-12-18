@@ -40,3 +40,11 @@ Some old evaluation summaries and design notes were never included in the approv
 ## Rendered visual-design examples
 
 `skills-v0.3.37` includes local A4 PDF, vector poster and 16-second H.264 MP4 X/Y demonstrations, editable source and an independent initial/final review. Content-preservation and visibility issues found in the first Y were corrected together and reflected in the design instructions. Same font family, changed hierarchy; no paid API, generative-image model, GPU, Actions, randomized model comparison or human reading-time study. The original snapshot/evidence remains unchanged.
+
+## Controlled fresh-topic design review
+
+`skills-v0.3.38` records separate first-use AI no-skill/skill submissions without coordinator post-editing, independent artifact review and conditional design/heading guidance. Reporting titles and subheads use noun phrases; body prose remains complete sentences. New reference notes are conceptual, not vendored upstream code or a promise to replace designers. Results concern 0.3.37 plus reporting guidance, not the new refinements. No Actions or paid API.
+
+## Controlled fresh-topic design review
+
+`skills-v0.3.38` records separate first-use AI no-skill/skill submissions without coordinator post-editing, independent artifact review and conditional design/heading guidance. Reporting titles and subheads use noun phrases; body prose remains complete sentences. New reference notes are conceptual, not vendored upstream code or a promise to replace designers. Results concern 0.3.37 plus reporting guidance, not the new refinements. No Actions or paid API.

@@ -82,6 +82,10 @@ For document, slide, image and video art direction, use [minstar-visual-design](
 
 [Document, poster and 16-second video examples with independent review](examples/visual-design/README.md) show composition, type hierarchy and information sequencing beyond palette changes. Initial defects and corrected artifacts are preserved. These are local authored demonstrations, not a causal model-effect study.
 
+[Independent fresh-topic no-skill / skill comparison](examples/design-controlled/README.md) preserves unedited submissions. One pair used visual-design plus reporting guidance; it does not establish universal improvement or isolate the visual skill alone.
+
+[Independent fresh-topic no-skill / skill comparison](examples/design-controlled/README.md) preserves unedited submissions. One pair used visual-design plus reporting guidance; it does not establish universal improvement or isolate the visual skill alone.
+
 ## Skills by task
 
 | Task | Skill ID |
