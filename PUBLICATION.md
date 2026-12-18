@@ -58,3 +58,7 @@ The unblinded report preserves the treatment failure on the repair report. Only 
 ## Group-linking check
 
 `skills-v0.3.40` records an anonymous no-skill/0.3.39 reporting comparison: both corrected the false group link and preserved valid inclusion, facts and noun headings; control narrowly won on repetition. Reports and locked verdict remain unedited. Add only a scoped writing clarification for merging state/owner into an existing task sentence. Shared input rules already prohibited count-based links, so no isolated causal skill effect is claimed. No paid API/GPU/Actions.
+
+## Writing and documentation closeout
+
+`skills-v0.3.41` records a fresh no-answer-cue 0.3.40/control writing comparison. README evaluation history is consolidated into docs/evaluation-summary.md, duplicated introductions removed and the existing design task documented. This does not add a new runtime or automatic benchmark. The legacy RELEASE.json source_commit identifies the private upstream base, not the current public Git revision; exact public bytes are identified by the public release tag and SHA256SUMS. source_commit_kind makes this legacy meaning explicit.

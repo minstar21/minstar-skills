@@ -483,7 +483,7 @@ def choose(repo, task, runtime, project, selected=None, shell='powershell'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['install', 'status', 'uninstall', 'validate', 'choose'])
-    parser.add_argument('--task', help='choose: research, administration, data, software, report, review, maintenance')
+    parser.add_argument('--task', help='choose: research, administration, data, software, report, review, maintenance, design')
     parser.add_argument('--shell', choices=['powershell', 'posix'], default='powershell', help='Shell used for the choose command preview')
     parser.add_argument('--profile', help='Named profile; defaults to core when --skills is omitted')
     parser.add_argument('--scope', choices=['user', 'project'], default='project')

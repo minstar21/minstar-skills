@@ -80,15 +80,9 @@ No additional Python dependencies or paid API are required by these tools; your 
 
 For document, slide, image and video art direction, use [minstar-visual-design](library/skills/minstar-visual-design/SKILL.md). It chooses visual direction and color roles; media production still needs the host’s actual tools. Aesthetic improvements and native activation are unmeasured.
 
-[Document, poster and 16-second video examples with independent review](examples/visual-design/README.md) show composition, type hierarchy and information sequencing beyond palette changes. Initial defects and corrected artifacts are preserved. These are local authored demonstrations, not a causal model-effect study.
+## Evaluation evidence and scope
 
-[Independent fresh-topic no-skill / skill comparison](examples/design-controlled/README.md) preserves unedited submissions. One pair used visual-design plus reporting guidance; it does not establish universal improvement or isolate the visual skill alone.
-
-[Independent fresh-topic no-skill / skill comparison](examples/design-controlled/README.md) preserves unedited submissions. One pair used visual-design plus reporting guidance; it does not establish universal improvement or isolate the visual skill alone.
-
-[Blinded fresh-topic comparison of 0.3.38](examples/design-blind038/README.md) preserves four unedited submissions and the locked anonymous verdict before condition disclosure. The treatment lost on the repair report because it linked two unsupported groups with equal counts; that defect remains in the original. A narrow group-linking instruction is added, not claimed as tested. Noun-phrase headings tied; quality gains were not universal.
-
-[Blinded group-linking comparison of 0.3.39](examples/group-link039/README.md): both conditions corrected the false link and preserved valid facts and noun-phrase headings. The treatment repeated work descriptions, so control narrowly ranked higher. Original reports/verdict are preserved; only a narrow writing clarification is added.
+First-use and design/writing comparisons include wins, ties and losses. Loading a skill does not guarantee accuracy, concision or faster work. See the [evaluation index and original artifacts](docs/evaluation-summary.md) for tasks, conditions, failures and untested boundaries.
 
 ## Skills by task
 
@@ -108,8 +102,6 @@ For document, slide, image and video art direction, use [minstar-visual-design](
 | [Maintain scoped conversation corrections](library/skills/minstar-skill-update/SKILL.md) | `minstar-skill-update` |
 
 Start with the missing procedure only. Research review covers study design and interpretation; data analysis covers calculations and denominators; administrative writing covers institutional reports and follow-up work. Profiles are optional candidate groups, not prerequisites.
-
-[First-use walkthrough](verification/first-use019/README.md): two fresh AI sessions selected one skill each and produced the requested research/admin document from new synthetic sources. Source files were preserved; no demo detour or extra business output was found. Administrative process commentary mixed into the report is recorded as a remaining issue. This was a same-host AI walkthrough, not a human or cross-host performance study.
 
 ## Evidence and scope
 
