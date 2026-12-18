@@ -86,6 +86,8 @@ For document, slide, image and video art direction, use [minstar-visual-design](
 
 [Independent fresh-topic no-skill / skill comparison](examples/design-controlled/README.md) preserves unedited submissions. One pair used visual-design plus reporting guidance; it does not establish universal improvement or isolate the visual skill alone.
 
+[Blinded fresh-topic comparison of 0.3.38](examples/design-blind038/README.md) preserves four unedited submissions and the locked anonymous verdict before condition disclosure. The treatment lost on the repair report because it linked two unsupported groups with equal counts; that defect remains in the original. A narrow group-linking instruction is added, not claimed as tested. Noun-phrase headings tied; quality gains were not universal.
+
 ## Skills by task
 
 | Task | Skill ID |

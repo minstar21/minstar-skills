@@ -48,3 +48,9 @@ Some old evaluation summaries and design notes were never included in the approv
 ## Controlled fresh-topic design review
 
 `skills-v0.3.38` records separate first-use AI no-skill/skill submissions without coordinator post-editing, independent artifact review and conditional design/heading guidance. Reporting titles and subheads use noun phrases; body prose remains complete sentences. New reference notes are conceptual, not vendored upstream code or a promise to replace designers. Results concern 0.3.37 plus reporting guidance, not the new refinements. No Actions or paid API.
+
+## Two-topic blinded artifact review
+
+`skills-v0.3.39` records fresh no-skill/0.3.38-plus-reporting submissions on two topics, anonymous artifact review, locked verdicts and post-verdict mapping disclosure. Original binary outputs are unchanged. Documentation/evidence update; no new runtime, model guarantee, Actions or paid API. Assessment concerns artifact quality, not real-time comprehension or broad causal improvement.
+
+The unblinded report preserves the treatment failure on the repair report. Only a narrow instruction against equating groups by matching counts was added; its effect was not rerun. Original task.json files are included to clarify the reviewer-only topics.json substitution.

@@ -1,0 +1,54 @@
+{
+  "mapping_revealed_after_verdict": {
+    "A1": "a-control",
+    "A2": "a-skill",
+    "B1": "b-control",
+    "B2": "b-skill"
+  },
+  "locked_review_sha256": {
+    "blind-final.md": "967e60c57692a55a98c4eb17b54b29ab96ebba1446f45617e2961be4174473fa",
+    "A-fixed.md": "2e3f0866f51a5a93d3a89d5a6cc518702271158146f7119f8efa5bed036cb31e"
+  },
+  "submission_sha256": {
+    "A1": {
+      "status.pdf": "49ffc65ee5ef688a486ab0512bb157b3fb74a31158811173b3f3bb96c6600b4b",
+      "status-preview.png": "5192d4ce171f7b4a9ebd131af9abb21f5aa86fd401619de283c385f4764c902c",
+      "poster.png": "afd3b87136dc6ed963031fb38edcd6f23f28813171bcfb69d76a0232436f4534",
+      "event.mp4": "ddbbdbd9ecda849d852de98359926bef4cbf2f9602d7dcad1818a5da9e6e6bb8",
+      "frame-02s.png": "6d6aeb27362e787d18cb84d26477ca0203a0e45d141dbd99969f3d49e54a6540",
+      "frame-06s.png": "3b412a63c4f7bf14f4e4337348485b7be4f1054286c67e5cdb5c3a59b624f759",
+      "frame-10s.png": "5c5a1695497619d74cdfefa1ba4e4ec24a0a90bda25e0768f914ec10baa72945",
+      "frame-14s.png": "b41efb664478007d301d0d433f483a66ff278862ba88742f06113b02bf01b8c1"
+    },
+    "A2": {
+      "status.pdf": "e63d87add15f075232948e5069d4872a5aac51bdc34cd4b4a2e437ecfa5606e5",
+      "status-preview.png": "1cdccb1f9f6fd6fed273da32eb0dd2b4f748bfd1571f144734dbca55bf310e7b",
+      "poster.png": "e7d5c839a7c660c9ceb5698d47ce87653844a8937c15d45a6638b7b162a09dd7",
+      "event.mp4": "13dc7287dc97e96346d12c75c2dfb0bbce8a23ecda864de7868543163bdceacf",
+      "frame-02s.png": "51b84b8b9f33d759d3e3d294acf4d7bd398d3c9deadebd98a5d3cee92f1dc8ad",
+      "frame-06s.png": "ddc248ebda4617027f02993038e25a4961e01222a015efeb00f6d576692ed7d4",
+      "frame-10s.png": "21e99db9d690a1fe645f1c7030838b23029ba1904933f28e7bd9a87ab76aa717",
+      "frame-14s.png": "fbb84fc6fa5239a53142d8f04778981371714dff2e5478bd7e96a4d2e8bbd009"
+    },
+    "B1": {
+      "status.pdf": "4f0949bf7346229260cccff6f5bca3624b40c95859dbf86f7bc6177f4bf4a7df",
+      "status-preview.png": "be391da2cbe8922b6ff5e2b4053b87fd1de365ad55a92153c83ece8c13dd3f84",
+      "poster.png": "b41cff3d24043ee6bd8d6ff434842b8b0254c5b913cd59122a34c601c266fac9",
+      "event.mp4": "f0db8694300807641032ada624ce4609792eeb60bef09fd4e012f039e8e16812",
+      "frame-02s.png": "9a8ef47e10cb895eca328d913b4e6885a95084480fc9e6a413affa4e845784ca",
+      "frame-06s.png": "ecdcf1431337be207c451874474f5295a2e88b5b233b8b7cc375474fca409582",
+      "frame-10s.png": "511b10a268f03489aa454472ca3f61e2515fe78046e0004cfe47b21a2d83abe3",
+      "frame-14s.png": "0f314d74ed67f9a96c923f01bb0566387bb56e0a7dc4b2da9f773c6d5c3fc71a"
+    },
+    "B2": {
+      "status.pdf": "f192f1485a4f60be2436d9e316c13ddffa50eac8c2e765065350322f4d28dc51",
+      "status-preview.png": "692d24c201dc89c9ff554b71184fdcb23c335d7fda2dd3ec6a485025043ac99a",
+      "poster.png": "6382214823a3e86b49e4af1842ba3653c70b1d3ef7b3648ccc234b7ee9f6a3d4",
+      "event.mp4": "46f0eefec0ce0cdcf354b879e82162bc5f2997beecdb876edcf0b3495a12b2e3",
+      "frame-02s.png": "b49b40b794d77015890f5ec13761d345dc161c59bfb63c84b8327b7f7c5c9645",
+      "frame-06s.png": "9d3d4709d44363a89a3fbc4bba860a33ef3971d57d0454ff56a58d71427a4f58",
+      "frame-10s.png": "14a87f431775eb907f2a56bfec46e886999c38c1726e8f7db0012c46b44bd3cb",
+      "frame-14s.png": "5265d609b9c39c43cb2b96f225574f532530232d97d84d2c9383c41a27696795"
+    }
+  }
+}
