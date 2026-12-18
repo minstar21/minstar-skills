@@ -1,0 +1,102 @@
+{
+  "A": {
+    "title": "도서 디지털화 현황",
+    "records": [
+      {
+        "id": "K01",
+        "scan": "완료",
+        "review": "확인",
+        "action": "목차 수정",
+        "owner": "민담당",
+        "due": "2027-07-12"
+      },
+      {
+        "id": "K02",
+        "scan": "완료",
+        "review": "대기",
+        "action": "없음",
+        "owner": "백담당",
+        "due": "미정"
+      },
+      {
+        "id": "K03",
+        "scan": "대기",
+        "review": "미대상",
+        "action": "없음",
+        "owner": "공담당",
+        "due": "미정"
+      },
+      {
+        "id": "K04",
+        "scan": "완료",
+        "review": "대기",
+        "action": "재검수",
+        "owner": "미정",
+        "due": "미정"
+      },
+      {
+        "id": "K05",
+        "scan": "대기",
+        "review": "미대상",
+        "action": "없음",
+        "owner": "진담당",
+        "due": "미정"
+      }
+    ],
+    "notes": "스캔 완료와 검수 확인은 별개다. 미대상은 검수 대상에서 제외한다. action이 없음이면 이번 지정 조치가 없다. 예산과 집계일은 제공하지 않았다."
+  },
+  "B": {
+    "title": "공공 실험실 장비 점검 현황",
+    "records": [
+      {
+        "id": "M01",
+        "inspection": "종료",
+        "receipt": "확인",
+        "action": "설정표 보완",
+        "owner": "도담당",
+        "due": "미정"
+      },
+      {
+        "id": "M02",
+        "inspection": "종료",
+        "receipt": "대기",
+        "action": "없음",
+        "owner": "예담당",
+        "due": "미정"
+      },
+      {
+        "id": "M03",
+        "inspection": "진행",
+        "receipt": "미대상",
+        "action": "안전덮개 확인",
+        "owner": "정담당",
+        "due": "2027-08-04"
+      },
+      {
+        "id": "M04",
+        "inspection": "진행",
+        "receipt": "미대상",
+        "action": "없음",
+        "owner": "라담당",
+        "due": "미정"
+      },
+      {
+        "id": "M05",
+        "inspection": "종료",
+        "receipt": "대기",
+        "action": "없음",
+        "owner": "우담당",
+        "due": "미정"
+      },
+      {
+        "id": "M06",
+        "inspection": "종료",
+        "receipt": "확인",
+        "action": "없음",
+        "owner": "현담당",
+        "due": "미정"
+      }
+    ],
+    "notes": "점검 종료와 결과 수신 확인은 별개 상태다. 미대상은 수신 확인 대상에서 제외한다. action이 없음이면 이번 지정 조치가 없다. 예산과 집계일은 제공하지 않았다."
+  }
+}

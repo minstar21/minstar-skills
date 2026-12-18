@@ -4,6 +4,8 @@
 
 Twelve focused instructions for research, administrative reports, data work and code review. Select only the missing procedure, read its SKILL.md, and complete your actual task while preserving source data and correct text. No example exercise is required for a supplied task.
 
+[Product functions, implementation structure and usage](docs/product-overview.md) (Korean)
+
 ## Useful work and completion scope
 
 Use the library to review research comparisons, missing data and interpretation; prepare administrative reports with distinct work, budget and follow-up states; or check reported numbers in supported CSV/JSON schemas. Preparation, chart and code-review instructions are available when the task needs them.

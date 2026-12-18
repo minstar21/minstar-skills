@@ -62,3 +62,7 @@ The unblinded report preserves the treatment failure on the repair report. Only 
 ## Writing and documentation closeout
 
 `skills-v0.3.41` records a fresh no-answer-cue 0.3.40/control writing comparison. README evaluation history is consolidated into docs/evaluation-summary.md, duplicated introductions removed and the existing design task documented. This does not add a new runtime or automatic benchmark. The legacy RELEASE.json source_commit identifies the private upstream base, not the current public Git revision; exact public bytes are identified by the public release tag and SHA256SUMS. source_commit_kind makes this legacy meaning explicit.
+
+## Writing cause analysis and product guide
+
+`skills-v0.3.42` records fresh anonymous 0.3.41/control reports: treatment avoided identical task-tuple repetition on both inputs while facts and noun headings were preserved. This is a single-host two-author comparison, not broad causal proof. Preserve unedited reports/verdict; retain the tuple rule and narrow only the rule that could turn missing information into unrequested mandatory work. Add a product/implementation/usage guide and remove only verified redundant local release ZIP copies. No new skill/runtime/automatic loop or Actions.
