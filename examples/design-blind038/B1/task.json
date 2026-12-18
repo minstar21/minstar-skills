@@ -1,0 +1,21 @@
+{
+  "event": "오래 쓰는 물건 수선 교실",
+  "date": "2027.05.22",
+  "time": "10:30",
+  "place": "다온생활문화센터 2층",
+  "duration": "100분",
+  "capacity": "18명",
+  "deadline": "05.19",
+  "bring": "수선할 옷 1벌·필기도구",
+  "rain": "실내 행사로 우천 시에도 동일 진행",
+  "url": "example.org/repair-day",
+  "report": "생활 수선 교육 운영 현황",
+  "total": 7,
+  "finished": 5,
+  "confirmed": 2,
+  "budget": 2800,
+  "paid": 1450,
+  "committed": 350,
+  "remaining": 1000,
+  "next": "R02 한담당 기한미정 / R06 담당·기한미정"
+}

@@ -1,0 +1,21 @@
+{
+  "event": "별빛 공원 천문 관찰회",
+  "date": "2027.04.17",
+  "time": "19:00",
+  "place": "솔빛공원 안내소 앞",
+  "duration": "70분",
+  "capacity": "24명",
+  "deadline": "04.14",
+  "bring": "개인 돗자리·겉옷",
+  "rain": "구름이 많거나 비가 오면 실내 천문 강의",
+  "url": "example.org/star-night",
+  "report": "천문 교육 운영 현황",
+  "total": 10,
+  "finished": 6,
+  "confirmed": 4,
+  "budget": 4500,
+  "paid": 2100,
+  "committed": 700,
+  "remaining": 1700,
+  "next": "T03 윤담당 기한미정 / T08 담당·기한미정"
+}

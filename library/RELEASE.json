@@ -1,5 +1,5 @@
 {
-  "version": "skills-v0.3.38",
+  "version": "skills-v0.3.39",
   "source_commit": "6c5915df2a84e80976a8dc8fdc7043acd98f4e32",
   "skill_count": 12,
   "skills": [
@@ -172,7 +172,7 @@
     "skills/minstar-task-focus/SKILL.md": "09a929c30ed0fd4021ff558f6dd84c7a7150877478e3458a165d98fc8a4ffe9b",
     "skills/minstar-visual-design/LICENSE-open-color.txt": "62f1f7f590dd772b61fe8e07eff8c52de11d545f3ba079bc25b38a82a6ea4bae",
     "skills/minstar-visual-design/LICENSE.txt": "13b1b385fe1871812831be5b1663f5c3d5ab768d3ca43e5aae0f6f6645502f14",
-    "skills/minstar-visual-design/SKILL.md": "5cd3fecfff74c445b3c5dfdd0d8a6a6472d35b7514d6f6ab1ecb91dba38ff247",
+    "skills/minstar-visual-design/SKILL.md": "6b661335009aa12c3f9da96a4a9ffb9f7d7d18699741f8cd4993a9b7dc7df2f8",
     "skills/minstar-admin-report/agents/openai.yaml": "69ea1514bab4d16b93cfa245813b7ace888a98577c875288b429917b67bc4518",
     "skills/minstar-admin-report/references/admin-workflow.md": "8e4282b553c2e531d0125923a71c37066ca8df8b8f111abf35cff837aa5f6953",
     "skills/minstar-admin-report/references/brief-formats.md": "ee1801aae075cfe6266abb0d7c1d3723c4a889ecdbc829c3369f6f8df49888b1",
@@ -198,7 +198,7 @@
     "skills/minstar-project-report/references/report-workflow.md": "a4608d866234dc94e84ef35df2dae58023119fb6258c0806c873169d39ee6cc1",
     "skills/minstar-project-report/references/reporting-guide.md": "00df1d5d57c1bc373f642be469f6a5bfc2ad15408d3e014e9d8c4d1e8e793095",
     "skills/minstar-project-report/references/work-contract.md": "830bcbb45abecd047eaf5a80b1582002312c66af0ac729d9f22f886862918de0",
-    "skills/minstar-project-report/references/writing-style.md": "1928778c989b31c03bb539174d9e13c06df819debf2d9c7c0fc5eb9ecdf39042",
+    "skills/minstar-project-report/references/writing-style.md": "c948e5853a4ecf7fbe6ecc63e4246c8c487eb0239af947d45c99c3a926289cb0",
     "skills/minstar-research-review/agents/openai.yaml": "a9328b82c05d578d48b64e81501b4d070cb4a4aff01806e2a6142bd47260d9d7",
     "skills/minstar-research-review/references/agent-evaluation.md": "05e43a1f87f56efe689490d044ef96642fa9d60bc38535bcb59477469b981866",
     "skills/minstar-research-review/references/decision-criteria.md": "1b05b3421a9517f365951fb81a11ad2904d8c636a8de50f45c0ccca10a601a49",
@@ -224,5 +224,5 @@
     "templates/projects/common/GEMINI.md": "02b8f7e72b3047cb86863262cfbf9e954ea48fa83f76684110ab345ada395c5d",
     "templates/projects/research/AGENTS.md": "8a90f32936f1288dba341145c280bfd0ebb047d49ad6c60ae4f575bdbcb9aa91"
   },
-  "distribution": "skills-v0.3.38"
+  "distribution": "skills-v0.3.39"
 }
