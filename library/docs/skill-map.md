@@ -55,3 +55,7 @@
 | `maintainer` | 지침 관리 | skill-update |
 
 프로필은 도구 설치·모델 실행·자료 전송 권한을 추가하지 않습니다. [지원·검증 범위](support.md) · 평가 기록 ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records))
+
+## 창작 디자인 선택
+
+문서·이미지·영상의 구도·색·서체·모션은 `minstar-visual-design`, 수치 차트의 의미와 축은 `minstar-data-visualization`, 작업흐름의 설명 구조는 `minstar-project-report`를 선택한다. 창작 방향이 필요할 때만 조합하며, 단순 편집·기관 고정 양식·수치 검사에 디자인 지침을 기본으로 강제하지 않는다.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "시각 디자인·아트 디렉션"
+  short_description: "문서·이미지·영상의 목적에 맞는 색·서체·구도·시각적 리듬을 선택합니다."
+  default_prompt: "$minstar-visual-design을 사용해 목적에 맞는 시각적 방향을 정하고 결과물을 제작하세요."

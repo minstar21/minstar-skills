@@ -1,0 +1,27 @@
+{
+  "skill_catalog": {
+    "skills": 12,
+    "profiles": 8,
+    "errors": []
+  },
+  "installation_file_checks": {
+    "codex": {
+      "files_byte_equal": 7,
+      "native_model_run": false
+    },
+    "gemini": {
+      "files_byte_equal": 7,
+      "native_model_run": false
+    },
+    "claude": {
+      "files_byte_equal": 7,
+      "native_model_run": false
+    }
+  },
+  "gray0_gray9_contrast": 14.63,
+  "palette_license": "MIT, unchanged pinned upstream palette and license",
+  "native_model_run": false,
+  "creative_quality_evaluated": false,
+  "paid_api_gpu_actions_used": false,
+  "scope": "catalog, project install/file bytes, color pair calculation; no document/image/video generation or human preference trial"
+}

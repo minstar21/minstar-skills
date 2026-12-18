@@ -32,3 +32,7 @@ Some old evaluation summaries and design notes were never included in the approv
 ## Starter prompt documentation
 
 `snapshot-v0.1.9-docs.4` adds copyable Codex, Gemini and Claude prompts to both READMEs and links them from both first-use guides. Only the goal line needs replacing in an open project. This is documentation only; no new feature, test, benchmark, Actions or native model CLI run. Earlier evidence and limits remain unchanged.
+
+## Visual design extension
+
+`skills-v0.3.36` adds optional minstar-visual-design for document/image/video art direction (12 skills, 8 profiles). Open Color palette/MIT are vendored unchanged; frontend-design and Remotion are conceptual references. Scientific chart semantics stay under data visualization. Original evidence and frozen snapshot are preserved. Installation and catalog checks do not establish subjective design gains or native model activation.
