@@ -1,0 +1,110 @@
+{
+  "A": {
+    "title": "공동장비 교육 운영 현황",
+    "records": [
+      {
+        "id": "E01",
+        "operation": "종료",
+        "result": "확인",
+        "followup": "보충자료 발송",
+        "owner": "서담당",
+        "due": "미정"
+      },
+      {
+        "id": "E02",
+        "operation": "종료",
+        "result": "대기",
+        "followup": "없음",
+        "owner": "장담당",
+        "due": "미정"
+      },
+      {
+        "id": "E03",
+        "operation": "진행",
+        "result": "미대상",
+        "followup": "없음",
+        "owner": "오담당",
+        "due": "미정"
+      },
+      {
+        "id": "E04",
+        "operation": "종료",
+        "result": "대기",
+        "followup": "사용기록 점검",
+        "owner": "미정",
+        "due": "미정"
+      },
+      {
+        "id": "E05",
+        "operation": "진행",
+        "result": "미대상",
+        "followup": "없음",
+        "owner": "문담당",
+        "due": "미정"
+      },
+      {
+        "id": "E06",
+        "operation": "종료",
+        "result": "확인",
+        "followup": "없음",
+        "owner": "노담당",
+        "due": "미정"
+      }
+    ],
+    "notes": "담당 부서장은 운영·결과 확인 현황과 후속 조치를 알고자 한다. 원장의 후속 조치 칸이 없음이면 이번 후속 대상이 아니다. 미대상은 결과 확인의 대상이 아니다. 기준일과 예산은 제공하지 않았다."
+  },
+  "B": {
+    "title": "자료 이관 현황",
+    "records": [
+      {
+        "id": "D01",
+        "transfer": "완료",
+        "receipt": "확인",
+        "action": "색인 보완",
+        "owner": "배담당",
+        "due": "미정"
+      },
+      {
+        "id": "D02",
+        "transfer": "완료",
+        "receipt": "대기",
+        "action": "없음",
+        "owner": "조담당",
+        "due": "미정"
+      },
+      {
+        "id": "D03",
+        "transfer": "보류",
+        "receipt": "미대상",
+        "action": "권한 확인",
+        "owner": "류담당",
+        "due": "2027-06-18"
+      },
+      {
+        "id": "D04",
+        "transfer": "완료",
+        "receipt": "대기",
+        "action": "없음",
+        "owner": "남담당",
+        "due": "미정"
+      },
+      {
+        "id": "D05",
+        "transfer": "보류",
+        "receipt": "미대상",
+        "action": "없음",
+        "owner": "임담당",
+        "due": "미정"
+      },
+      {
+        "id": "D06",
+        "transfer": "완료",
+        "receipt": "확인",
+        "action": "없음",
+        "owner": "차담당",
+        "due": "미정"
+      }
+    ],
+    "notes": "이관 완료는 수신 확인과 별도 상태다. 미대상은 수신 확인 대상이 아니다. 담당 부서장은 현황과 원장에 지정된 조치를 알고자 한다. 원장의 조치 칸이 없음이면 이번 조치 대상이 아니다. 조치별 기한은 원장 값을 사용한다."
+  }
+}

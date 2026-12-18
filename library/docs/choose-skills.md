@@ -23,7 +23,7 @@
 python -B scripts/manage.py choose --task research --runtime codex --scope project --project "PROJECT_PATH"
 ```
 
-`--task`는 `research`, `administration`, `data`, `software`, `report`, `review`, `maintenance`를 지원합니다. 후보 전체를 설치할 필요는 없습니다. 분석만 필요하면 `choose --task data --skills minstar-data-analysis`처럼 좁힐 수 있습니다. 프로필은 여러 스킬을 묶어 설치할 때 쓰는 목록이며 `core`도 선택 사항입니다.
+`--task`는 `research`, `administration`, `data`, `software`, `report`, `review`, `maintenance`, `design`을 지원합니다. 후보 전체를 설치할 필요는 없습니다. 분석만 필요하면 `choose --task data --skills minstar-data-analysis`처럼 좁힐 수 있습니다. 프로필은 여러 스킬을 묶어 설치할 때 쓰는 목록이며 `core`도 선택 사항입니다.
 
 ## 설치 미리보기와 적용
 
@@ -93,7 +93,7 @@ python -B scripts/manage.py uninstall --skills minstar-research-review --runtime
 
 ## English
 
-Start with the actual goal and source files using the [own-materials route](../../README.en.md#first-task). Read permitted supplied bodies directly for the current conversation when sufficient; installation is a separate choice for a requested or persistent project copy. Choose needed roles using the [skill-role table](skill-map.md). If an installed skill or existing project guidance already suffices, continue the work. Optional `choose --task research|administration|data|software|report|review|maintenance` returns fixed candidates and preview commands; it does not inspect your project or install anything. Profiles are optional bundles.
+Start with the actual goal and source files using the [own-materials route](../../README.en.md#first-task). Read permitted supplied bodies directly for the current conversation when sufficient; installation is a separate choice for a requested or persistent project copy. Choose needed roles using the [skill-role table](skill-map.md). If an installed skill or existing project guidance already suffices, continue the work. Optional `choose --task research|administration|data|software|report|review|maintenance|design` returns fixed candidates and preview commands; it does not inspect your project or install anything. Profiles are optional bundles.
 
 ### Goal-only request
 

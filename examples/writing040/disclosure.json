@@ -1,0 +1,16 @@
+{
+  "mapping_after_locked_verdict": {
+    "A1": "control",
+    "A2": "skill",
+    "B1": "control",
+    "B2": "skill"
+  },
+  "announced_verdict_sha256": "a91a08a5fe3f0d754365a8b24fc786b4dcc7f8d6069faa596b8847d54efd258a",
+  "report_sha256": {
+    "A1": "0861a85c515a6467147323174cd21371eccd2e7e3bb7be02bd75f095c26e4a7f",
+    "A2": "f68572a283e3f593f640d4a489be07568fbbaef9054924c8fd430f84171e7be8",
+    "B1": "be5571d82e3efab38466e686e7793cd6f89da56e79339c55deaa5c833cca952e",
+    "B2": "cf26ca51d7f7d31158d845eccd1afb35db1e93dd2ab5d764891cd19355b2a691"
+  },
+  "post_submission_edits": false
+}
