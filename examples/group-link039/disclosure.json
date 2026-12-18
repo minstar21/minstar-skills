@@ -1,0 +1,12 @@
+{
+  "reviewer_announced_sha256_before_disclosure": "6040382a023e0bd90fde5ae06bb2c014382886e1168a46c7d57116e1a4b0e7ca",
+  "mapping_after_verdict": {
+    "P": "control",
+    "Q": "skill"
+  },
+  "report_sha256": {
+    "P": "d8b475414ada69badbb239ba5bf8c460da7ab6ab940363897c8c8299f9526ad7",
+    "Q": "6a309239b9f8716815012a4708e68ca8df751ba09c13bbb2dccbfdb2fd8982c3"
+  },
+  "post_submission_edits": false
+}

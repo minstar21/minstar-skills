@@ -54,3 +54,7 @@ Some old evaluation summaries and design notes were never included in the approv
 `skills-v0.3.39` records fresh no-skill/0.3.38-plus-reporting submissions on two topics, anonymous artifact review, locked verdicts and post-verdict mapping disclosure. Original binary outputs are unchanged. Documentation/evidence update; no new runtime, model guarantee, Actions or paid API. Assessment concerns artifact quality, not real-time comprehension or broad causal improvement.
 
 The unblinded report preserves the treatment failure on the repair report. Only a narrow instruction against equating groups by matching counts was added; its effect was not rerun. Original task.json files are included to clarify the reviewer-only topics.json substitution.
+
+## Group-linking check
+
+`skills-v0.3.40` records an anonymous no-skill/0.3.39 reporting comparison: both corrected the false group link and preserved valid inclusion, facts and noun headings; control narrowly won on repetition. Reports and locked verdict remain unedited. Add only a scoped writing clarification for merging state/owner into an existing task sentence. Shared input rules already prohibited count-based links, so no isolated causal skill effect is claimed. No paid API/GPU/Actions.

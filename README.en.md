@@ -88,6 +88,8 @@ For document, slide, image and video art direction, use [minstar-visual-design](
 
 [Blinded fresh-topic comparison of 0.3.38](examples/design-blind038/README.md) preserves four unedited submissions and the locked anonymous verdict before condition disclosure. The treatment lost on the repair report because it linked two unsupported groups with equal counts; that defect remains in the original. A narrow group-linking instruction is added, not claimed as tested. Noun-phrase headings tied; quality gains were not universal.
 
+[Blinded group-linking comparison of 0.3.39](examples/group-link039/README.md): both conditions corrected the false link and preserved valid facts and noun-phrase headings. The treatment repeated work descriptions, so control narrowly ranked higher. Original reports/verdict are preserved; only a narrow writing clarification is added.
+
 ## Skills by task
 
 | Task | Skill ID |
