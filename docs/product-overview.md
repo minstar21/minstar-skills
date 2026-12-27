@@ -65,7 +65,7 @@ flowchart TD
 | CSV 연결 | csv_setup.py와 START.html. 사용자가 열 의미·대상·결과 상태·분모를 확인해 매핑 |
 | 보고 검사 | report_check.py와 research/data_report 계열 모듈. 지정 CSV·JSON·표·차트 산식 검사 |
 | 배포 | RELEASE.json의 파일 해시와 루트 SHA256SUMS. source_commit_kind가 기반 커밋 의미를 설명하며 실제 공개 판본은 태그·ZIP 해시로 확인 |
-| 근거 | verification/·examples/의 해당 당시 원본과 판정. snapshot/은 가림된 과거 기록 |
+| 근거 | [평가 색인](evaluation-summary.md)에 현재 검증 기록과 0.3.43 보관본 경로 표시 |
 
 설치기는 Python 표준 라이브러리를 사용한다. 유지관리 실행 기준은 Windows x64·Python 3.12.12다. 그림·PDF·영상 예제 재생성에는 예제에서 지정한 추가 로컬 도구와 글꼴이 필요하다. 이미지 생성 엔진·영상 편집기·유료 모델 API를 함께 설치하지 않는다. 파일 경로 보호는 관리 대상의 범위이며 AI 전체의 파일 접근을 차단하는 OS 샌드박스를 제공하지 않는다.
 

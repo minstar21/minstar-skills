@@ -10,12 +10,12 @@
 
 ## 지원 범위
 
-현재 공개 배포는 snapshot-v0.1.9 기반 skills-v0.3.35입니다. 보안 수정은 현재 공개 판본에서 검토하며 모든 과거 ZIP의 수정·백포트를 보장하지 않습니다. ZIP은 자동 갱신되지 않습니다. 사용자 자료·기관 사용 승인·호스트 계정과 OS 권한은 사용자가 관리합니다.
+현재 배포판은 [공개 릴리스](https://github.com/minstar21/minstar-skills/releases/latest)에서 확인하세요. 보안 수정은 현재 공개 판본에서 검토하며 모든 과거 ZIP의 수정·백포트를 보장하지 않습니다. ZIP은 자동 갱신되지 않습니다. 사용자 자료·기관 사용 승인·호스트 계정과 OS 권한은 사용자가 관리합니다.
 
-이 저장소는 검토된 별도 스냅샷이며 원본 비공개 Git 이력을 포함하지 않습니다. [감사 기록](snapshot/PUBLIC-REVIEW.md)은 해당 파일과 당시 점검 범위에 한정합니다. 알려진 패턴 미탐, 모든 의존성의 안전성, 법률 적합성을 보증하지 않습니다. 과거 문서의 미확보 제보 경로 설명은 공개 이전 기록입니다.
+이 저장소는 검토된 별도 스냅샷이며 원본 비공개 Git 이력을 포함하지 않습니다. [감사 기록](https://github.com/minstar21/minstar-skills/blob/skills-v0.3.43/snapshot/PUBLIC-REVIEW.md)은 해당 파일과 당시 점검 범위에 한정합니다. 알려진 패턴 미탐, 모든 의존성의 안전성, 법률 적합성을 보증하지 않습니다. 과거 문서의 미확보 제보 경로 설명은 공개 이전 기록입니다.
 
 ## English
 
 Use [GitHub private vulnerability reporting](https://github.com/minstar21/minstar-skills/security/advisories/new) (Security → Report a vulnerability; GitHub sign-in required). Include the affected version and a minimal synthetic reproduction without secrets or personal data. Do not disclose exploit details in public Issues. Rotate exposed credentials immediately. Ordinary questions and defects belong in [Issues](https://github.com/minstar21/minstar-skills/issues).
 
-The current public distribution is based on snapshot-v0.1.9 / skills-v0.3.35. Security fixes are considered for the current version; historical ZIP backports are not guaranteed. No dedicated email, response SLA or bounty is offered. This is a solo-maintained project. Prior snapshot documents record pre-publication conditions; the policy on this page is current.
+See [Releases](https://github.com/minstar21/minstar-skills/releases/latest) for the current distribution. Security fixes are considered for the current version; historical ZIP backports are not guaranteed. No dedicated email, response SLA or bounty is offered. This is a solo-maintained project. Prior snapshot documents record pre-publication conditions; the policy on this page is current.

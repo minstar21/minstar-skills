@@ -14,7 +14,7 @@
 
 0.3.42는 누락 자료에 관한 요청 밖 제안을 줄이도록 문구를 고쳤다. 해당 수정의 새 모델 효과는 미측정이다. 이 때문에 목적과 근거가 충분한 단순 업무에는 설치·추가 스킬을 요구하지 않는다.
 
-시작본에서는 위의 고정 링크로 원본을 연다. 오프라인 검토에는 [전체본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)의 `examples/` 아래 같은 이름의 폴더와 `snapshot/`을 사용한다. 두 묶음 모두 실행용 `library/examples/`를 포함한다.
+시작본에서는 위의 고정 링크로 원본을 연다. 오프라인 검토에는 [0.3.43 전체본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip)의 `examples/` 아래 같은 이름의 폴더와 `snapshot/`을 사용한다. 0.3.43 경량 시작본과 전체본에는 실행용 `library/examples/`가 들어 있다.
 
 ## 운영 범위
 

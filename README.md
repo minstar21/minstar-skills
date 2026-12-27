@@ -2,13 +2,13 @@
 
 **연구자와 행정 담당자를 위한 보고서 검산 도구** · [English](README.en.md)
 
-[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) · [릴리스 기록과 체크섬](https://github.com/minstar21/minstar-skills/releases/latest)
+[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [0.3.43 전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [릴리스 기록과 체크섬](https://github.com/minstar21/minstar-skills/releases/latest)
 
-ZIP을 한 번 풀고 **`library/`에서 실행**합니다. 전체본에는 과거 평가 자료도 들어 있습니다. 로컬 검산에는 Python만 필요합니다. 로그인·pip·스킬 설치는 건너뜁니다.
+ZIP을 한 번 풀고 **`library/`에서 실행**합니다. 0.3.43 전체본에는 당시 평가와 감사 기록이 들어 있습니다. 로컬 검산에는 Python만 필요합니다. 로그인·pip·스킬 설치는 건너뜁니다.
 
 **부적합 4건의 분모 오류**　초안 **4/16 (25.00%)** → 심사대기 2건 제외 → 사본 **4/14 (28.57%)** → 같은 명령으로 `match`. 동관과 서관은 모두 40.00%로 공동 1위입니다. 이 문장은 그대로 둡니다.
 
-[내 CSV 연결](docs/getting-started.md#내-csv-연결) · [연구 JSON 검산](library/docs/input-compatibility.md) · [지원 환경](library/docs/support.md)
+[내 CSV 연결](docs/getting-started.md#내-csv-연결) · [연구 JSON 검산](library/docs/input-compatibility.md) · [지원 환경](library/docs/support.md) · [연구·행정 적용 예시와 피드백](docs/first-use-examples.md)
 
 ## 바로 시작
 

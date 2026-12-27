@@ -20,7 +20,7 @@
 
 Host/account details and current official links: [runtime compatibility](runtime-compatibility.md). File-copy success, native activation and observed task quality are separate claims.
 
-**Public download / 公開配布:** [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip). The baseline skills are skills-v0.3.35; current public documentation and its revision are identified in [PUBLICATION.md](../../PUBLICATION.md). Old assets are immutable and do not update automatically.
+**Public download / 公開配布:** [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip). The baseline skills are skills-v0.3.35; current public documentation and its revision are identified in [PUBLICATION.md](../../PUBLICATION.md). Old assets are immutable and do not update automatically.
 
 `minstar21` maintains the skills and local tools. No hosted service, automatic update or response-time SLA is provided.
 
@@ -36,4 +36,4 @@ Historical synthetic studies and their limits remain in selective use ([공개�
 
 The public snapshot is available without private-source permissions. The original source history stays private. Current security reports use [GitHub private reporting](https://github.com/minstar21/minstar-skills/security/advisories/new). Earlier readiness documents are historical audits, not outstanding user setup steps.
 
-[제품 구조·고정 출시 검사 / Product scope and fixed local checks](release-closeout.md)
+[제품 구조·고정 출시 검사 / Product scope and fixed local checks](https://github.com/minstar21/minstar-skills/blob/skills-v0.3.43/library/docs/release-closeout.md)
