@@ -2,13 +2,13 @@
 
 **Check a research or administrative report against your own records.** [한국어](README.md)
 
-[Starter ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [Full ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) · [Release notes and checksums](https://github.com/minstar21/minstar-skills/releases/latest)
+[Starter ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [0.3.43 full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Release notes and checksums](https://github.com/minstar21/minstar-skills/releases/latest)
 
-Extract once and open a terminal in **`library/`**. The full ZIP also includes historical evidence. Local checks use Python's standard library. Skip sign-in, pip and skill installation.
+Extract once and open a terminal in **`library/`**. The 0.3.43 full ZIP includes its archived evaluation and audit records. Local checks use Python's standard library. Skip sign-in, pip and skill installation.
 
 **QC example**　The draft says **3/12 (25.00%)**. Exclude two pending specimens and correct the copy to **3/10 (30.00%)**. Run the same check for `match`. Keep the correct Cedar result of 50.00%.
 
-[Your CSV](docs/getting-started.en.md#your-csv) · [Research JSON](library/docs/input-compatibility.md#english) · [Supported environments](library/docs/support.md)
+[Your CSV](docs/getting-started.en.md#your-csv) · [Research JSON](library/docs/input-compatibility.md#english) · [Supported environments](library/docs/support.md) · [Research and administration examples and feedback](docs/first-use-examples.md#english)
 
 ## First task
 

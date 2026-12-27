@@ -4,7 +4,7 @@
 
 ## 내 CSV 연결
 
-[경량 시작본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
+[경량 시작본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
 
 ```text
 Minstar/library/START.html          열 연결과 명령 미리보기
@@ -87,9 +87,9 @@ AI가 프로젝트 폴더를 읽을 수 있는지 확인하고 다음처럼 요�
 | Python이 없거나 Store가 열림 | 개인 PC는 [Python 공식 설치 안내](https://www.python.org/downloads/windows/)와 PATH 설정 확인, 기관 PC는 승인된 설치 방법 사용 |
 | 설치 충돌 | 기존 수정본을 보존하고 차이를 확인. lock 삭제나 강제 덮어쓰기로 우회하지 않음 |
 | 설치했는데 AI가 쓰지 않음 | `read_after_install`의 본문을 읽고 현재 업무를 계속하도록 요청 |
-| 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/latest)에서 시작본 또는 전체본 선택 |
+| 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/latest)에서 시작본 선택. 0.3.43 전체본은 위의 고정 링크 사용 |
 
-파일 검증은 Releases의 SHA256SUMS와 `Get-FileHash ./minstar-skills-public.zip -Algorithm SHA256` 결과를 비교합니다. 일반 문의는 [Issues](https://github.com/minstar21/minstar-skills/issues), 취약점은 [비공개 보안 제보](https://github.com/minstar21/minstar-skills/security/advisories/new)를 사용하세요. 개인정보·인증정보·기관 내부자료는 첨부하지 마세요.
+내려받은 ZIP과 같은 판본의 SHA256SUMS를 사용해 `Get-FileHash ./minstar-skills-public.zip -Algorithm SHA256` 결과를 비교합니다. 일반 문의는 [Issues](https://github.com/minstar21/minstar-skills/issues), 취약점은 [비공개 보안 제보](https://github.com/minstar21/minstar-skills/security/advisories/new)를 사용하세요. 개인정보·인증정보·기관 내부자료는 첨부하지 마세요.
 
 ## 디자인 업무
 
