@@ -3,6 +3,7 @@
   'use strict';
   const el = id => document.getElementById('csv-' + id);
   if (!el('file')) return;
+  let mappingVersion = 0;
   let rows = [], header = [], saved = null, approved = null, loaded = false, loadVersion = 0;
   const display = value => value === '' ? '(빈 값 / blank)' : value;
   const unique = values => [...new Set(values)];
@@ -91,7 +92,7 @@
     const version = ++loadVersion;
     loaded = false; reset(); sample.textContent='';el('preview').disabled = true;
     try {
-      if (!el('file').files.length) return;
+      if (!el('file').files.length) { el('controls').hidden = true; return; }
       const bytes = await el('file').files[0].arrayBuffer();
       if (version !== loadVersion) return;
       let text = new TextDecoder(el('encoding').value === 'cp949' ? 'euc-kr' : 'utf-8', {fatal:true, ignoreBOM:true}).decode(bytes);
@@ -127,7 +128,7 @@
     const valid=source && path && report && ![source,path,report].some(p=>/[\r\n\0]/.test(p));
     copy.disabled=!valid;
     el('command').textContent = valid ?
-      'python scripts/report_check.py table ' + quote(source) + ' ' + quote(report) + ' --mapping ' + quote(path) + ' --lang ' + document.getElementById('language').value :
+      'python -X utf8 -B scripts/report_check.py table ' + quote(source) + ' ' + quote(report) + ' --mapping ' + quote(path) + ' --lang ' + document.getElementById('language').value + ' --format summary' :
       '실제 CSV·매핑·보고서 경로를 입력하세요 / Enter actual CSV, mapping and report paths.';
   }
   function preview() {
@@ -149,8 +150,12 @@
       commands();
     } catch (error) { approved = null; el('download').disabled = true; el('command').textContent = ''; el('result').textContent = error.message; }
   }
-  el('file').onchange = load; el('encoding').onchange = () => { reset(); load(); }; el('delimiter').onchange = () => { reset(); load(); };
-  el('file').addEventListener('change',()=>{el('source-path').value=el('file').files[0]?.name || '';});
+  el('file').onchange = () => {
+    el('source-path').value = el('file').files[0]?.name || '';
+    el('report-path').value = '';
+    if (!el('mapping').files.length || saved) load();
+  };
+  el('encoding').onchange = () => { reset(); load(); }; el('delimiter').onchange = () => { reset(); load(); };
   document.getElementById('language').addEventListener('change',commands);
   el('group').onchange = () => { reset(); renderGroups(); }; el('status').onchange = () => { reset(); renderStatuses(); };
   el('extra-groups').onchange = () => { reset(); renderGroups(); };
@@ -158,20 +163,43 @@
   ['source-path','mapping-path','report-path'].forEach(name => el(name).oninput = commands);
   el('confirm').onchange = () => { approved = null; el('download').disabled = true; el('command').textContent = '';copy.disabled=true; };
   el('preview').onclick = preview;
-  el('new').onclick = () => { saved = null; el('mapping').value = ''; if (header.length) configure(); };
+  el('new').onclick = () => {
+    mappingVersion++;
+    saved = null; el('mapping').value = ''; el('mapping-path').value = 'mapping.json';
+    el('encoding').disabled = el('delimiter').disabled = false;
+    load();
+  };
   el('mapping').onchange = async () => {
+    const version = ++mappingVersion;
+    ++loadVersion;
+    loaded = false; saved = null; reset();
+    el('encoding').disabled = el('delimiter').disabled = true;
+    const file = el('mapping').files[0];
+    if (!file) return el('new').click();
+    el('mapping-path').value = file.name;
+    el('controls').hidden = false;
+    el('preview').disabled = true;
     try {
-      saved = JSON.parse(await el('mapping').files[0].text());
+      const text = await file.text();
+      if (version !== mappingVersion) return;
+      saved = JSON.parse(text);
       if (!saved || typeof saved !== 'object' || Array.isArray(saved) || Object.keys(saved).some(key => !['columns','regions','statuses','where','encoding','delimiter'].includes(key))) throw Error('매핑 형식 오류 / Invalid mapping structure');
       const object = value => value && typeof value === 'object' && !Array.isArray(value);
       if (!object(saved.columns) || Object.keys(saved.columns).sort().join(',') !== 'id,region,status' || Object.values(saved.columns).some(value => typeof value !== 'string' || !value.trim()) || unique(Object.values(saved.columns)).length !== 3 ||
           !object(saved.regions) || !Object.keys(saved.regions).length || Object.values(saved.regions).some(value => !object(value) || ['ko','en'].some(key => typeof value[key] !== 'string' || !value[key].trim())) ||
           !object(saved.statuses) || !Object.keys(saved.statuses).length || Object.values(saved.statuses).some(value => !['pass','fail',''].includes(value)) ||
           (saved.where !== undefined && (!object(saved.where) || Object.entries(saved.where).some(([key, values]) => !key.trim() || !Array.isArray(values) || !values.length || values.some(value => typeof value !== 'string'))))) throw Error('매핑 열·집단·판정 형식 오류 / Invalid mapped columns, groups or outcomes');
-      el('encoding').value = saved.encoding || 'utf-8-sig'; el('delimiter').value = saved.delimiter === '\t' ? 'tab' : saved.delimiter || ',';
-      if (!el('encoding').value || !el('delimiter').value) throw Error('지원하지 않는 설정 / Unsupported settings');
+      const encoding = saved.encoding ?? 'utf-8-sig', delimiter = saved.delimiter ?? ',';
+      if (!['utf-8-sig','utf-8','cp949'].includes(encoding) || ![',',';','\t'].includes(delimiter))
+        throw Error('지원하지 않는 설정 / Unsupported settings');
+      el('encoding').value = encoding;
+      el('delimiter').value = delimiter === '\t' ? 'tab' : delimiter;
       await load();
-    } catch (error) { saved = null; loaded = false; reset(); el('result').textContent = error.message; }
+    } catch (error) {
+      if (version !== mappingVersion) return;
+      saved = null; loaded = false; reset();
+      el('result').textContent = error.message + ' · 새 연결 설정 / Choose New connection';
+    }
   };
   el('download').onclick = () => {
     if (!approved) return;

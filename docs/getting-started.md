@@ -2,30 +2,37 @@
 
 [README](../README.md) · [English](getting-started.en.md)
 
-## 레포 주소와 목적만으로 시작
+## 내 CSV 연결
 
-새 프로젝트 폴더를 AI에서 열고 [Codex·Gemini·Claude 시작 프롬프트](../README.md#도구별-시작-프롬프트)를 복사하세요. 레포 주소는 유지하고 작업 목적만 바꾸면 됩니다. 현재 폴더의 자료를 먼저 사용하며 필수 자료가 빠졌을 때만 질문합니다. 필요한 본문을 읽는 것으로 충분하면 설치·실습을 생략하고, 반복 사용을 위해 설치할 때만 아래 절차를 따릅니다.
-
-## 1. 다운로드와 폴더
-
-[minstar-skills-public.zip 받기](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)를 누르고 **모두 압축 풀기**를 선택합니다. 로그인이나 비공개 저장소 권한은 필요 없습니다. 과거 원본 ZIP·검증 JSON·체크섬은 사용 시작에 필수 다운로드가 아닙니다.
+[경량 시작본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
 
 ```text
-압축을 푼 폴더
-├─ README.md             ← 전체 사용 안내
-├─ SECURITY.md           ← 보안 제보
-├─ docs/getting-started.md
-├─ library
-│  ├─ scripts/manage.py  ← 설치 도구
-│  ├─ skills            ← 필요한 SKILL.md 선택
-│  ├─ examples          ← 선택 실습용 합성 자료
-│  └─ START.html        ← 선택·검산 도구 화면
-└─ snapshot              ← 과거 기록, 첫 사용에는 열지 않아도 됨
+Minstar/library/START.html          열 연결과 명령 미리보기
+Minstar/library/scripts/            Python 도구
+C:/work/my-review/source-1.csv      내 원장
+C:/work/my-review/report-1.md       초안에서 복사한 UTF-8 검토본
+C:/work/my-review/mapping.json      이번에 새로 저장할 연결 규칙
 ```
 
-내 자료가 있다면 그 프로젝트에서 바로 시작합니다. AI에게 원하는 결과 파일·자료·허용 폴더를 알려 주고 [업무 목록](../README.md#업무별-스킬)에서 필요한 본문만 읽도록 요청하세요. 직접 읽기에는 설치나 Python 실행이 필요 없습니다.
+1. 원장은 그대로 두고 보고서를 새 이름의 사본으로 준비하세요. 두 종류의 최종 판정과 대기·결측을 구분하는 집단별 비율에 적합합니다. [연구 JSON](../library/docs/input-compatibility.md)은 연구계획을 사용합니다.
+2. 내려받은 [START.html](../library/START.html)을 브라우저에서 열고 **직접 검산 → 자기 CSV 연결 → 원자료**에서 CSV를 선택합니다. 열 후보와 실제 값을 보고 고유 ID, 집단, 판정을 지정합니다. 누락된 보고 집단도 추가합니다.
+3. 판정마다 정상·오류·미정을 연결합니다. 일부 사업만 보고하면 **추가 범위 열**과 포함 값을 적습니다. [행정 예제](../README.md#첫-검산과-다음-회차)에서는 `사업구분`에 `본사업`만 넣습니다. **열 의미 확인 → 연결 확인**을 누르고 제외 건수와 `valid_denominator`가 원장과 맞는지 봅니다. 분모는 중복을 뺀 정상+오류 건수입니다. 미정은 제외합니다.
+4. **매핑 저장**을 눌러 `mapping.json`을 실제 작업 폴더에 둡니다. 기존 파일이 있으면 별도 이름을 씁니다. CSV·저장한 매핑·보고서 **사본**의 실제 경로를 넣습니다. 브라우저의 파일명만으로는 위치를 알 수 없습니다. 명령을 복사해 `library/`의 PowerShell에서 실행합니다. 경로 예시는 다음과 같습니다.
 
-## 2. 프로젝트에 설치
+```text
+python -X utf8 -B scripts/report_check.py table 'C:/work/my-review/source-1.csv' 'C:/work/my-review/report-1.md' --mapping 'C:/work/my-review/mapping.json' --lang ko --format summary
+```
+
+5. `facts`에서 전체와 한 집단의 분자·분모를 대조하세요. `calculation_errors`가 있으면 오류 위치를 원자료로 확인한 뒤 사본만 고치고 같은 명령을 다시 실행합니다. `unsupported`도 함께 확인하세요. 미지원 구절은 원장과 직접 비교하고 확인에 필요한 값이 없으면 그 부분만 보류합니다. `match`는 지원 범위의 일치입니다.
+6. 다음 회차에는 새 원장과 새 사본을 지정합니다. **기존 매핑 재사용**으로 설정을 열고 열 의미·집단·유효 판정·제외 조건을 다시 봅니다. 열 이름이 같아도 대기가 최종 판정으로 바뀌거나 새 사업이 추가됐다면 **새 연결 설정**으로 새 매핑을 만드세요. 필터에서 빠진 행은 새 상태도 검사하지 않습니다. 같은 기준이면 기존 매핑 경로를 유지하고 새로 다운로드할 필요가 없습니다.
+
+[명령만으로 연결하는 방법](../library/docs/report-check.md) · [한영 두 회차 예제](../library/examples/csv-reuse/README.md)
+
+## 설치 없이 읽기
+
+[시작 프롬프트](../README.md#도구별-시작-프롬프트)에 업무를 적고 허용 폴더와 결과 파일을 지정하세요. 계산은 데이터 분석, 연구 해석은 연구 근거 검토, 기관 서식은 행정 보고 지침부터 확인합니다. 이미 충분한 지침이 있으면 추가 설치를 생략합니다.
+
+## 프로젝트 설치
 
 다음 대화에서도 쓰도록 파일을 프로젝트에 두고 싶을 때 설치합니다. Python 도구는 Windows x64·Python 3.12.12에서 실행 확인했습니다. 다른 운영체제·Python 판본은 [지원 범위](../library/docs/support.md)를 참고하세요. AI 서비스의 로그인·요금은 사용하는 호스트에서 확인합니다.
 
@@ -58,7 +65,7 @@ Codex·Gemini는 `.agents/skills`, Claude Code는 `.claude/skills`에 설치합�
 
 폴더 밖 접근이 제한된 과제는 프로젝트 안의 업무 전용 홈 경로를 정하고 **첫 미리보기·적용·상태 명령 모두에** `--home "C:/work/my-research/TASK_HOME"`을 붙입니다. 프로젝트 설치에서는 이 홈 폴더를 미리 만들 필요가 없습니다. 설치 위치는 프로젝트로 유지되고 기존 사용자 홈의 스킬 대조를 피합니다. 일반 설치는 기본 사용자 홈을 대조합니다. 전역 설치·갱신·제거는 [세부 옵션](../library/docs/choose-skills.md)에서 필요한 경우만 확인하세요.
 
-## 3. AI에게 첫 작업 요청
+## AI에게 첫 작업 요청
 
 AI가 프로젝트 폴더를 읽을 수 있는지 확인하고 다음처럼 요청합니다. 파일명·목적은 실제 업무로 바꿉니다.
 
@@ -68,21 +75,9 @@ AI가 프로젝트 폴더를 읽을 수 있는지 확인하고 다음처럼 요�
 
 행정 업무라면 설치할 스킬을 `minstar-admin-report`로 바꾸고 실제 실적표·기관 서식·결과 파일을 지정합니다. 설치 출력의 `read_after_install`은 AI가 읽을 설명서 주소입니다. 자동 인식이 안 되면 그 주소를 직접 알려 주세요. 같은 대화에서 계속할 수 있습니다.
 
-## 4. 결과 확인과 다음 업무
+## 결과 확인과 다음 업무
 
 요청한 파일을 열고 핵심 수치·근거·후속 업무가 자료와 맞는지 확인합니다. 없는 담당자·기한·승인이 추가되지 않았는지 봅니다. 다음 보고서는 설치를 반복하지 않고 새 자료와 결과 파일을 알려 줍니다. 매번 같은 예제나 검사기를 거칠 필요는 없습니다.
-
-## 선택 검산 실습
-
-보고 수치를 검사하는 도구를 연습할 때만 진행합니다. 이 안내도 **library 폴더에서 실행**합니다. FIRST_WORK·FIRST_HOME이 이미 있으면 새 이름으로 바꾸고 이후 명령에도 같은 이름을 사용하세요.
-
-```text
-python -X utf8 -c "from pathlib import Path; p=Path('FIRST_WORK'); p.mkdir(); Path('FIRST_HOME').mkdir(); (p/'report.md').write_bytes(Path('examples/mapped-inspections/draft.ko.md').read_bytes())"
-python -X utf8 -B scripts/csv_setup.py inspect examples/mapped-inspections/raw.csv --mapping examples/mapped-inspections/mapping.json
-python -X utf8 -B scripts/report_check.py table examples/mapped-inspections/raw.csv FIRST_WORK/report.md --mapping examples/mapped-inspections/mapping.json --lang ko
-```
-
-각 명령의 결과를 보고 다음 명령을 실행합니다. 마지막 진단의 종료 코드 `1`은 실습 초안의 오류를 뜻합니다. 원자료·매핑을 읽어 범위·중복·대기 판정을 확인하고 **사본**의 잘못된 분모를 수정한 뒤 마지막 명령을 다시 실행합니다. `0`은 지원하는 검사를 통과했다는 뜻이고, `2`는 입력·실행 오류 또는 미지원 내용을 확인해야 한다는 뜻입니다. 정상 문장은 보존합니다. 영어 실습은 `draft.en.md`, `--lang en`을 사용합니다. 실습 정답을 실제 업무 자료에 적용하지 마세요. [지원 입력](../library/docs/input-compatibility.md)
 
 ## 오류 해결과 문의
 
@@ -92,7 +87,7 @@ python -X utf8 -B scripts/report_check.py table examples/mapped-inspections/raw.
 | Python이 없거나 Store가 열림 | 개인 PC는 [Python 공식 설치 안내](https://www.python.org/downloads/windows/)와 PATH 설정 확인, 기관 PC는 승인된 설치 방법 사용 |
 | 설치 충돌 | 기존 수정본을 보존하고 차이를 확인. lock 삭제나 강제 덮어쓰기로 우회하지 않음 |
 | 설치했는데 AI가 쓰지 않음 | `read_after_install`의 본문을 읽고 현재 업무를 계속하도록 요청 |
-| 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/latest)에서 `minstar-skills-public.zip` 선택. 비공개 원본 접근 권한을 요청할 필요 없음 |
+| 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/latest)에서 시작본 또는 전체본 선택 |
 
 파일 검증은 Releases의 SHA256SUMS와 `Get-FileHash ./minstar-skills-public.zip -Algorithm SHA256` 결과를 비교합니다. 일반 문의는 [Issues](https://github.com/minstar21/minstar-skills/issues), 취약점은 [비공개 보안 제보](https://github.com/minstar21/minstar-skills/security/advisories/new)를 사용하세요. 개인정보·인증정보·기관 내부자료는 첨부하지 마세요.
 

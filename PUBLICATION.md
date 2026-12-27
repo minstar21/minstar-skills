@@ -66,3 +66,13 @@ The unblinded report preserves the treatment failure on the repair report. Only 
 ## Writing cause analysis and product guide
 
 `skills-v0.3.42` records fresh anonymous 0.3.41/control reports: treatment avoided identical task-tuple repetition on both inputs while facts and noun headings were preserved. This is a single-host two-author comparison, not broad causal proof. Preserve unedited reports/verdict; retain the tuple rule and narrow only the rule that could turn missing information into unrequested mandatory work. Add a product/implementation/usage guide and remove only verified redundant local release ZIP copies. No new skill/runtime/automatic loop or Actions.
+
+## Release checklist
+
+The earlier publication notes describe the original launch. Use this checklist for a candidate. The full `minstar-skills-public.zip` keeps its download name and all historical evidence. The smaller `minstar-skills-start.zip` includes the same `library/`, practice files, guides, notices and verification records. It leaves out historical root `examples/` and `snapshot/` payloads except licenses and notices. For offline audits use the full archive. The [evaluation index](docs/evaluation-summary.md) also links to the preserved public revision.
+
+1. Review only the intended public files, notices and [synthetic issue form](.github/ISSUE_TEMPLATE/general.yml). Compare [Korean](docs/getting-started.md) and [English](docs/getting-started.en.md) commands, run `python -X utf8 -B scripts/manage.py validate` in `library/` and compare the START task data with `manage.selection_catalog()`. Keep frozen evidence intact.
+2. From a Git checkout, set `version` and `distribution` in `library/RELEASE.json`. Stage the reviewed changes including that file. Run `python -B tools/package.py --refresh` from the repository root. Inspect and stage the two updated manifests. Check the staged diff, then commit locally.
+3. Run `python -B tools/package.py --out ../candidate` with a fresh destination. It packages committed HEAD only. Inspect the ZIP hashes in the adjacent `SHA256SUMS`. Each ZIP contains its own file checksums. The legacy source_commit is the upstream baseline.
+4. Extract the starter once. Follow the [first correction](README.en.md#first-correction-and-reuse) from `library/`, retain correct text, recheck and use the same mapping on the next source after confirming its meaning. Check that both ZIPs carry identical tools, skills and guides, and that the full ZIP preserves the evidence.
+5. Publish only with authorization. Verify the target revision, workflow triggers and access policy first. Keep the prior releases, upload both assets and their external checksums, then verify the downloaded bytes. Do not mark a candidate as shipped based on a local build.
