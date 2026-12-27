@@ -2,7 +2,7 @@
 
 **Check a research or administrative report against your own records.** [한국어](README.md)
 
-[Starter ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [0.3.43 full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Release notes and checksums](https://github.com/minstar21/minstar-skills/releases/latest)
+[Starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43-docs.1/minstar-skills-start.zip) · [0.3.43 full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Release notes and checksums](https://github.com/minstar21/minstar-skills/releases/latest)
 
 Extract the starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Connect your records and a report copy, then run the checker command from **`library/`**. Fix confirmed errors in the copy and rerun the same command. Local checks only require Python. The 0.3.43 full ZIP includes its archived evaluation and audit records.
 
