@@ -4,11 +4,11 @@
 
 [경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [0.3.43 전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [릴리스 기록과 체크섬](https://github.com/minstar21/minstar-skills/releases/latest)
 
-ZIP을 한 번 풀고 **`library/`에서 실행**합니다. 0.3.43 전체본에는 당시 평가와 감사 기록이 들어 있습니다. 로컬 검산에는 Python만 필요합니다. 로그인·pip·스킬 설치는 건너뜁니다.
+경량 시작본을 한 번 풀고 브라우저에서 [`library/START.html`](library/START.html)을 엽니다. 자기 원장과 보고서 사본을 연결하고 **`library/` 폴더**에서 검산 명령을 실행하세요. 확인된 오류만 사본에서 고치고 같은 명령으로 다시 검사합니다. 로컬 검산에는 Python만 필요합니다. 0.3.43 전체본에는 당시 평가와 감사 기록이 들어 있습니다.
 
 **부적합 4건의 분모 오류**　초안 **4/16 (25.00%)** → 심사대기 2건 제외 → 사본 **4/14 (28.57%)** → 같은 명령으로 `match`. 동관과 서관은 모두 40.00%로 공동 1위입니다. 이 문장은 그대로 둡니다.
 
-[내 CSV 연결](docs/getting-started.md#내-csv-연결) · [연구 JSON 검산](library/docs/input-compatibility.md) · [지원 환경](library/docs/support.md) · [연구·행정 적용 예시와 피드백](docs/first-use-examples.md)
+[내 CSV 연결](docs/getting-started.md#내-csv-연결) · [연구 JSON 검산](library/docs/input-compatibility.md) · [지원 환경](library/docs/support.md) · [연구·행정 적용 예시](docs/first-use-examples.md) · [피드백 양식](.github/ISSUE_TEMPLATE/first-use.md)
 
 ## 바로 시작
 
@@ -79,4 +79,10 @@ https://github.com/minstar21/minstar-skills
 
 지원하는 보고 서식과 산식은 [검산 안내](library/docs/report-check.md)에 있습니다. 같은 호스트의 AI 첫 사용과 익명 비교에서 적용 우세·동률·열세가 모두 나왔습니다. Gemini·Claude는 파일 배치를 확인했고 실제 자동 선택과 사람의 업무 개선은 미측정입니다. [평가 원본과 한계](docs/evaluation-summary.md) · [기능과 설계 근거](docs/product-overview.md)
 
-[Issues](https://github.com/minstar21/minstar-skills/issues)에 판본·작은 합성 자료·기대값·실제 출력을 남겨 주세요. 실제 개인정보·기관 자료·인증정보는 제외하세요. [취약점 비공개 제보](SECURITY.md) · [배포와 해시](PUBLICATION.md#release-checklist) · [MIT](LICENSE) · [저작권 고지](NOTICE.md)
+## 피드백과 유지보수
+
+[피드백 양식](.github/ISSUE_TEMPLATE/first-use.md)에 자기 자료의 첫 검산 결과, 다음 회차 재사용 여부, 막힌 단계와 실제 결과를 적어 주세요. 다음 회차가 아직 없다면 표시하고, 오류 재현에는 작은 합성 자료를 사용하세요. 일반 질문은 [Issues](https://github.com/minstar21/minstar-skills/issues)로 받습니다.
+
+설치·자료 연결·검산·재사용 과정에서 재현된 오류, 지원 환경 변경, 보안 문제를 우선합니다. 기존 안내와 스킬을 먼저 보완하고, 새 기능은 반복 수요가 확인되면 검토합니다.
+
+[취약점 비공개 제보](SECURITY.md) · [배포와 해시](PUBLICATION.md#release-checklist) · [MIT](LICENSE) · [저작권 고지](NOTICE.md)

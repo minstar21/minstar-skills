@@ -4,11 +4,11 @@
 
 [Starter ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [0.3.43 full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Release notes and checksums](https://github.com/minstar21/minstar-skills/releases/latest)
 
-Extract once and open a terminal in **`library/`**. The 0.3.43 full ZIP includes its archived evaluation and audit records. Local checks use Python's standard library. Skip sign-in, pip and skill installation.
+Extract the starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Connect your records and a report copy, then run the checker command from **`library/`**. Fix confirmed errors in the copy and rerun the same command. Local checks only require Python. The 0.3.43 full ZIP includes its archived evaluation and audit records.
 
 **QC example**　The draft says **3/12 (25.00%)**. Exclude two pending specimens and correct the copy to **3/10 (30.00%)**. Run the same check for `match`. Keep the correct Cedar result of 50.00%.
 
-[Your CSV](docs/getting-started.en.md#your-csv) · [Research JSON](library/docs/input-compatibility.md#english) · [Supported environments](library/docs/support.md) · [Research and administration examples and feedback](docs/first-use-examples.md#english)
+[Your CSV](docs/getting-started.en.md#your-csv) · [Research JSON](library/docs/input-compatibility.md#english) · [Supported environments](library/docs/support.md) · [Research and administration examples](docs/first-use-examples.md#english) · [Feedback form](.github/ISSUE_TEMPLATE/first-use.md)
 
 ## First task
 
@@ -79,4 +79,10 @@ Start with the missing procedure only. Research review covers study design and i
 
 [Scope and commands](library/docs/report-check.md#english) · [Evaluation index](docs/evaluation-summary.md) · [Design rationale](docs/product-overview.md). AI comparisons include wins, ties and losses. Gemini and Claude file layouts were checked. Native activation and human benefits remain unmeasured.
 
-Use [Issues](https://github.com/minstar21/minstar-skills/issues) with a version, tiny synthetic example, expected result and observed output. Omit private data and credentials. [Private security reporting](SECURITY.md) · [Release checks](PUBLICATION.md#release-checklist) · [MIT](LICENSE) · [Notices](NOTICE.md)
+## Feedback and maintenance
+
+Use the [feedback form](.github/ISSUE_TEMPLATE/first-use.md) to record the result of checking your own data, whether you reused Minstar for the next batch, and where you got stuck. Say if the next batch has yet to arrive. Use a small synthetic example to reproduce a problem. For other questions, use [Issues](https://github.com/minstar21/minstar-skills/issues).
+
+Maintenance prioritizes reproducible problems with installation, data connection, checking or reuse, as well as changes to supported environments and security issues. We improve existing guides and skills first and consider new features when several users report the same need.
+
+[Private security reporting](SECURITY.md) · [Release checks](PUBLICATION.md#release-checklist) · [MIT](LICENSE) · [Notices](NOTICE.md)
