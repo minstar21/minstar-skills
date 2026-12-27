@@ -44,17 +44,25 @@ Expect `match`, 3/12 and Maple at 50.00%. Leave both paragraphs intact. Exit `2`
 
 ## Starter prompts by host
 
-Open your project in Codex, Gemini or Claude Code. Change the goal line. Provide the extracted path if your host cannot open the link.
+Use the same prompt in Codex, Gemini, or Claude. Open your new project and replace **Task** and **Data paths**. If your host cannot read the public link, give it the path to the extracted folder.
 
 ```text
-https://github.com/minstar21/minstar-skills
-Goal: [sources, draft, measure to check and desired output]
-Follow existing project instructions. Read only the SKILL.md needed for a missing procedure. Skip installation and demos.
-Confirm the population, outcomes and denominator against the records. For supported inputs run the checker from library/. Check unsupported claims directly against the rows and flag missing evidence.
-Preserve sources and correct text. Fix only errors in a copy, recheck and briefly identify changes and limits.
+Public repository: https://github.com/minstar21/minstar-skills
+Task: [Example: check the failure rate and denominator in this month's report and correct confirmed errors]
+Data paths: [Source CSV or research JSON, report draft, and any saved mapping or study plan]
+
+Read the project instructions and the repository README. Open only the SKILL.md files needed for this task. Skip installation when you can read those files in this conversation.
+
+Confirm the reporting population, outcome definitions, numerator, and denominator against the records. For supported inputs, run the Minstar checker from library/. Check unsupported claims directly against the records. Flag missing evidence and ask only for information needed to resolve it.
+
+Preserve the source and original draft. Edit confirmed errors in a copy and keep correct text intact. Rerun the check with the same rules. Briefly report what changed and what you verified.
+
+For the next batch, use the new source and draft with the saved mapping. Confirm column meanings, groups, inclusion and exclusion rules, valid outcomes, and denominator rules against the new records. Reuse the mapping when the rules still apply. If they changed, keep the old mapping and save a new one under a different name. For research JSON, verify the method order, cohort, and report ID in the new batch's study plan.
 ```
 
-For repeat use, choose `--runtime codex`, `--runtime gemini` or `--runtime claude`. The `choose` command lists fixed candidates. The user or AI selects what to read. [Paths and reuse](docs/getting-started.en.md)
+For the next batch, list the new source and draft alongside the saved `mapping.json` under **Data paths**. Every check recalculates the figures from the new records. [Connect and reuse your data](docs/getting-started.en.md)
+
+For repeat installation, use `--runtime codex`, `--runtime gemini`, or `--runtime claude`. The `choose` command lists fixed candidates.
 
 ## Skills by task
 
