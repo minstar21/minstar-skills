@@ -2,7 +2,9 @@
 
 **연구자와 행정 담당자를 위한 보고서 검산 도구** · [English](README.en.md)
 
-[ZIP 받기](https://github.com/minstar21/minstar-skills/releases/latest) → 한 번 압축 풀기 → **`library/`에서 실행**. `minstar-skills-start.zip`은 실습과 도구, [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip)은 과거 평가 자료까지 담은 전체본입니다. 시작본이 목록에 없으면 전체본을 받으세요. 로컬 검산에는 Python만 필요합니다. 로그인·pip·스킬 설치는 건너뜁니다.
+[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) · [전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) · [릴리스 기록과 체크섬](https://github.com/minstar21/minstar-skills/releases/latest)
+
+ZIP을 한 번 풀고 **`library/`에서 실행**합니다. 전체본에는 과거 평가 자료도 들어 있습니다. 로컬 검산에는 Python만 필요합니다. 로그인·pip·스킬 설치는 건너뜁니다.
 
 **부적합 4건의 분모 오류**　초안 **4/16 (25.00%)** → 심사대기 2건 제외 → 사본 **4/14 (28.57%)** → 같은 명령으로 `match`. 동관과 서관은 모두 40.00%로 공동 1위입니다. 이 문장은 그대로 둡니다.
 
