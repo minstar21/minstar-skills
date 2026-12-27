@@ -2,15 +2,27 @@
 
 [README](../README.en.md) · [한국어](getting-started.md)
 
-## Start with the repository and your goal
+## Your CSV
 
-Open your project in the AI host and copy the [Codex, Gemini or Claude starter prompt](../README.en.md#starter-prompts-by-host). Keep the repository URL and replace the goal line. Use available project sources; essential missing materials may require a question. Direct reading can skip installation and practice; follow the steps below only when downloading or installing a reusable copy.
+Download `minstar-skills-start.zip` from [Releases](https://github.com/minstar21/minstar-skills/releases/latest) or use the [full ZIP](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip). Extract once. In File Explorer, open `library`, type `powershell` into the address bar and press Enter. You should see `scripts/report_check.py` under this folder. No login or package installation is needed.
 
-## Download and locate the library
+1. Keep the CSV and draft intact. Save a UTF-8 report copy in your project. Use this route for failure rates by group with pass, fail and missing outcomes. For [paired research JSON](../library/docs/input-compatibility.md#english), use your study plan.
+2. Open [START.html](../library/START.html) locally, select English, then **Check a report → Connect your CSV**. Select your file. Check the suggested ID, group and outcome columns against the rows. Include groups with zero observations.
+3. Map each outcome, choose the scope column and enter allowed values. In the [QC example](../README.en.md#first-correction-and-reuse), include only `holdout` in `cohort`. Confirm the definitions and select **Preview connection**. Compare excluded rows and `valid_denominator` with distinct pass + fail IDs. Pending results are excluded.
+4. Select **Save mapping.json**. Put the file in your project with a new name if necessary. Enter the actual CSV, mapping and report copy paths. A filename alone may point to the wrong folder. Copy the command and run it from `library/`. Example paths:
 
-Download [minstar-skills-public.zip](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-public.zip) and extract once. No private-repository permission is required. You should see README.md, library/ and snapshot/. The original snapshot ZIP is historical, not the first-use download. Leave snapshot/ alone unless reviewing old evidence.
+```text
+python -X utf8 -B scripts/report_check.py table 'C:/work/my-review/source-1.csv' 'C:/work/my-review/report-1.md' --mapping 'C:/work/my-review/mapping.json' --lang en --format summary
+```
 
-For your own task, select a [skill](../README.en.md#skills-by-task), let your AI read library/skills/NAME/SKILL.md, and provide the actual source files, goal and requested output. Direct reading needs no Python installation step. To keep a project copy, follow the steps below.
+5. Check the overall counts and one group in `facts` against the records. Inspect `calculation_errors` and `unsupported` together. Edit only confirmed errors in the copy and run the same command again. Review unsupported clauses against the rows manually. Mark claims with missing evidence as unresolved. `match` covers the supported checks only.
+6. Use **Load saved mapping** with the next source and copy. Reconfirm scope, groups and outcome meanings even if headers match. Filters can exclude new values before outcome validation. If definitions changed, use **New connection** and save a distinct mapping. Otherwise keep the saved path and skip downloading it again.
+
+[Command line](../library/docs/report-check.md#english) · [Two batches](../library/examples/csv-reuse/README.md#english)
+
+## One conversation
+
+Use the [starter prompt](../README.en.md#starter-prompts-by-host) with the permitted folder, inputs and desired output. Read only the relevant skill. Skip installation if existing guidance suffices.
 
 ## Install a project copy
 
@@ -46,18 +58,6 @@ Give your AI the returned read_after_install path and a concrete task:
 Keep process notes in the delivery message when needed; retain missing business facts such as the reporting period in the document itself. A short Markdown report does not require a PDF conversion unless the output request calls for it.
 
 For administrative reporting, select minstar-admin-report and provide your work table, required form and output name. Python installs instructions; your AI writes the document. Check the actual output for correct figures, traceable sources and next work; do not invent owners, dates or approvals. Reuse the installed copy for the second task without reinstalling. Installation is not a guarantee of automatic discovery. AI-host login, access controls and pricing are separate from the local tools.
-
-## Optional checker practice
-
-Only when learning the checker, run from library/. Use new folder names if FIRST_WORK or FIRST_HOME already exists. Run one command at a time and inspect each result:
-
-```text
-python -X utf8 -c "from pathlib import Path; p=Path('FIRST_WORK'); p.mkdir(); Path('FIRST_HOME').mkdir(); (p/'report.md').write_bytes(Path('examples/mapped-inspections/draft.en.md').read_bytes())"
-python -X utf8 -B scripts/csv_setup.py inspect examples/mapped-inspections/raw.csv --mapping examples/mapped-inspections/mapping.json
-python -X utf8 -B scripts/report_check.py table examples/mapped-inspections/raw.csv FIRST_WORK/report.md --mapping examples/mapped-inspections/mapping.json --lang en
-```
-
-The final command initially exits 1 for the deliberately incorrect draft. Read the raw rows and mapping, correct the denominator in the copy, preserve correct statements, and rerun the final command. Exit 0 means supported checks passed; exit 2 needs input/execution/unsupported-case review. Do not carry practice answers into your real data. [Supported inputs](../library/docs/input-compatibility.md).
 
 ## Troubleshooting
 

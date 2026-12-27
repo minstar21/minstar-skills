@@ -2,7 +2,7 @@
 
 [한국어](README.md) · [Supported environments](../../docs/support.md)
 
-Follow one path: **source records → diagnosis → edit a report copy → check again**. All inputs are synthetic MIT examples. Use Python 3.10+ and a text editor; no API key, pip package or Node runtime is needed. Run commands from the **repository or extracted ZIP root**. Use new `WORK_RESEARCH` and `WORK_ADMIN` directories; `LAB_HOME` is an empty practice home used only by the skill installer.
+Follow one path: **source records → diagnosis → edit a report copy → check again**. All inputs are synthetic MIT examples. Use Python 3.10+ and a text editor; no API key, pip package or Node runtime is needed. Run commands from the **library/ inside the extracted folder**. Use new `WORK_RESEARCH` and `WORK_ADMIN` directories; `LAB_HOME` is an empty practice home used only by the skill installer.
 
 | Task | Original error | Repair |
 |---|---|---|

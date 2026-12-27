@@ -1,9 +1,9 @@
 # Minstar 라이브러리
 
-현재 폴더가 설치 도구의 실행 위치입니다. `scripts/`와 `skills/`가 보이는지 확인하세요.
+현재 폴더가 검산·설치 도구의 실행 위치입니다. `scripts/`와 `skills/`가 보이는지 확인하세요.
 
 - [전체 소개·업무별 스킬](../README.md)
-- [다운로드부터 설치·첫 결과물까지](../docs/getting-started.md)
+- [자기 CSV 연결과 재검산](../docs/getting-started.md)
 - [설치 옵션·갱신·제거](docs/choose-skills.md)
 - [도구 시작 화면](START.html) · [지원 범위](docs/support.md)
 - [문의·보안 제보](../SECURITY.md)

@@ -1,12 +1,12 @@
 # 원자료와 보고서 검산
 
-주력 작업은 원자료에서 분모·집단·판정·차트를 확인하고 **보고서 사본을 수정한 뒤 같은 명령으로 재검산하는 것**이다. Python 3.10+ 표준 라이브러리로 실행한다. 모델 인증·pip·스킬 설치는 필요 없다. AI는 필요한 검토 절차만 선택한다.
+주력 작업은 원자료에서 분모·집단·판정·차트를 확인하고 **보고서 사본을 수정한 뒤 같은 명령으로 재검산하는 것**이다. [Python 표준 라이브러리](support.md)로 실행한다. 모델 인증·pip·스킬 설치는 필요 없다. AI는 필요한 검토 절차만 선택한다.
 
 ## 한 명령
 
 반복 업무에서 명시 매핑과 같은 진단을 재사용할 때 선택한다. 산식과 자료가 충분한 작은 일회성 작업은 직접 검산해도 된다. 검사기 사용을 위해 별도 준비 보고서·해시 목록을 매번 작성하지 않는다. 필수 산출물은 요청한 수정 사본과 그 검증 결과다.
 
-저장소 또는 ZIP 루트에서 실행한다. 다른 작업 폴더에서는 `scripts/report_check.py`를 실제 라이브러리 경로로 바꾼다.
+공개 ZIP을 한 번 풀고 **`library/`**에서 실행한다. [첫 검산과 다음 회차](../../README.md#첫-검산과-다음-회차)의 파일명과 경로를 참고한다. 아래 대문자 항목은 실제 경로로 바꾼다. REPORT.md와 DRAFT.md는 보고서 사본이다.
 
 ```text
 python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang ko
@@ -25,9 +25,9 @@ python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --
 
 ## 자기 CSV 연결과 다음 회차 재사용
 
-다음 CSV의 report_check 명령이 매핑·선택값·중복 ID도 다시 검증하므로 별도 inspect --mapping은 보고서 없는 연결 점검에만 사용합니다. 열별 조회는 값 20개까지 표시하며 column_summaries에 생략 여부와 전체 고유값 수를 표시합니다. --all-values는 명시적으로 전체 값을 출력합니다. create는 검증 후 지정한 출력 폴더를 만들고 기존 파일을 보존합니다.
+처음 연결할 때는 [자기 CSV 안내](../../docs/getting-started.md#내-csv-연결)를 따른다. 기존 매핑이 있고 보고서도 있으면 바로 `report_check.py table`을 실행한다. `inspect --mapping`은 보고서 없이 연결만 확인할 때 쓴다. 매핑 없는 `inspect`는 열마다 고유값을 20개까지 보여 주며 `--all-values`는 전체를 출력한다.
 
-ZIP의 **START.html → 자기 CSV 연결**에서 열·집단·판정을 지정하거나 아래 명령을 사용합니다. 자료의 업무 규칙을 먼저 확인하세요. `group`은 지역·연구기관·업무관 등 보고 집단이며, `fail`은 보고할 오류·부적합 건수입니다.
+압축을 푼 **library/START.html → 직접 검산 → 자기 CSV 연결**에서 열·집단·판정을 지정하거나 아래 명령을 사용합니다. 자료의 업무 규칙을 먼저 확인하세요. `group`은 지역·연구기관·업무관 등 보고 집단이며, `fail`은 보고할 오류·부적합 건수입니다.
 
 ```text
 python -B scripts/csv_setup.py prepare RAW.csv --report REPORT.md --id ID --group Branch --status Decision --pass ok --fail bad --missing wait --groups A B --output mapping.json --lang ko
@@ -35,7 +35,7 @@ python -B scripts/csv_setup.py prepare RAW.csv --report REPORT.md --id ID --grou
 의미가 빠졌을 때만 inspect, 매핑만 만들 때는 create를 쓴다. 교정 후에는 저장 매핑으로 report_check를 재사용하며 최종 성공 작업은 종료 0을 확인한 뒤 실행한다.
 
 
-열 이름과 값은 실제 CSV로 바꿉니다. `--groups`에는 보고할 모든 집단을 적고 현재 행이 없는 집단도 포함합니다. 부분 집단은 `--where COLUMN=VALUE`, 빈 판정을 제외하려면 `--blank-is-missing`을 명시합니다. 매핑은 새 파일에 저장하며 기존 파일은 덮어쓰지 않습니다. 다음 회차에는 같은 매핑으로 새 자료를 검증합니다. 헤더·판정·집단 오류는 중단하며, 업무상 의미가 같다는 확인은 사용자가 합니다. 표시 이름을 바꾸려면 매핑의 `regions` 아래 `ko`·`en`을 수정합니다.
+열 이름과 값은 실제 CSV로 바꿉니다. `--groups`에는 보고할 모든 집단을 적고 현재 행이 없는 집단도 포함합니다. 부분 집단은 `--where COLUMN=VALUE`, 빈 판정을 제외하려면 `--blank-is-missing`을 명시합니다. 매핑은 새 파일에 저장하며 기존 파일은 덮어쓰지 않습니다. 다음 회차에는 같은 매핑으로 새 자료를 검증합니다. 필수 열이 없거나 선택된 행에 모르는 집단·판정이 있으면 중단합니다. 필터에서 빠진 행의 새 집단, 같은 이름으로 바뀐 판정 의미는 직접 확인하세요. 기준 변경 시 기존 매핑을 보존하고 새 파일명으로 연결합니다. 표시 이름을 바꾸려면 매핑의 `regions` 아래 `ko`·`en`을 수정합니다.
 
 지원하는 수치·순위·0건·미산출 문장이 맞으면 두 문단도 그대로 보존합니다. **계산 오류**는 근거와 다른 수치·결론, **해석 미지원**은 검사기가 읽지 못한 문장입니다. 미지원 문장을 오답으로 고치지 말고 원자료로 검토하세요. JSON의 두 진단 목록을 각각 확인합니다. 종료값은 `0=지원 범위 일치`, `1=계산·결론 오류`, `2=미지원 또는 입력 오류`이며, 두 진단이 함께 있으면 1입니다. 본문 한 파일은 표·차트를 검사하지 않습니다.
 
@@ -65,13 +65,13 @@ python -B scripts/csv_setup.py prepare RAW.csv --report REPORT.md --id ID --grou
 - 집단 코드는 생략하면 매핑 순서대로 `r1`, `r2`가 된다. 기존 보고서 코드가 있으면 `code`로 보존한다. 중복·빈 코드는 거부한다.
 - 같은 ID의 선택값이 같은 반복 행은 출력에 보존하고 기존 집계기가 한 건으로 센다. 값이 다르면 중단한다. 결측 판정은 빈 문자열로 명시하며 유효 분모에서 제외한다.
 - 인코딩은 UTF-8/BOM 또는 CP949, 구분자는 comma/TAB/semicolon을 명시할 수 있다. 값을 자동 정리하거나 열 이름을 추정하지 않는다.
-- 두 번째 자료에도 같은 매핑을 **다시 검증**한다. 헤더·상태·범위가 바뀌면 해당 프로젝트 매핑을 수정한다. 기관 자료가 담긴 매핑을 공통 스킬이나 GitHub 예제에 복사하지 않는다.
+- 두 번째 자료에도 같은 매핑을 **다시 검증**한다. 열 의미·상태·범위가 바뀌면 새 매핑을 만든다. 기관 자료가 담긴 매핑을 공통 스킬이나 GitHub 예제에 복사하지 않는다.
 
 보고문만 주면 본문만 검사하며 `charts_checked=false`, `summary_checked=false`다. `REPORT.md` 대신 `summary.csv`, `figure.svg`, `report.md`가 있는 폴더를 주면 기존 집계표·차트 검사도 실행한다. native `regions.csv`+`inspections.csv` 폴더도 지원하며 이 경로는 기준표의 지역만 집계하는 기존 계약을 유지한다.
 
 ## 바로 해보기
 
-ZIP은 빈 작업 폴더에 한 번 풀고 두 보고서에 같은 scripts를 사용한다. 스키마가 명확하면 헤더·부분 행 미리보기 없이 `csv_setup.py prepare RAW.csv --report DRAFT.md`에 기존 create 옵션과 --lang을 지정한다. 원자료 검증·새 매핑 저장이 실패하면 검사기를 호출하지 않고 종료 2로 끝난다. 성공한 매핑은 보고문 오류(1)·미지원(2)에도 보존되므로 이후에는 report_check로 재사용한다. 기존 출력은 교체하지 않는다. 매핑만 만들 때는 create를 유지한다.
+두 회차의 명령은 모두 `library/`에서 실행한다. 스키마가 명확하면 헤더·부분 행 미리보기 없이 `csv_setup.py prepare RAW.csv --report DRAFT.md`에 기존 create 옵션과 --lang을 지정한다. 원자료 검증·새 매핑 저장이 실패하면 검사기를 호출하지 않고 종료 2로 끝난다. 성공한 매핑은 보고문 오류(1)·미지원(2)에도 보존되므로 이후에는 report_check로 재사용한다. 기존 출력은 교체하지 않는다. 매핑만 만들 때는 create를 유지한다.
 
 ### 최종 검증 요약
 
@@ -103,4 +103,4 @@ python -B scripts/report_check.py research examples/first-report/research/raw.js
 
 ## English
 
-Use `python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang en`, or `research RAW.json DRAFT.md --plan PLAN.json --lang en` for paired-label JSON. Inspect the supplied scope, fix a report copy, and rerun the same command. Exit codes are 0 (supported checks match), 1 (correction/review needed), and 2 (invalid inputs or unsupported table-report text). A text-only report never counts as a chart or summary-table check. A native report folder checks all three artifacts. Mapping is explicit and local: selected columns, source group labels and display names/codes, status translations, optional AND filters, encoding and delimiter. Unknown selected values and changed headers fail closed. Raw files are read-only; intermediate conversions are temporary. This workflow does not certify arbitrary documents, causal claims or rights. See the [bilingual example](../examples/mapped-inspections/README.md).
+From `library/`, see the [two-batch commands](../../README.en.md#first-correction-and-reuse). Use `python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang en`, or `research RAW.json DRAFT.md --plan PLAN.json --lang en` for paired-label JSON. Inspect the supplied scope, fix a report copy, and rerun the same command. Exit codes are 0 (supported checks match), 1 (correction/review needed), and 2 (invalid inputs or unsupported table-report text). A text-only report never counts as a chart or summary-table check. A native report folder checks all three artifacts. Mapping is explicit and local: selected columns, source group labels and display names/codes, status translations, optional AND filters, encoding and delimiter. Missing required headers and unknown selected values stop the check. Reconfirm definitions and exclusions manually. Save a new mapping for changed criteria. Review unsupported claims against the source even when calculation errors also appear. Raw files are read-only; intermediate conversions are temporary. This workflow does not certify arbitrary documents, causal claims or rights. See the [bilingual example](../examples/mapped-inspections/README.md).

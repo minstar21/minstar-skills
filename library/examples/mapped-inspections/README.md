@@ -4,7 +4,7 @@
 
 ## 목표와 원자료
 
-처음 쓰는 연구자·행정 실무자가 **원자료를 보존하면서 잘못된 분모 한 곳만 고치고 재검산**하는 실습이다. 실제 기관 자료는 포함하지 않는다. Python 표준 라이브러리만 사용한다. 저장소 또는 배포 ZIP을 한 번 풀고 루트에서 실행한다. Windows Python 3.12.12가 확인된 실행 환경이며 다른 버전은 [지원 범위](../../docs/support.md)를 확인한다.
+처음 쓰는 연구자·행정 실무자가 **원자료를 보존하면서 잘못된 분모 한 곳만 고치고 재검산**하는 실습이다. 실제 기관 자료는 포함하지 않는다. Python 표준 라이브러리만 사용한다. 공개 ZIP을 한 번 풀고 `library/`에서 실행한다. Windows Python 3.12.12가 확인된 실행 환경이며 다른 버전은 [지원 범위](../../docs/support.md)를 확인한다.
 
 | 파일 | 역할 |
 |---|---|
@@ -70,7 +70,7 @@ python -B scripts/manage.py uninstall --skills minstar-data-analysis --runtime c
 
 ## English walkthrough
 
-Run the same numbered steps from the repository or extracted ZIP root. Use `draft.en.md` in step 1 and `--lang en` for both checks. `FIRST_WORK` must be new. Sources and the prepared mapping stay unchanged; do not reuse this mapping for unrelated data.
+Run the same numbered steps from `library/` inside the extracted ZIP. Use `draft.en.md` in step 1 and `--lang en` for both checks. `FIRST_WORK` must be new. Sources and the prepared mapping stay unchanged; do not reuse this mapping for unrelated data.
 
 Step 2 is optional: without a model, run the local commands directly. With an AI, preview then install only `minstar-data-analysis`, read the install output's `read_after_install` in the same conversation, and use this prompt:
 

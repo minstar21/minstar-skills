@@ -4,7 +4,7 @@
 
 자기 자료가 있으면 [현재 목적부터 시작](../../README.md#바로-시작)합니다. 이번 대화에서 허용된 라이브러리 본문을 직접 읽어 쓸 수 있으면 복사 설치는 생략할 수 있습니다. 프로젝트에서 계속 쓸 파일이 필요하거나 설치 요청이 있을 때 아래 명령을 사용합니다.
 
-현재 작업에 필요한 스킬 하나부터 고릅니다. 이미 설치된 본문을 읽을 수 있거나 프로젝트 지침으로 충분하면 바로 작업을 진행합니다. 전체 목록과 업무 이름은 [README](../README.md), 겹치는 역할은 [스킬별 역할](skill-map.md)에서 확인하세요.
+현재 작업에 필요한 스킬 하나부터 고릅니다. 이미 설치된 본문을 읽을 수 있거나 프로젝트 지침으로 충분하면 바로 작업을 진행합니다. 전체 목록과 업무 이름은 [README](../../README.md#업무별-스킬), 겹치는 역할은 [스킬별 역할](skill-map.md)에서 확인하세요.
 
 ## 업무 선택
 
@@ -12,12 +12,13 @@
 |---|---|
 | 논문·연구계획·실험 결과 검토 | 연구 근거 검토 (`minstar-research-review`) |
 | 표 정제·병합 / 수치 계산 / 차트 | 데이터 전처리 / 데이터 분석·검산 / 차트 작성·검토 중 해당 작업 |
+| 문서·이미지·영상 구성과 스타일 | 시각 디자인 (`minstar-visual-design`) |
 | 기획·회의·실적 문서 작성 | 행정 문서 작성 (`minstar-admin-report`) |
 | 작업 결과를 설명하거나 인계 | 결과 설명·인수인계 (`minstar-project-report`) |
 | 코드 수정 / 코드·파일 정리 검토 | 코드 수정 / 코드 검토·정리 중 해당 작업 |
 | 요청이 모호함 / 범위가 벗어남 / 지침을 갱신 | 요청 정리 / 작업 범위 점검 / 프로젝트 지침 관리 중 해당 작업 |
 
-이름을 정했으면 아래 설치 미리보기로 갑니다. 고르기 어려우면 라이브러리 루트에서 다음 명령으로 업무별 후보를 봅니다. `choose`는 파일을 쓰지 않으며 고정 분류와 스킬 설명을 보여 줍니다.
+이름을 정했으면 아래 설치 미리보기로 갑니다. 고르기 어려우면 `library/`에서 다음 명령으로 업무별 후보를 봅니다. `choose`는 파일을 쓰지 않으며 고정 분류와 스킬 설명을 보여 줍니다.
 
 ```text
 python -B scripts/manage.py choose --task research --runtime codex --scope project --project "PROJECT_PATH"
@@ -130,4 +131,4 @@ Use runtime `gemini` or `claude` as appropriate. Codex/Gemini use `.agents/skill
 
 For example: “Use minstar-data-analysis to calculate monthly counts and completion rates from this CSV. Exclude cancellations from the denominator, check duplicate IDs and zero denominators, and leave reproducible code and a result table in the analysis folder. Preserve sources and state calculation rules and remaining checks.”
 
-Use the status/update/removal commands above with the same project and runtime. Updates and removal remain previews until `--apply`; preserve local edits. User-wide installation (`--scope user`) and instruction templates (`--guidance codex|gemini|claude`) are separate choices. Keep project sources and institutional rules local. See [support and runtime limits](support.md) and evaluation history ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)).
+Use the status, install --update and uninstall commands above with the same project and runtime. Updates and removal remain previews until `--apply`; preserve local edits. User-wide installation (`--scope user`) and instruction templates (`--guidance codex|gemini|claude`) are separate choices. Keep project sources and institutional rules local. See [support and runtime limits](support.md) and evaluation history ([공개본 미포함 / not included](https://github.com/minstar21/minstar-skills/blob/main/PUBLICATION.md#historical-private-records)).
