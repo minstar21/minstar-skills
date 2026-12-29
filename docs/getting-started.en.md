@@ -4,9 +4,9 @@
 
 ## Your CSV
 
-Already using 0.3.44? Open the included `library/START.html` and skip the download. [Handoff mode](../library/docs/report-check.md#handoff) is available from the start page.
+Already using 0.3.45? Open the included `library/START.html` and skip the download. [Handoff mode](../library/docs/report-check.md#handoff) is available from the start page.
 
-Download the [starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.44/minstar-skills-start.zip) or the [full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip). Extract once. In File Explorer, open `library`, type `powershell` into the address bar and press Enter. You should see `scripts/report_check.py` under this folder. No login or package installation is needed.
+Download the [starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) or the [full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip). Extract once. In File Explorer, open `library`, type `powershell` into the address bar and press Enter. You should see `scripts/report_check.py` under this folder. No login or package installation is needed.
 
 1. Keep the CSV and draft intact. Save a UTF-8 report copy in your project. Use this route for failure rates by group with pass, fail and missing outcomes. For [paired research JSON](../library/docs/input-compatibility.md#english), use your study plan.
 2. Open [START.html](../library/START.html) locally, select English, then **Check a report → Connect your CSV**. Select your file. Check the suggested ID, group and outcome columns against the rows. Include groups with zero observations.
@@ -63,7 +63,7 @@ For administrative reporting, select minstar-admin-report and provide your work 
 
 ## Troubleshooting
 
-Missing scripts/manage.py means you are outside library/. Installation conflicts require preserving and comparing local edits, not deleting the lock. If the AI does not use an installed skill, explicitly ask it to read read_after_install. If downloading fails, use the public [Releases page](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.44); private-source access is not required. Use SHA256SUMS from the matching release.
+Missing scripts/manage.py means you are outside library/. Installation conflicts require preserving and comparing local edits, not deleting the lock. If the AI does not use an installed skill, explicitly ask it to read read_after_install. If downloading fails, use the public [Releases page](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45); private-source access is not required. Use SHA256SUMS from the matching release.
 
 [General questions and defects](https://github.com/minstar21/minstar-skills/issues) · [Private vulnerability reporting](https://github.com/minstar21/minstar-skills/security/advisories/new). Never attach secrets, personal data or internal institutional documents. [Support](../library/docs/support.md).
 

@@ -73,6 +73,10 @@ The 0.3.43 [full ZIP](https://github.com/minstar21/minstar-skills/releases/downl
 
 [0.3.44](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.44) includes the status-only handoff, safer CSV previews and checks for ambiguous labels. The release provides one starter ZIP and its SHA256SUMS. The 0.3.43 full archive above retains its historical evidence.
 
+## Mapping reuse release
+
+[0.3.45](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45) adds optional comparison of two saved CSV mappings. It reports rule categories and input, selected and excluded row counts. When unchanged rules exclude every row of a nonempty CSV, the comparison exits 2. A successful report check now returns `review_checked_scope` as the JSON/summary next action. Existing status-only fields and checker exit codes remain the same.
+
 ## Release checklist
 
 Use this checklist for a candidate. The packager reads the current commit for both ZIPs. For the historical evidence, download the fixed 0.3.43 full ZIP above.
