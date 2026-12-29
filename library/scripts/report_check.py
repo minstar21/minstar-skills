@@ -82,7 +82,7 @@ def administration(args, work):
     details['errors'] = details['calculation_errors'] + (['report.unsupported'] if details['unsupported'] else [])
     action = ('correct_flagged_errors_and_review_unsupported' if details['calculation_errors'] and details['unsupported']
               else 'correct_flagged_errors' if details['calculation_errors']
-              else 'review_unsupported_clauses' if details['unsupported'] else 'submit_checked_report')
+              else 'review_unsupported_clauses' if details['unsupported'] else 'review_checked_scope')
     result = {'scope': 'bundle' if bundle else 'report-text', 'charts_checked': bundle,
               'summary_checked': bundle, 'mapping': receipt, **details, 'next_action': action,
               'facts': source_facts(counts, total)}

@@ -48,6 +48,59 @@ class Integrity(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn("Duplicate JSON key", result.stderr)
 
+    def test_mapping_comparison(self):
+        previous = self.rules.with_name("previous.json")
+        previous.write_text(self.rules.read_text(encoding="utf8"), encoding="utf8")
+
+        def compare(status, changes):
+            result = cli("csv_setup", "inspect", self.source, "--mapping", self.rules,
+                         "--previous-mapping", previous)
+            self.assertEqual(result.returncode, 0 if status == "same_rules" else 2)
+            self.assertEqual(json.loads(result.stdout), {"status": status, "changes": changes})
+            self.assertEqual(result.stderr, "")
+
+        self.mapping["regions"] = {key: {"ko": key, "en": key, "code": code}
+                                   for key, code in (("Y", "r2"), ("X", "r1"))}
+        self.mapping.update(encoding="utf-8-sig", delimiter=",", where={})
+        self.save()
+        compare("same_rules", [])
+
+        for names in self.mapping["regions"].values():
+            del names["code"]
+        self.save()
+        compare("changed", ["regions"])
+
+        self.mapping = json.loads(previous.read_text(encoding="utf8"))
+        self.mapping["where"] = {"extra": ["PRIVATE", "hidden"]}
+        self.save()
+        compare("changed", ["where"])
+        previous.write_text(self.rules.read_text(encoding="utf8"), encoding="utf8")
+        self.mapping["where"]["extra"].reverse()
+        self.save()
+        compare("same_rules", [])
+
+        self.mapping["statuses"]["F"] = "pass"
+        self.save()
+        compare("changed", ["statuses"])
+        self.source.write_text("id,group,status,extra\n1,X,UNKNOWN,PRIVATE\n", encoding="utf8")
+        compare("invalid_source", ["statuses"])
+        self.rules.write_text("null", encoding="utf8")
+        compare("invalid_current_mapping", [])
+
+        result = cli("csv_setup", "inspect", self.source, "--previous-mapping", previous)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("requires --mapping", result.stderr)
+
+    def test_checked_scope_action(self):
+        for format_name in ("json", "summary"):
+            result = self.check("--format", format_name)
+            self.assertEqual(result.returncode, 0)
+            receipt = json.loads(result.stdout)
+            self.assertEqual(receipt["scope"], "report-text")
+            self.assertEqual(receipt["next_action"], "review_checked_scope")
+            self.assertFalse(receipt["charts_checked"])
+            self.assertFalse(receipt["summary_checked"])
+
     def test_group_identity(self):
         self.mapping["regions"]["Y"]["en"] = "ｘ"
         self.save()

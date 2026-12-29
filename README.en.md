@@ -4,7 +4,7 @@
 
 [Starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.44/minstar-skills-start.zip) · [0.3.43 full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Starter SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.44) · [Full ZIP checksums](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
 
-**0.3.44** · Open the included `library/START.html` for [status-only handoff](library/docs/report-check.md#handoff). The Python checker stops on ambiguous group or method labels.
+**Local 0.3.45-rc.1 candidate** · [Compare mappings before reuse](library/docs/report-check.md#handoff). [Status-only handoff](library/docs/report-check.md#handoff) reports the result for supported claims. The public ZIP above is 0.3.44.
 
 Extract the starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Connect your records and a report copy, then run the checker command from **`library/`**. Fix confirmed errors in the copy and rerun the same command. Local checks only require Python. The 0.3.43 full ZIP includes its archived evaluation and audit records.
 
