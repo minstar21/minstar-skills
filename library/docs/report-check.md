@@ -64,7 +64,9 @@ python -B scripts/csv_setup.py prepare RAW.csv --report REPORT.md --id ID --grou
 python -B scripts/csv_setup.py inspect NEW.csv --mapping CURRENT.json --previous-mapping PREVIOUS.json
 ```
 
-종료 0과 `same_rules`는 파일에 기록된 규칙이 같고 현재 CSV가 매핑 검증을 통과했다는 뜻입니다. 변경을 발견하면 종료 2와 `changed`를 반환하고 `changes`에 `columns`, `regions`, `statuses`, `encoding`, `delimiter`, `where` 중 바뀐 항목만 담습니다. 매핑이나 CSV 오류는 `invalid_previous_mapping`, `invalid_current_mapping`, `invalid_source`로 표시합니다. 집단 코드 기본값과 인코딩·구분자 기본값은 실제 적용값으로 비교합니다. 허용값의 순서와 중복은 무시하지만, 코드를 생략한 집단은 항목 순서가 기본 코드를 바꿀 수 있습니다. 판정이나 범위의 업무 의미가 같은 이름으로 바뀌었는지는 자료 담당자와 확인하세요.
+종료 0과 `same_rules`는 파일에 기록된 규칙이 같고 현재 CSV가 매핑 검증을 통과했다는 뜻입니다. 검증을 통과하면 `rows`에 입력(`input`)·선택(`selected`)·제외(`excluded`) 행 수가 표시됩니다. 규칙이 같아도 입력 행이 모두 제외되면 종료 2와 `no_selected_rows`를 반환하므로 이번 회차의 범위와 필터를 확인하세요. 머리글만 있는 CSV는 세 행 수가 0이고 같은 규칙이면 `same_rules`를 반환합니다.
+
+규칙이 바뀌면 종료 2와 `changed`를 반환하고 `changes`에 `columns`, `regions`, `statuses`, `encoding`, `delimiter`, `where` 중 바뀐 항목만 담습니다. 매핑이나 CSV 오류는 `invalid_previous_mapping`, `invalid_current_mapping`, `invalid_source`로 표시합니다. 집단 코드 기본값과 인코딩·구분자 기본값은 실제 적용값으로 비교합니다. 허용값의 순서와 중복은 무시하지만, 코드를 생략한 집단은 항목 순서가 기본 코드를 바꿀 수 있습니다. 판정이나 범위의 업무 의미가 같은 이름으로 바뀌었는지는 자료 담당자와 확인하세요.
 
 지원하는 수치·순위·0건·미산출 문장이 맞으면 두 문단도 그대로 보존합니다. **계산 오류**는 근거와 다른 수치·결론, **해석 미지원**은 검사기가 읽지 못한 문장입니다. 미지원 문장을 오답으로 고치지 말고 원자료로 검토하세요. JSON의 두 진단 목록을 각각 확인합니다. 종료값은 `0=지원 범위 일치`, `1=계산·결론 오류`, `2=미지원 또는 입력 오류`이며, 두 진단이 함께 있으면 1입니다. 본문 한 파일은 표·차트를 검사하지 않습니다.
 
@@ -136,7 +138,7 @@ In 0.3.44, select **Status only for handoff** or use `--format status` with tabl
 
 CSV inspection hides cell values by default. Explicit `--max-values N` or `--all-values` exposes values from every column. Saved mappings can include private labels and filter values.
 
-To compare rules before reuse, run `csv_setup.py inspect NEW.csv --mapping CURRENT.json --previous-mapping PREVIOUS.json`. Exit 0 (`same_rules`) means the saved rules compare equal and the current CSV passes mapping validation. Exit 2 reports changed categories or invalid inputs. Comparison output contains no raw mapping values or paths. When region codes are implicit, changing region order can change the assigned codes. Confirm any changes in the business meaning of unchanged labels with the source owner.
+To compare rules before reuse, run `csv_setup.py inspect NEW.csv --mapping CURRENT.json --previous-mapping PREVIOUS.json`. Exit 0 (`same_rules`) means the saved rules compare equal and the current CSV passes mapping validation. After validation, `rows` shows input, selected, and excluded row counts. When the rules match but filters exclude every input row, `no_selected_rows` returns exit 2. Review the filters and batch scope. A header-only CSV shows three zero counts and returns `same_rules` when the rules match. Changed rules return exit 2 and list the changed categories. When region codes are implicit, changing region order can change the assigned codes. Confirm any changes in the business meaning of unchanged labels with the source owner.
 
 ## English
 

@@ -48,6 +48,7 @@ def validate(source, mapping):
 
 def compare_mappings(source, previous_path, current_path):
     changes = []
+    rows = None
     status = "invalid_previous_mapping"
     try:
         previous = mapping_rules(read_source(previous_path))
@@ -56,12 +57,19 @@ def compare_mappings(source, previous_path, current_path):
         current = mapping_rules(mapping)
         changes = [key for key in current if current[key] != previous[key]]
         status = "invalid_source"
-        validate(source, mapping)
+        receipt = validate(source, mapping)
+        rows = {"input": receipt["input_record_count"], "selected": receipt["record_count"],
+                "excluded": receipt["excluded_record_count"]}
         status = "changed" if changes else "same_rules"
+        if status == "same_rules" and rows["input"] and not rows["selected"]:
+            status = "no_selected_rows"
     except (OSError, ValueError, csv.Error):
         # Comparison output is safe to share without paths, labels or cell values.
         pass
-    print(json.dumps({"status": status, "changes": changes}))
+    result = {"status": status, "changes": changes}
+    if rows is not None:
+        result["rows"] = rows
+    print(json.dumps(result))
     return 0 if status == "same_rules" else 2
 
 
@@ -105,7 +113,7 @@ def main(argv=None):
         if action == "inspect":
             command.add_argument("--mapping", type=Path, help="validate this CSV using saved rules (mapping encoding/delimiter take precedence)")
             command.add_argument("--previous-mapping", type=Path,
-                                 help="compare previous rules with --mapping and validate this CSV; show only change categories")
+                                 help="compare previous rules with --mapping and validate this CSV; show change categories and row counts")
             preview = command.add_mutually_exclusive_group()
             preview.add_argument("--max-values", type=int, help="show up to N raw values per column (default: no cell values)")
             preview.add_argument("--all-values", action="store_true", help="explicitly print every distinct value; can produce large output")
