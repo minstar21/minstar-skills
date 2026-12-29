@@ -1,0 +1,9 @@
+# Keep the guide's local working copies and interpreter caches out of Git.
+/library/work/
+/library/WORK_RESEARCH/
+/library/WORK_ADMIN/
+/library/LAB_HOME/
+__pycache__/
+*.py[cod]
+.env
+.venv/

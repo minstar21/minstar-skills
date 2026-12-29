@@ -61,7 +61,7 @@ def adapt_csv(source: Path, mapping: dict, target: Path) -> dict:
         reader = csv.reader(io.StringIO(raw_bytes.decode(encoding), newline=""),
                             delimiter=delimiter, strict=True)
         header = next(reader, None)
-        if header is None or len(header) != len(set(header)):
+        if not header or len(header) != len(set(header)) or any(not name.strip() for name in header):
             raise ValueError("source: missing or duplicate headers")
         if any(name not in header for name in columns.values()):
             raise ValueError("source: a mapped header is missing")

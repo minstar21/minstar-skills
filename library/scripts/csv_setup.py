@@ -2,7 +2,6 @@
 import argparse
 from collections import Counter
 import csv
-import io
 from itertools import islice
 import json
 from pathlib import Path
@@ -10,29 +9,37 @@ import sys
 import tempfile
 
 from report_mapping import adapt_csv
+from research_sources import read_source
 
 
-def inspect_csv(source, encoding="utf-8-sig", delimiter=",", max_values=20):
-    if max_values is not None and max_values < 1:
-        raise ValueError("max-values must be positive")
-    reader = csv.reader(io.StringIO(Path(source).read_bytes().decode(encoding), newline=""),
-                        delimiter=delimiter, strict=True)
+def inspect_csv(source, encoding="utf-8-sig", delimiter=",", max_values=0):
+    if max_values is not None and max_values < 0:
+        raise ValueError("max-values cannot be negative")
+    with Path(source).open(encoding=encoding, newline="") as stream:
+        return inspect_rows(csv.reader(stream, delimiter=delimiter, strict=True), encoding, delimiter, max_values)
+
+
+def inspect_rows(reader, encoding, delimiter, max_values):
     header = next(reader, None)
     if not header or len(header) != len(set(header)) or any(not name.strip() for name in header):
         raise ValueError("CSV requires nonempty unique column names")
+    show_values = max_values != 0
     counts = {name: Counter() for name in header}
     size = 0
     for line, row in enumerate(reader, 2):
         if len(row) != len(header):
             raise ValueError(f"wrong number of fields at row {line}")
         size += 1
-        for name, value in zip(header, row):
-            counts[name][value] += 1
+        if show_values:
+            for name, value in zip(header, row):
+                counts[name][value] += 1
     shown = {name: dict(islice(values.items(), max_values)) for name, values in counts.items()}
     return {"row_count": size, "columns": shown,
-            "column_summaries": {name: {"distinct_values": len(values),
-                "returned_values": len(shown[name]), "truncated": len(shown[name]) < len(values)}
-                for name, values in counts.items()},
+            "column_summaries": {name: {
+                "distinct_values": len(values) if show_values else None,
+                "returned_values": len(shown[name]),
+                "truncated": len(shown[name]) < len(values) if show_values else bool(size),
+            } for name, values in counts.items()},
             "encoding": encoding, "delimiter": delimiter}
 
 
@@ -82,7 +89,7 @@ def main(argv=None):
         if action == "inspect":
             command.add_argument("--mapping", type=Path, help="validate this CSV using saved rules (mapping encoding/delimiter take precedence)")
             preview = command.add_mutually_exclusive_group()
-            preview.add_argument("--max-values", type=int, default=20, help="at most this many distinct values per column (default 20); truncation is explicit")
+            preview.add_argument("--max-values", type=int, help="show up to N raw values per column (default: no cell values)")
             preview.add_argument("--all-values", action="store_true", help="explicitly print every distinct value; can produce large output")
         else:
             if action == "prepare":
@@ -99,17 +106,17 @@ def main(argv=None):
             command.add_argument("--output", required=True, type=Path, help="new mapping JSON; existing files are never replaced")
     args = parser.parse_args(argv)
     try:
-        if args.action == "inspect" and args.max_values < 1:
+        if args.action == "inspect" and args.max_values is not None and args.max_values < 1:
             raise ValueError("max-values must be positive")
         mapping = None
         if args.action in ("create", "prepare"):
             mapping = make_mapping(args)
         elif args.mapping:
-            mapping = json.loads(args.mapping.read_text(encoding="utf-8-sig"))
+            mapping = read_source(args.mapping)
         # A supplied null mapping must validate as invalid, not request discovery.
         if args.action == "inspect" and args.mapping is None:
             result = inspect_csv(args.source, args.encoding, args.delimiter,
-                                 None if args.all_values else args.max_values)
+                                 None if args.all_values else args.max_values or 0)
         else:
             receipt = validate(args.source, mapping)
             result = {"validation": receipt, "mapping": mapping,

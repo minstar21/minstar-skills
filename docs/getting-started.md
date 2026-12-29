@@ -4,7 +4,9 @@
 
 ## 내 CSV 연결
 
-[경량 시작본](https://github.com/minstar21/minstar-skills/releases/latest/download/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
+0.3.44-rc.1을 이미 받았다면 동봉된 `library/START.html`을 여세요. 아래 다운로드는 이전 공개본이며 [인계용 판정](../library/docs/report-check.md#인계용-판정)은 후보판에서 지원합니다.
+
+[경량 시작본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43-docs.1/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
 
 ```text
 Minstar/library/START.html          열 연결과 명령 미리보기
@@ -15,7 +17,7 @@ C:/work/my-review/mapping.json      이번에 새로 저장할 연결 규칙
 ```
 
 1. 원장은 그대로 두고 보고서를 새 이름의 사본으로 준비하세요. 두 종류의 최종 판정과 대기·결측을 구분하는 집단별 비율에 적합합니다. [연구 JSON](../library/docs/input-compatibility.md)은 연구계획을 사용합니다.
-2. 내려받은 [START.html](../library/START.html)을 브라우저에서 열고 **직접 검산 → 자기 CSV 연결 → 원자료**에서 CSV를 선택합니다. 열 후보와 실제 값을 보고 고유 ID, 집단, 판정을 지정합니다. 누락된 보고 집단도 추가합니다.
+2. 내려받은 [START.html](../library/START.html)을 브라우저에서 열고 **직접 검산 → 자기 CSV 연결 → 원자료**에서 CSV를 선택합니다. 추천 열을 원장과 대조해 고유 ID, 집단, 판정을 지정합니다. 누락된 보고 집단도 추가합니다.
 3. 판정마다 정상·오류·미정을 연결합니다. 일부 사업만 보고하면 **추가 범위 열**과 포함 값을 적습니다. [행정 예제](../README.md#첫-검산과-다음-회차)에서는 `사업구분`에 `본사업`만 넣습니다. **열 의미 확인 → 연결 확인**을 누르고 제외 건수와 `valid_denominator`가 원장과 맞는지 봅니다. 분모는 중복을 뺀 정상+오류 건수입니다. 미정은 제외합니다.
 4. **매핑 저장**을 눌러 `mapping.json`을 실제 작업 폴더에 둡니다. 기존 파일이 있으면 별도 이름을 씁니다. CSV·저장한 매핑·보고서 **사본**의 실제 경로를 넣습니다. 브라우저의 파일명만으로는 위치를 알 수 없습니다. 명령을 복사해 `library/`의 PowerShell에서 실행합니다. 경로 예시는 다음과 같습니다.
 
@@ -87,9 +89,9 @@ AI가 프로젝트 폴더를 읽을 수 있는지 확인하고 다음처럼 요�
 | Python이 없거나 Store가 열림 | 개인 PC는 [Python 공식 설치 안내](https://www.python.org/downloads/windows/)와 PATH 설정 확인, 기관 PC는 승인된 설치 방법 사용 |
 | 설치 충돌 | 기존 수정본을 보존하고 차이를 확인. lock 삭제나 강제 덮어쓰기로 우회하지 않음 |
 | 설치했는데 AI가 쓰지 않음 | `read_after_install`의 본문을 읽고 현재 업무를 계속하도록 요청 |
-| 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/latest)에서 시작본 선택. 0.3.43 전체본은 위의 고정 링크 사용 |
+| 다운로드 404 | [공개 Releases](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43-docs.1)에서 시작본 선택. 0.3.43 전체본은 위의 고정 링크 사용 |
 
-내려받은 ZIP과 같은 판본의 SHA256SUMS를 사용해 `Get-FileHash ./minstar-skills-public.zip -Algorithm SHA256` 결과를 비교합니다. 일반 문의는 [Issues](https://github.com/minstar21/minstar-skills/issues), 취약점은 [비공개 보안 제보](https://github.com/minstar21/minstar-skills/security/advisories/new)를 사용하세요. 개인정보·인증정보·기관 내부자료는 첨부하지 마세요.
+시작본은 `Get-FileHash ./minstar-skills-start.zip -Algorithm SHA256` 결과를 0.3.43-docs.1 릴리스 본문과 비교합니다. 전체본은 `minstar-skills-public.zip`과 0.3.43의 SHA256SUMS를 사용합니다. 로컬 후보판은 ZIP 옆 SHA256SUMS를 사용합니다. 일반 문의는 [Issues](https://github.com/minstar21/minstar-skills/issues), 취약점은 [비공개 보안 제보](https://github.com/minstar21/minstar-skills/security/advisories/new)를 사용하세요. 개인정보·인증정보·기관 내부자료는 첨부하지 마세요.
 
 ## 디자인 업무
 

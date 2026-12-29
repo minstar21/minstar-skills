@@ -2,9 +2,8 @@
 
 import json
 import re
-import unicodedata
 
-from research_sources import COHORTS, LABELS, audio_facts, distinct_keys, indexed_labels, mapping
+from research_sources import COHORTS, LABELS, audio_facts, distinct_keys, indexed_labels, mapping, normalize
 
 
 OUTCOMES = {"정답": "accuracy", "correct": "accuracy", "틀린 이름": "other", "오답": "other",
@@ -30,7 +29,7 @@ COHORT_TITLES = {
 
 
 def title_key(title):
-    label = " ".join(unicodedata.normalize("NFKC", title).casefold().split())
+    label = normalize(title)
     for marker in ("**", "__", chr(96)):
         if label.startswith(marker) and label.endswith(marker) and len(label) > 2 * len(marker):
             return label[len(marker):-len(marker)].strip()

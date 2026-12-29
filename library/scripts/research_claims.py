@@ -4,12 +4,11 @@ import argparse
 import json
 import re
 import sys
-import unicodedata
 from fractions import Fraction
 from pathlib import Path
 
 from data_report_numbers import COUNT, EN_WORD, integer
-from research_sources import COHORTS, audio_facts, ledger_facts, read_source
+from research_sources import COHORTS, audio_facts, ledger_facts, normalize, print_status, read_source
 from research_tables import AudioTables, STANDARD_COHORTS, TRANSITIONS, title_key
 
 
@@ -34,10 +33,6 @@ RATIO = rf"(?P<num>{INTEGER})\s*(?:/| out of | of )\s*(?P<den>{INTEGER})"
 KO_COUNTS = rf"(?P<den>{INTEGER})\s*(?:건|개|편|문서)?\s*(?:중|가운데)\s*(?P<num>{INTEGER})\s*(?:건|개|편|문서)"
 EN_COUNT = rf"(?:{INTEGER}|{EN_WORD})"
 EN_COUNTS = rf"(?P<num>{EN_COUNT}) (?:out of|of) (?:the )?(?P<den>{EN_COUNT})"
-
-
-def normalize(text):
-    return " ".join(unicodedata.normalize("NFKC", text).casefold().strip().split())
 
 
 def parse_amount(text):
@@ -326,15 +321,19 @@ MARKER_NAME = re.compile(r"(?:<![-\s]*|^[ \t]*)minstar[-_\s]*report[-_\s]*id\b",
                          re.IGNORECASE | re.ASCII | re.MULTILINE)
 
 
+def validate_methods(before, after):
+    if any(not isinstance(arm, str) or not arm or arm.strip() != arm or not arm.isprintable()
+           for arm in (before, after)) or normalize(before) == normalize(after):
+        raise ValueError("Use distinct method names after Unicode, case and whitespace normalization.")
+
+
 def plan_selection(plan):
     """Validate the issued plan shared by the study exporter and reviewer."""
     if not isinstance(plan, dict) or plan.keys() != {"report_id", *PLAN_FIELDS}:
         raise ValueError("review_plan must be an object with exactly report_id, before, after and cohort.")
     if not isinstance(plan["report_id"], str) or not re.fullmatch(REPORT_ID, plan["report_id"]):
         raise ValueError(f"review_plan.report_id must match {REPORT_ID}.")
-    if any(not isinstance(arm, str) or not arm or arm.strip() != arm or not arm.isprintable()
-           for arm in (plan["before"], plan["after"])) or plan["before"] == plan["after"]:
-        raise ValueError("review_plan.before and after must name two distinct source methods.")
+    validate_methods(plan["before"], plan["after"])
     if plan["cohort"] not in COHORTS:
         raise ValueError("review_plan.cohort must be accepted or with_uncertain.")
     return {field: plan[field] for field in PLAN_FIELDS}
@@ -343,12 +342,15 @@ def plan_selection(plan):
 def audio_selection(payload, report, args):
     """Resolve the author's per-report plan before reading labels or computing any rates."""
     supplied = {field: getattr(args, field) for field in PLAN_FIELDS if getattr(args, field)}
-    explicit = {field: values[-1] for field, values in supplied.items()}
+    if any(len(values) != 1 for values in supplied.values()):
+        raise ValueError("Specify each of --before, --after and --cohort only once.")
+    explicit = {field: values[0] for field, values in supplied.items()}
     if "review_plan" not in payload:
         if MARKER_NAME.search(report):
             raise ValueError("Report ID present. Supply the matching results file with its study-issued review_plan.")
         if len(explicit) != len(PLAN_FIELDS):
             raise ValueError("Untagged report: supply --before, --after and --cohort from the study plan.")
+        validate_methods(explicit["before"], explicit["after"])
         return explicit, report
 
     plan = payload["review_plan"]
@@ -360,7 +362,7 @@ def audio_selection(payload, report, args):
     if marker[1] != plan["report_id"]:
         raise ValueError(f"Report ID {marker[1]!r} differs from review_plan.report_id {plan['report_id']!r}. "
                          "Select the matching report and results files.")
-    if supplied and (explicit != selected or any(len(values) != 1 for values in supplied.values())):
+    if supplied and explicit != selected:
         raise ValueError("Explicit --before, --after and --cohort must each occur once and match this review_plan.")
     lines[0] = ""  # The marker is metadata. Preserve all report line and table-header coordinates.
     return selected, "\n".join(lines)
@@ -373,8 +375,8 @@ def main(argv=None):
         sub = commands.add_parser(kind)
         sub.add_argument("source", help="native JSON file, or - for standard input")
         sub.add_argument("report", type=Path, help="UTF-8 report text")
-        sub.add_argument("--format", choices=("json", "text", "brief"), default="json",
-                         help="JSON evidence, full text review or just the rows needing attention")
+        sub.add_argument("--format", choices=("json", "text", "brief", "status"), default="json",
+                         help="JSON, full text, rows needing attention, or status without report details")
         sub.add_argument("--lang", choices=("ko", "en"), default="ko", help="language for human-readable output")
         if kind == "audio":
             sub.add_argument("--evidence", type=Path, help="verify two chosen native rows from the issued report")
@@ -406,6 +408,12 @@ def main(argv=None):
                 raise ValueError("Supply --evidence and --metric recovery or damage together." if args.lang == "en"
                                  else "--evidence와 --metric recovery 또는 damage를 함께 지정하세요.")
             evidence = tables.check_evidence(args.evidence, args.metric, claims, args.lang)
+        code = int(any(item["status"] != "supported" for item in claims) or bool(evidence and not evidence["matched"]))
+        if args.format == "status":
+            complete = all(part["status"] != "unverified" for claim in claims
+                           for part in claim.get("checks", [claim]))
+            print_status("research" if tables else "ledger", "review_required" if code else "match", code, complete)
+            return code
         if args.format == "brief":
             if tables:
                 if args.lang == "en":
@@ -453,9 +461,12 @@ def main(argv=None):
             else:
                 print(f"[Evidence needs correction] Submit one distinct case from each evidence role for {args.metric}."
                       if args.lang == "en" else f"[근거 수정 필요] {args.metric}에 속하는 서로 다른 두 범주의 사례를 한 건씩 제출하세요.")
-        return int(any(item["status"] != "supported" for item in claims) or bool(evidence and not evidence["matched"]))
+        return code
     except (OSError, ValueError) as exc:
-        print(str(exc), file=sys.stderr)
+        if args.format == "status":
+            print_status("research" if args.kind == "audio" else "ledger", "invalid_input", 2, False)
+        else:
+            print(str(exc), file=sys.stderr)
         return 2
 
 

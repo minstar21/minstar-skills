@@ -47,9 +47,11 @@ def unique_rows(path, header):
     for line, row in enumerate(rows[1:], 2):
         if len(row) != len(header) or not row[0].strip():
             raise ValueError(f"{path.name}: invalid row {line}")
+        if header[-1] == "status" and row[-1] not in ("", "pass", "fail"):
+            raise ValueError(f"{path.name}: invalid status at row {line}")
         key, *fields = row
         if by_key.setdefault(key, fields) != fields:
-            raise ValueError(f"{path.name}: conflicting key {key}")
+            raise ValueError(f"{path.name}: conflicting key at row {line}")
     return by_key
 
 
@@ -59,11 +61,11 @@ def aggregate(data, lang):
     if not regions or any(not all(name.strip() for name in names) for names in regions.values()):
         raise ValueError("regions.csv: at least one region and both names are required")
     index = LANGUAGES.index(lang)
+    if len({normalize(names[index]).casefold() for names in regions.values()}) != len(regions):
+        raise ValueError(f"regions.csv: use distinct {lang} group names after Unicode, case and whitespace normalization")
     counts = {code: (names[index], Counts()) for code, names in regions.items()}
     total = Counts()
     for code, status in records.values():
-        if status not in ("", "pass", "fail"):
-            raise ValueError(f"inspections.csv: invalid status {status!r}")
         if code in counts:
             for entry in (counts[code][1], total):
                 entry.inspections += 1
@@ -204,12 +206,17 @@ def chart_errors(expected, observed, mark_details=None):
     return errors
 
 
-def validate(expected, observed, counts, total, lang, mark_details=None, conclusion_issues=None):
+def validate_assets(expected, observed, mark_details=None):
     errors = []
     if list(csv.reader(io.StringIO(expected["summary.csv"]), strict=True)) != list(
             csv.reader(io.StringIO(observed["summary.csv"]), strict=True)):
         errors.append("summary")
     errors.extend(chart_errors(expected["figure.svg"], observed["figure.svg"], mark_details))
+    return errors
+
+
+def validate(expected, observed, counts, total, lang, mark_details=None, conclusion_issues=None):
+    errors = validate_assets(expected, observed, mark_details)
     # Keep generated reports valid even when a region name looks like a list.
     if normalize(observed["report.md"]) != normalize(expected["report.md"]):
         errors.extend(report_errors(observed["report.md"], counts, total, lang, percent, conclusion_issues))
@@ -239,8 +246,6 @@ def explain_errors(errors, counts, lang, expected=None, observed=None, mark_deta
                              "Divide total failures by total valid results. Check the denominator and rate in the paragraph."),
         "report.conclusion": ("report.md", "지역별 비율을 대조해 공동 최고 지역을 모두 확인하고, 0%와 미산출을 구분하세요.",
                               "Compare group rates, include every joint leader, and distinguish zero from unavailable."),
-        "report.paragraph": ("report.md", "전체 집계와 지역별 결론을 한 단락으로 작성하세요.",
-                             "Put the overall result and the group findings in one paragraph."),
         "chart.geometry": ("figure.svg", "{group} 행의 막대 길이와 점을 확인하세요. 실제 0은 점, 유효 판정이 없는 행은 빈칸입니다.",
                            "Check the bar or point for {group}. Use a point for zero and leave the mark empty when there are no valid results."),
         "chart.labels": ("figure.svg", "{group} 행의 이름과 비율을 집계표와 대조하세요.",
@@ -320,6 +325,10 @@ def print_brief(issues, lang=None, sentences=None, conclusion_issues=None):
                     else:
                         print(f"  원자료에 해당 지역이 없으므로 {label} 문장을 삭제하세요." if ko else
                               f"  Remove the {label} claim. No source region fits it.")
+            for name, value in conclusion_issues.get("group_rates", {}).items():
+                rate = value + "%" if value else ("미산출" if ko else "unavailable")
+                print(f"  {name} 원자료 비율 {rate} · 집단명과 중복 표기를 확인하세요." if ko else
+                      f"  {name} source rate {rate}. Check the label and repeated names.")
             for clause in conclusion_issues.get("unrecognized", []):
                 print(f"  인식할 수 없는 구절을 확인하세요: {clause}" if ko else
                       f"  Review the unrecognized clause: {clause}")

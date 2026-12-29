@@ -17,6 +17,27 @@ python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --
 
 원자료·계획·보고서를 덮어쓰지 않는다. 변환·발급은 임시 폴더에서 검증 후 제거한다. 수정은 사용자가 만든 보고서 사본에서 한다. 중간 CSV를 영구 저장할 필요가 없다.
 
+## 인계용 판정
+
+0.3.44-rc.1에서 담당자는 상세 검산 후 같은 파일로 `--format status`를 실행해 판정만 전달할 수 있습니다. START의 **인계용 판정만 출력**을 선택해도 됩니다.
+
+```text
+python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --format status
+python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --format status
+```
+
+예시 출력은 `{"scope": "report-text", "status": "match", "exit_code": 0, "complete": true}`입니다. `complete`는 검산 범위에서 해석을 마쳤는지 나타냅니다. 모든 항목을 읽어도 수치가 틀리면 `true`와 종료 1이 함께 나옵니다.
+
+| 결과 | 다음 업무 |
+|---|---|
+| 0 · `match` | 지원 항목 일치. 별도 표·그림, 원장 정의와 제출 요건은 담당자가 확인 |
+| 1 · `calculation_error` 또는 `review_required` | 로컬에서 `--format brief`로 잘못된 값과 미확인 항목을 구분하고 사본 수정 |
+| 2 · `unsupported` 또는 `invalid_input` | 미지원 문장은 직접 검토. 입력 오류는 열·방법·집단 이름과 매핑부터 점검 |
+
+대소문자·유니코드·공백을 정리하면 같아지는 집단 표시명이나 연구 방법명은 원자료 담당자와 구분 기준을 정하세요. 원본을 보존하고 새 매핑의 표시명 또는 승인된 연구 사본과 계획을 함께 고치세요. 같은 목록에서 집단을 두 번 적어도 확인이 필요합니다.
+
+판정 JSON 네 항목만 전달하세요. 원본 식별·위변조 검증에는 사용할 수 없습니다. 화면·명령줄·오류 로그는 보내지 마세요. 상세 출력과 `summary`에는 집단명, 사례 정보 또는 보고서 문구가 들어갈 수 있습니다. `status`와 `--on-match`는 함께 사용할 수 없습니다.
+
 ## 검사 성공 뒤 로컬 명령
 
 첫 교정본과 다음 정상 보고서 모두 `--on-match COMMAND...`를 마지막 옵션으로 붙이면 검사 종료 0일 때만 지정한 로컬 argv를 실행한다. 예: `python -B scripts/report_check.py table RAW.csv READY.md --mapping MAPPING.json --format summary --on-match python COMPLETE.py`. 완료 명령은 호출자가 지정하며 보고서·매핑 내용에서 가져오지 않는다. 쉘 해석 없이 현재 작업 폴더·환경을 사용한다. 검사 오류·미지원·입력 오류는 실행을 막는다. 완료 명령 실패는 stderr에 별도로 표시하고 종료 2를 반환한다. 이 경우 JSON의 exit_code=0은 검산 결과이며 전체 명령의 성공을 뜻하지 않는다. stdout은 검산 결과 뒤 완료 명령 출력이 이어지므로 JSON만 필요한 호출은 이 옵션을 생략하거나 첫 JSON 행을 따로 읽는다.
@@ -25,7 +46,7 @@ python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --
 
 ## 자기 CSV 연결과 다음 회차 재사용
 
-처음 연결할 때는 [자기 CSV 안내](../../docs/getting-started.md#내-csv-연결)를 따른다. 기존 매핑이 있고 보고서도 있으면 바로 `report_check.py table`을 실행한다. `inspect --mapping`은 보고서 없이 연결만 확인할 때 쓴다. 매핑 없는 `inspect`는 열마다 고유값을 20개까지 보여 주며 `--all-values`는 전체를 출력한다.
+처음 연결할 때는 [자기 CSV 안내](../../docs/getting-started.md#내-csv-연결)를 따른다. 기존 매핑이 있고 보고서도 있으면 바로 `report_check.py table`을 실행한다. `inspect --mapping`은 보고서 없이 연결만 확인할 때 쓴다. 후보판에서 매핑 없는 `inspect`는 열 이름과 행 수를 확인하며 셀 값을 숨긴다. `--max-values 3`은 모든 열의 고유값을 열별 최대 3개, `--all-values`는 전부 출력한다. 두 옵션과 `--mapping`은 비공개 환경에서만 사용한다.
 
 압축을 푼 **library/START.html → 직접 검산 → 자기 CSV 연결**에서 열·집단·판정을 지정하거나 아래 명령을 사용합니다. 자료의 업무 규칙을 먼저 확인하세요. `group`은 지역·연구기관·업무관 등 보고 집단이며, `fail`은 보고할 오류·부적합 건수입니다.
 
@@ -85,11 +106,11 @@ JSON·summary의 `facts`는 명시 매핑·집단·중복 ID 규칙으로 집계
 python -B scripts/report_check.py table RAW.csv REPORT_FOLDER --mapping mapping.json --lang ko --format summary
 ```
 
-요약은 `scope`, `exit_code`, `summary_checked`, `charts_checked`, `errors`, `fingerprint`와 매핑이 있으면 선택·제외·고유 행 수를 출력한다. 전체 매핑·집계표·진단 전문은 중첩하지 않는다. 명령·예상/실제 상태와 이 요약을 한 번 기록하고 원자료·매핑은 프로젝트의 근거 위치로 연결한다. 연구 JSON 명령은 기존 brief/json을 사용한다.
+요약은 `scope`, `exit_code`, `summary_checked`, `charts_checked`, `errors`, `fingerprint`와 매핑이 있으면 선택·제외·고유 행 수를 출력한다. 전체 매핑·집계표·진단 전문은 중첩하지 않는다. 명령·예상/실제 상태와 이 요약을 한 번 기록하고 원자료·매핑은 프로젝트의 근거 위치로 연결한다. 연구 JSON의 상세 출력은 brief/json을 사용한다.
 
 fingerprint는 입력 파일·매핑·보고서의 SHA-256들과 언어를 정렬한 JSON의 SHA-256이다. 원자료가 폴더면 regions.csv/inspections.csv, 보고서가 폴더면 세 파일을 포함한다. 계산 전후 값이 달라지면 종료 2로 요약 발급을 중단한다. 동일성 표식이며 과학적 타당성·파일의 출처 신뢰도는 별도로 검토한다. 이 요약의 크기가 모든 출력보다 작다고 보장하지 않으며, 상세 기록을 반복 붙이던 제출에서 선택적으로 사용한다.
 
-English: use `table ... --format summary` for a final verification record. It retains checked scope, exit status, error codes, row counts when mapped, and a content/language fingerprint. Keep the command and expected/observed status once; link source/mapping/detail evidence instead of embedding duplicate records. Different before/after fingerprints return 2 without a success receipt; this comparison is not snapshot isolation. Paired JSON keeps its existing brief/json formats.
+English: use `table ... --format summary` for a final verification record. It retains checked scope, exit status, error codes, row counts when mapped, and a content/language fingerprint. Keep the command and expected/observed status once; link source/mapping/detail evidence instead of embedding duplicate records. Different before/after fingerprints return 2 without a success receipt; this comparison is not snapshot isolation. For paired JSON, use brief or json for details.
 
 ### 한영 실습
 
@@ -100,6 +121,12 @@ python -B scripts/report_check.py research examples/first-report/research/raw.js
 ```
 
 이미 발급한 `results.json`과 ID가 붙은 `report.md`도 지원한다. 다른 계획을 지정하거나 보고서 ID가 다르면 중단한다. 임의 표 머리글·새 집단 정의·근거 행 제출 등 고급 옵션은 기존 `research_claims.py`를 사용한다. 이 명령이 해당 옵션까지 자동 추론하지 않는다.
+
+## Handoff
+
+In 0.3.44-rc.1, select **Status only for handoff** or use `--format status` with table or research. Share just the four JSON fields (scope, status, exit_code, complete) where permitted. No input identity or signature is included. Keep command history, paths, detailed output, mappings and logs private. Status mode excludes `--on-match`. Use `brief` locally for corrections. A complete check can still find errors. Require exit 0 and `match` for supported claims. Resolve missing or unparsed claims separately. Choose distinct group labels and method names after case, whitespace and Unicode normalization. Keep source files intact.
+
+CSV inspection hides cell values by default in this candidate. Explicit `--max-values N` or `--all-values` exposes values from every column. Saved mappings can include private labels and filter values.
 
 ## English
 
