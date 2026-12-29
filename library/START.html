@@ -8,6 +8,7 @@ main{max-width:900px;margin:auto;padding:28px 20px}h1{font-size:30px;line-height
 label{display:block;font-weight:600}.fields{display:flex;gap:14px;flex-wrap:wrap}.fields label{flex:1 1 210px;min-width:0}button,summary{min-height:44px;cursor:pointer;font:inherit}button{padding:8px 14px}summary{font-weight:600;padding:8px 0}#skills label{font-weight:400;margin-bottom:12px}#skills input{margin-right:8px}#skills small{padding-left:26px}select{display:block;width:100%;min-height:42px;font:inherit;margin-top:5px}input:not([type=checkbox]),textarea{max-width:100%;width:100%;font:inherit}a{color:#165944}pre{white-space:pre-wrap;word-break:break-word;background:#edf3ed;padding:12px;font-size:14px}small{display:block;color:#48605a}:focus-visible{outline:3px solid #996000;outline-offset:2px}
 details{border-top:1px solid #c6d3cb;margin-top:24px;padding-top:8px}.language{max-width:210px}.route{font-weight:600}.support{font-size:14px}@media(max-width:480px){main{padding:20px 14px}section{padding:16px}h1{font-size:27px}}
 .example{border-left:4px solid #18735b;padding:10px 14px;background:#e3efe9}.example strong{font-size:18px}
+html[lang="ko"] #csv-setup [lang="en"], html[lang="en"] #csv-setup [lang="ko"] {display:none}
 </style><main>
 <label class="language"><span data-i18n="language">언어 / Language</span><select id="language"><option value="ko">한국어</option><option value="en">English</option></select></label>
 <h1 data-i18n="title">연구·행정 보고서 검산</h1>
@@ -19,28 +20,28 @@ details{border-top:1px solid #c6d3cb;margin-top:24px;padding-top:8px}.language{m
 <p class="route"><a href="#csv-setup" data-i18n="csvRoute">CSV 연결 시작</a> · <a href="docs/input-compatibility.md" data-i18n="jsonRoute">연구 JSON·다른 지원 입력 확인</a></p>
 <p class="example"><strong data-i18n="caseTitle"></strong><br><span data-i18n="caseText"></span> <a id="walkthrough" href="../README.md" data-i18n="caseLink"></a></p>
 <section id="csv-setup"><h2 data-i18n="connectCsv">자기 CSV 연결</h2>
-<p>이 화면은 파일을 기기에서 읽습니다. 집단·판정 값은 화면에 표시됩니다. 자료·경로·매핑은 사용 승인을 받은 AI에만 제공하세요.<br>Files stay local on this page. Group and outcome values appear on screen. Share records, paths and mappings only with an approved AI service.</p>
-<div class="fields"><label>원자료 / CSV<input type="file" id="csv-file" accept=".csv,.tsv,.txt"></label>
-<label>인코딩 / Encoding<select id="csv-encoding"><option value="utf-8-sig">UTF-8 (BOM allowed)</option><option value="utf-8">UTF-8 (exact)</option><option value="cp949">CP949</option></select></label>
-<label>구분자 / Delimiter<select id="csv-delimiter"><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label></div>
-<label>기존 매핑 재사용 / Load saved mapping<input type="file" id="csv-mapping" accept=".json"></label>
-<button type="button" id="csv-new">새 연결 설정 / New connection</button>
+<p><span lang="ko">파일은 이 기기에서 읽습니다. 집단·판정 값은 화면에 표시됩니다.</span><span lang="en">Files stay on this device. Group and outcome values appear on screen.</span></p>
+<div class="fields"><label><span lang="ko">원장 CSV</span><span lang="en">Records CSV</span><input type="file" id="csv-file" accept=".csv,.tsv,.txt"></label>
+<label><span lang="ko">인코딩</span><span lang="en">Encoding</span><select id="csv-encoding"><option value="utf-8-sig">UTF-8 (BOM allowed)</option><option value="utf-8">UTF-8 (exact)</option><option value="cp949">CP949</option></select></label>
+<label><span lang="ko">구분자</span><span lang="en">Delimiter</span><select id="csv-delimiter"><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label></div>
+<label><span lang="ko">저장한 매핑 열기</span><span lang="en">Open saved mapping</span><input type="file" id="csv-mapping" accept=".json"></label>
+<button type="button" id="csv-new"><span lang="ko">새 연결 설정</span><span lang="en">New connection</span></button>
 <small id="csv-error" role="alert"></small>
-<div id="csv-controls" hidden><div class="fields"><label>ID<select id="csv-id"></select></label><label>집단 / Group<select id="csv-group"></select></label><label>판정 / Outcome<select id="csv-status"></select></label></div>
-<small>추천 열과 실제 업무 기준을 대조하세요. 기존 매핑은 원본 경로로 검산하세요. / Confirm the suggested columns and rules. Use the original file path for a saved mapping.</small>
-<p>보고할 집단 / Reported groups (체크 해제한 집단은 제외 / unchecked groups are excluded)</p><div id="csv-groups"></div>
-<label>현재 자료에 0건인 집단 추가 / Add groups with zero current rows (한 줄에 하나 / one per line)<textarea id="csv-extra-groups" rows="2"></textarea></label>
-<p>판정 값의 뜻 / Meaning of each outcome</p><div id="csv-statuses"></div>
-<div class="fields"><label>추가 범위 열 / Optional scope column<select id="csv-filter"></select></label><label>포함할 값 / Allowed values (한 줄에 하나 / one per line)<textarea id="csv-values" rows="3"></textarea></label></div>
-<label><input type="checkbox" id="csv-confirm">열 의미·판정·집단·분모 범위를 확인했습니다 / I confirmed the meaning and scope, including reused rules.</label>
-<button type="button" id="csv-preview">연결 확인 / Preview connection</button> <button type="button" id="csv-download" disabled>매핑 저장 / Save mapping.json</button>
-<p>미산출은 유효 판정이 0건일 때 표시됩니다. 전체 진척률·인과 효과·임의 지표는 이 매핑으로 검증하지 않습니다. / Missing rates have no valid outcomes. This mapping checks binary outcomes, not overall progress, causal effects or arbitrary metrics.</p>
+<div id="csv-controls" hidden><div class="fields"><label>ID<select id="csv-id"></select></label><label><span lang="ko">집단</span><span lang="en">Group</span><select id="csv-group"></select></label><label><span lang="ko">판정</span><span lang="en">Outcome</span><select id="csv-status"></select></label></div>
+<small><span lang="ko">추천된 열을 원장과 대조하세요.</span><span lang="en">Confirm the suggested columns against your records.</span></small>
+<p><span lang="ko">보고할 집단을 선택하세요.</span><span lang="en">Select the groups to report.</span></p><div id="csv-groups"></div>
+<label><span lang="ko">원장에 없는 보고 집단 (한 줄에 하나)</span><span lang="en">Report groups absent from the records (one per line)</span><textarea id="csv-extra-groups" rows="2"></textarea></label>
+<p><span lang="ko">판정 값의 뜻</span><span lang="en">Meaning of each outcome</span></p><div id="csv-statuses"></div>
+<div class="fields"><label><span lang="ko">필터 열 (선택)</span><span lang="en">Filter column (optional)</span><select id="csv-filter"></select></label><label><span lang="ko">포함할 값 (한 줄에 하나)</span><span lang="en">Included values (one per line)</span><textarea id="csv-values" rows="3"></textarea></label></div>
+<label><input type="checkbox" id="csv-confirm"><span lang="ko">열 의미·판정·집단·분모를 확인했습니다</span><span lang="en">I checked the column meanings, outcomes, groups and denominator</span></label>
+<button type="button" id="csv-preview"><span lang="ko">연결 확인</span><span lang="en">Preview connection</span></button> <button type="button" id="csv-download" disabled><span lang="ko">매핑 저장</span><span lang="en">Save mapping</span></button>
+<p><span lang="ko">유효 분모가 0건이면 비율은 미산출입니다.</span><span lang="en">A rate is unavailable when there are no valid outcomes.</span></p>
 <pre id="csv-result" role="status" aria-live="polite"></pre>
-<div class="fields"><label>실제 CSV 경로 / Actual CSV path<input id="csv-source-path" placeholder="C:/work/my-review/source-1.csv"></label><label>저장한 매핑 경로 / Saved mapping path<input id="csv-mapping-path" value="mapping.json"></label><label>보고서 사본 경로 / Report copy path<input id="csv-report-path" placeholder="C:/work/my-review/report-1.md"></label></div>
-<label><input type="checkbox" id="csv-status-only">인계용 판정만 출력 / Status only for handoff</label>
-<small>오류 위치와 집계값은 이 선택을 해제하고 로컬에서 확인하세요. / Clear this option to see diagnostics and counts locally.</small><br>
-<small data-i18n="csvPaths">파일명만 표시되면 실제 경로로 바꾸세요. library/에서 PowerShell을 열어 실행하세요.</small><pre id="csv-command"></pre><small>사본의 오류만 고쳐 같은 명령을 다시 실행하세요. 다음 회차의 열·집단·판정 뜻이 달라지면 새 연결 설정을 선택하세요. / Fix the copy and rerun. Use New connection if column, group or outcome meanings change.</small></div>
-<p><a href="docs/report-check.md">검산 사용법 / Checker guide</a> · <a href="examples/unit-audit/index.html" data-i18n="open">오프라인 CSV 검산 열기</a></p></section>
+<div class="fields"><label><span lang="ko">실제 원장 경로</span><span lang="en">Records path</span><input id="csv-source-path" placeholder="C:/work/my-review/source-1.csv"></label><label><span lang="ko">실제 매핑 경로</span><span lang="en">Mapping path</span><input id="csv-mapping-path" value="mapping.json"></label><label><span lang="ko">보고서 사본 경로</span><span lang="en">Report copy path</span><input id="csv-report-path" placeholder="C:/work/my-review/report-1.md"></label></div>
+<label><input type="checkbox" id="csv-status-only"><span lang="ko">인계용 판정만 출력</span><span lang="en">Status only for handoff</span></label>
+<small><span lang="ko">오류 구절과 기대 수치는 이 옵션을 끄고 로컬 결과에서 확인하세요.</span><span lang="en">Clear this option to see report clauses and expected counts locally.</span></small><br>
+<small data-i18n="csvPaths">파일명만 표시되면 실제 경로로 바꾸세요. library/에서 PowerShell을 열어 실행하세요.</small><pre id="csv-command"></pre><small><span lang="ko">파일 경로가 맞으면 사본의 오류만 고친 뒤 같은 명령을 다시 실행하세요.</span><span lang="en">Check the paths, correct the report copy and rerun the same command.</span></small></div>
+<p><a href="docs/report-check.md"><span lang="ko">검산 사용법</span><span lang="en">Checker guide</span></a> · <a href="examples/unit-audit/index.html" data-i18n="open">오프라인 CSV 검산 열기</a></p></section>
 </details>
 <details id="optional-skills"><summary data-i18n="utilities">설치 없이 읽기 · 프로젝트 설치</summary>
 <p data-i18n="optionalIntro">업무를 고르고 스킬 이름을 열어 본문을 읽으세요. 설치가 필요할 때만 경로를 입력하세요.</p>

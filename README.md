@@ -6,6 +6,8 @@
 
 ## 바로 시작
 
+이 로컬 패치에서 START는 선택한 CSV·매핑과 실제 명령 입력을 대조합니다. [파일 불일치·전부 제외·미산출 안내](docs/getting-started.md#로컬-패치--선택-파일-확인)
+
 1. 0.3.45 시작본 ZIP을 한 번 풀고 브라우저에서 [`library/START.html`](library/START.html)을 엽니다. 직접 검산은 Python으로 로컬에서 실행합니다. [지원 환경](library/docs/support.md)
 2. CSV 원장과 UTF-8 Markdown 보고서 사본을 준비합니다. **직접 검산 → 자기 CSV 연결**에서 원장을 열고 ID·집단·판정·포함 범위를 지정해 매핑을 저장합니다. [CSV 연결 안내](docs/getting-started.md#내-csv-연결)
 3. `library/`에서 생성한 명령을 실행합니다. 원자료로 확인한 오류만 사본에서 고치고 같은 명령으로 재검산합니다.

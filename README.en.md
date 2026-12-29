@@ -6,6 +6,8 @@
 
 ## First task
 
+In this local patch, START checks that the command reads the selected CSV and mapping. [Recover from a mismatch or an empty selection](docs/getting-started.en.md#local-patch--verify-selected-files)
+
 1. Extract the 0.3.45 starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Run the local checker with Python. [Supported environments](library/docs/support.md)
 2. Prepare the source CSV and a UTF-8 Markdown copy of the report. Select **English → Check a report → Connect your CSV**. Open the CSV, set the ID, group, outcome, and scope, then save the mapping. [Connect your CSV](docs/getting-started.en.md#your-csv)
 3. Run the generated command from `library/`. Correct only errors confirmed against the source, then rerun the same command on the copy.
