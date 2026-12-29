@@ -200,6 +200,7 @@ def report_diagnostics(text, counts, total, lang, percent, conclusion_issues=Non
     }
     observed = {kind: Counter() for kind in expected}
     totals = []
+    aggregate_issues = []
     unreadable_aggregate = False
     invalid_claims = set()
     unrecognized = []
@@ -256,6 +257,9 @@ def report_diagnostics(text, counts, total, lang, percent, conclusion_issues=Non
                     # Repeating a true sentence adds no new claim.
                     observed[kind] |= Counter({name: amount for name, amount in regions.items()
                                               if kind != 'zero' or actual_rates[name] == 0})
+            if kind in ('aggregate', 'no-total') and not totals[-1]:
+                aggregate_issues.append({'clause': number, 'text': clause, 'failed': total.failed,
+                                         'valid': total.valid, 'rate': percent(total.rate) if total.valid else None})
             break
         else:
             unrecognized.append(clause)
@@ -276,6 +280,8 @@ def report_diagnostics(text, counts, total, lang, percent, conclusion_issues=Non
             conclusion_issues.update({kind: [] for kind in invalid_claims})
             if unrecognized:
                 conclusion_issues["unrecognized"] = unrecognized
+    if conclusion_issues is not None and aggregate_issues:
+        conclusion_issues['aggregate_clauses'] = aggregate_issues
     return diagnostic_result(errors, calculation_errors, unsupported)
 
 

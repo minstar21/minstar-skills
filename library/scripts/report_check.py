@@ -13,7 +13,7 @@ from data_report_claims import diagnostic_result, normalize, report_diagnostics
 import research_claims
 from report_mapping import adapt_csv
 from research_export import export_audio_text
-from research_sources import print_status, read_source
+from research_sources import parse_source, print_status, read_source
 
 
 def research(args, work):
@@ -50,6 +50,8 @@ def source_facts(counts, total):
 def administration(args, work):
     before = verification_fingerprint(args) if args.format == "summary" else None
     receipt = None
+    if args.preview_sha256 and (not args.mapping or args.source.is_dir()):
+        raise ValueError('--preview-sha256 requires a CSV and --mapping')
     if args.source.is_dir():
         if args.mapping:
             raise ValueError('--mapping is only for a raw CSV file.')
@@ -58,7 +60,23 @@ def administration(args, work):
         if not args.mapping:
             raise ValueError('Raw CSV requires --mapping with explicit columns, regions and statuses.')
         source = work / 'mapped'
-        receipt = adapt_csv(args.source, read_source(args.mapping), source)
+        if args.preview_sha256:
+            source_hash, mapping_hash = args.preview_sha256
+            mapping_bytes = args.mapping.read_bytes()
+            if hashlib.sha256(mapping_bytes).hexdigest() != mapping_hash:
+                raise ValueError('선택한 매핑과 다릅니다. 저장한 매핑 경로를 확인하세요.'
+                                 if args.lang == 'ko' else 'Mapping differs from preview. Check the saved mapping path.')
+            mapping = parse_source(mapping_bytes.decode('utf-8'))
+        else:
+            mapping = read_source(args.mapping)
+        receipt = adapt_csv(args.source, mapping, source)
+        if args.preview_sha256:
+            if receipt['source_sha256'] != source_hash:
+                raise ValueError('선택한 원장과 다릅니다. CSV 경로를 확인하세요.'
+                                 if args.lang == 'ko' else 'Records differ from preview. Check the CSV path.')
+            if receipt['input_record_count'] and not receipt['record_count']:
+                raise ValueError('모든 행이 제외됐습니다. 대상과 필터를 확인하세요.'
+                                 if args.lang == 'ko' else 'All rows were excluded. Review the population and filters.')
     counts, total = data_report.aggregate(source, args.lang)
     bundle = args.report.is_dir()
     expected = data_report.artifacts(counts, total, args.lang) if bundle else None
@@ -86,6 +104,8 @@ def administration(args, work):
     result = {'scope': 'bundle' if bundle else 'report-text', 'charts_checked': bundle,
               'summary_checked': bundle, 'mapping': receipt, **details, 'next_action': action,
               'facts': source_facts(counts, total)}
+    if conclusions.get('aggregate_clauses'):
+        result['aggregate_clauses'] = conclusions['aggregate_clauses']
     if args.format == 'summary':
         if verification_fingerprint(args) != before:
             raise ValueError('Inputs changed during check; verification receipt not issued.')
@@ -154,6 +174,9 @@ def main(argv=None):
         command.add_argument('source', type=Path)
         command.add_argument('report', type=Path, help='report copy; table also accepts a native report bundle')
         command.add_argument('--plan' if kind == 'research' else '--mapping', type=Path)
+        if kind == 'table':
+            command.add_argument('--preview-sha256', nargs=2, metavar=('CSV', 'MAPPING'),
+                                 help='verify the selected file bytes and reject an all-excluded batch')
         command.add_argument('--lang', choices=('ko', 'en'), default='ko')
         formats = ['brief', 'json', 'status'] + (['summary'] if kind == 'table' else [])
         command.add_argument('--format', choices=formats, default='brief',

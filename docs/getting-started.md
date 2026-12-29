@@ -4,9 +4,9 @@
 
 ## 내 CSV 연결
 
-0.3.45를 이미 받았다면 동봉된 `library/START.html`을 여세요. [인계용 판정](../library/docs/report-check.md#인계용-판정)도 여기에서 선택할 수 있습니다.
+main 소스를 받은 경우 그 안의 `library/START.html`을 열고 같은 `library/`에서 명령을 실행하세요. 0.3.45 시작본을 사용 중이면 [그 판본의 안내](https://github.com/minstar21/minstar-skills/blob/skills-v0.3.45/docs/getting-started.md)를 따르세요.
 
-[경량 시작본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
+Windows 탐색기에서 main 소스의 `library` 폴더를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. 이 폴더 아래에 `scripts/report_check.py`가 있습니다. 아래 예시는 Windows x64와 Python 3.12.12 기준입니다.
 
 ```text
 Minstar/library/START.html          열 연결과 명령 미리보기
@@ -29,6 +29,18 @@ python -X utf8 -B scripts/report_check.py table 'C:/work/my-review/source-1.csv'
 6. 다음 회차에는 새 원장과 새 사본을 지정합니다. **기존 매핑 재사용**으로 설정을 열고 열 의미·집단·유효 판정·제외 조건을 다시 봅니다. 열 이름이 같아도 대기가 최종 판정으로 바뀌거나 새 사업이 추가됐다면 **새 연결 설정**으로 새 매핑을 만드세요. 필터에서 빠진 행은 새 상태도 검사하지 않습니다. 같은 기준이면 기존 매핑 경로를 유지하고 새로 다운로드할 필요가 없습니다.
 
 [명령만으로 연결하는 방법](../library/docs/report-check.md) · [한영 두 회차 예제](../library/examples/csv-reuse/README.md)
+
+## main에서 선택 파일 확인
+
+이 체크아웃의 START가 만든 명령은 선택한 CSV와 매핑의 SHA-256을 함께 전달합니다. 새 매핑은 다운로드한 파일을 그대로 사용하세요. 파일 경로를 바꾸더라도 실제 내용이 미리보기와 일치해야 합니다. 파일이 다르면 경로를 고치거나 변경된 파일을 화면에서 다시 열고 연결을 확인하세요. 보고서 사본은 오류를 수정한 뒤 같은 명령으로 재검산합니다.
+
+| 화면에서 본 상태 | 할 일 |
+|---|---|
+| 모든 행이 제외됨 | 필터와 대상 집단을 확인합니다. 저장한 조건이 달라졌으면 새 연결로 새 매핑을 만듭니다. |
+| 선택된 행의 유효 판정이 0건 | 정상 미산출입니다. 원장과 보고서 사본의 미산출 표기를 대조합니다. |
+| 헤더만 있는 원장 | 정상적인 빈 회차인지 확인합니다. 저장한 규칙으로 검산할 수 있습니다. |
+
+기존 CLI와 공개 0.3.45 ZIP은 기존 동작을 따릅니다. 새 화면이 만든 명령은 같은 체크아웃의 Python 검사기로 실행하세요.
 
 ## 설치 없이 읽기
 

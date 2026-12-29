@@ -1,4 +1,5 @@
 """Local regressions using synthetic records only. Run with python -B tools/test_integrity.py."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -35,6 +36,75 @@ class Integrity(unittest.TestCase):
 
     def check(self, *args):
         return cli("report_check", "table", self.source, self.report, "--lang", "en", "--mapping", self.rules, *args)
+
+    def pinned_check(self, *args):
+        digests = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (self.source, self.rules)]
+        return self.check('--preview-sha256', *digests, *args)
+
+    def test_empty_scope_requires_review_for_preview(self):
+        self.mapping['where'] = {'extra': ['Z']}
+        self.save()
+        marker = self.rules.with_name('after.txt')
+        cmd = ('--on-match', sys.executable, '-c', f'open({str(marker)!r}, "w").close()')
+        result = self.pinned_check(*cmd)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('All rows were excluded', result.stderr)
+        self.assertFalse(marker.exists())
+        self.source.write_text('id,group,status,extra\n', encoding='utf8')
+        result = self.pinned_check('--format', 'summary')
+        self.assertEqual(result.returncode, 1)  # Original report still claims five outcomes
+        summary = json.loads(result.stdout)
+        self.assertEqual(summary['rows']['input'], 0)
+        self.assertIsNone(summary['facts']['rate'])
+        self.source.write_bytes(b'')
+        self.assertEqual(self.pinned_check('--format', 'status').returncode, 2)
+
+    def test_pinned_inputs_and_legacy_command(self):
+        digests = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (self.source, self.rules)]
+        self.assertEqual(self.pinned_check('--format', 'summary').returncode, 0)
+        baseline = self.source.read_bytes()
+        for i, path in enumerate((self.source, self.rules)):
+            before = path.read_bytes()
+            path.write_bytes(before + (b'6,X,P,z\n' if i == 0 else b' '))
+            result = self.check('--preview-sha256', *digests, '--format', 'status')
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(json.loads(result.stdout), dict(scope='table', status='invalid_input',
+                                                            complete=False, exit_code=2))
+            self.assertEqual(result.stderr, '')
+            path.write_bytes(before)
+        self.assertEqual(self.check('--format', 'status').returncode, 0)
+        self.assertEqual(self.source.read_bytes(), baseline)
+
+    def test_public_examples_two_batches(self):
+        for lang, example, group_column, statuses, scope, groups, wrong, right in (
+            ('en', 'researcher', 'site', ('accepted','rejected','pending'), ('cohort','holdout'),
+             ('Cedar','Maple','Pine','Birch'), '3 of 12 valid inspections (25.00%)', '3 of 10 valid inspections (30.00%)'),
+            ('ko', 'admin', '업무관', ('적합','부적합','심사대기'), ('사업구분','본사업'),
+             ('동관','서관','남관','대기관'), '16건 중 4건(25.00%)', '14건 중 4건(28.57%)'),
+        ):
+            with self.subTest(lang=lang):
+                base = LIB / 'examples/csv-reuse' / example
+                self.mapping = {
+                    'columns': dict(id='specimen_key' if lang == 'en' else '접수키',
+                                    region=group_column, status='qc_outcome' if lang == 'en' else '심사상태'),
+                    'regions': {g: dict(ko=g, en=g) for g in groups},
+                    'statuses': dict(zip(statuses, ('pass','fail',''))), 'where': {scope[0]: [scope[1]]}}
+                self.save()
+                for batch in (1, 2):
+                    self.source.write_bytes((base / f'source-{batch}.csv').read_bytes())
+                    original = (base / f'report-{batch}.md').read_bytes()
+                    self.report.write_bytes(original)
+                    result = self.pinned_check('--lang', lang, '--format', 'summary')
+                    if batch == 1:
+                        self.assertEqual(result.returncode, 1)
+                        issue, = json.loads(result.stdout)['aggregate_clauses']
+                        self.assertEqual(issue['clause'], 1)
+                        self.assertIn(wrong, issue['text'])
+                        self.assertEqual((issue['failed'], issue['valid']), (3, 10) if lang == 'en' else (4, 14))
+                        self.report.write_bytes(original.replace(wrong.encode(), right.encode(), 1))
+                    self.assertEqual(self.pinned_check('--lang', lang, '--format', 'summary').returncode, 0)
+                    if batch == 2:
+                        self.assertEqual(self.report.read_bytes(), original)
 
     def test_inspection(self):
         default = cli("csv_setup", "inspect", self.source)

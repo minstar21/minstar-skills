@@ -6,7 +6,12 @@
 
 ## 바로 시작
 
-1. 0.3.45 시작본 ZIP을 한 번 풀고 브라우저에서 [`library/START.html`](library/START.html)을 엽니다. 직접 검산은 Python으로 로컬에서 실행합니다. [지원 환경](library/docs/support.md)
+| 사용할 판본 | 시작 방법 |
+|---|---|
+| **현재 main** | [main 소스 ZIP](https://github.com/minstar21/minstar-skills/archive/refs/heads/main.zip)을 풀거나 저장소를 복제하세요. START가 만든 명령의 `--preview-sha256`으로 선택한 CSV·매핑과 실제 읽은 파일의 일치를 확인합니다. [파일 확인과 오류 복구](docs/getting-started.md#main에서-선택-파일-확인) |
+| **0.3.45 시작본 ZIP** | 이미 받은 ZIP의 START와 검사기를 함께 사용하세요. 이 판본은 선택한 파일의 지문을 대조하는 옵션을 지원하지 않습니다. [0.3.45 사용법](https://github.com/minstar21/minstar-skills/blob/skills-v0.3.45/docs/getting-started.md) |
+
+1. 선택한 판본의 `library/START.html`을 브라우저에서 열고, 화면이 만든 명령은 **그 판본의 `library/` 폴더**에서 실행하세요. [지원 환경](library/docs/support.md)
 2. CSV 원장과 UTF-8 Markdown 보고서 사본을 준비합니다. **직접 검산 → 자기 CSV 연결**에서 원장을 열고 ID·집단·판정·포함 범위를 지정해 매핑을 저장합니다. [CSV 연결 안내](docs/getting-started.md#내-csv-연결)
 3. `library/`에서 생성한 명령을 실행합니다. 원자료로 확인한 오류만 사본에서 고치고 같은 명령으로 재검산합니다.
 4. 다음 회차에는 새 원장의 기준과 포함·제외 행 수를 확인합니다. 매핑 비교에서 `no_selected_rows`가 나오면 포함 범위를 다시 확인하세요. 기준이 같으면 매핑을 재사용하고, 달라지면 새 이름으로 저장합니다. [이전 매핑 비교](library/docs/report-check.md#자기-csv-연결과-다음-회차-재사용)

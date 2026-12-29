@@ -132,6 +132,18 @@ python -B scripts/report_check.py research examples/first-report/research/raw.js
 
 이미 발급한 `results.json`과 ID가 붙은 `report.md`도 지원한다. 다른 계획을 지정하거나 보고서 ID가 다르면 중단한다. 임의 표 머리글·새 집단 정의·근거 행 제출 등 고급 옵션은 기존 `research_claims.py`를 사용한다. 이 명령이 해당 옵션까지 자동 추론하지 않는다.
 
+## START 입력 확인 / Verify preview inputs
+
+`report_check.py table RAW.csv COPY.md --mapping RULES.json --preview-sha256 CSV_SHA256 MAPPING_SHA256`는 화면에서 고른 원장과 매핑 바이트를 확인합니다. 파일 불일치와 전부 제외된 원장은 종료 2입니다. 인계용 `--format status`는 기존 네 필드만 출력합니다. 상세 오류와 복구 안내는 로컬 summary 또는 brief로 확인하세요. 수치가 다른 전체 분모·분자 문장은 로컬 summary/json의 `aggregate_clauses`에 정규화된 구절 번호·본문과 기대 수치가 나타납니다.
+
+The optional pair of digests checks exact bytes for the records and mapping. The report copy can be corrected between runs. Exit 2 covers input mismatches and all-excluded input on this route. Header-only inputs and selected records with no valid outcomes can still be checked. Status-only output keeps its four fields. Local summary/json includes `aggregate_clauses` for supported aggregate mismatches, with one-based normalized clause positions, text and expected counts.
+
+### 로컬 회귀 기록 / Local regression record
+
+Windows에서 `python -X utf8 -B tools/test_integrity.py`를 저장소 루트에서 실행합니다. 동봉된 한글·영문 합성 예제에서 첫 회차의 잘못된 분모를 사본에서 교정하고 같은 명령으로 일치를 확인했습니다. 둘째 회차는 기존 매핑을 재사용하고 정상 본문을 보존했습니다.
+
+The optional browser regression uses an environment with Playwright, Chrome and PowerShell 7. From the repository root run `python -X utf8 -B tools/test_browser_preview.py`. It opens the local START page at 360 px in Korean and English, downloads a new mapping, loads a saved one, and runs the displayed command in PowerShell. It checks file swaps, unavailable rates, excluded rows and recovery. Browser automation measures application behavior. Human task completion time is unmeasured.
+
 ## Handoff
 
 In 0.3.44, select **Status only for handoff** or use `--format status` with table or research. Share just the four JSON fields (scope, status, exit_code, complete) where permitted. No input identity or signature is included. Keep command history, paths, detailed output, mappings and logs private. Status mode excludes `--on-match`. Use `brief` locally for corrections. A complete check can still find errors. Require exit 0 and `match` for supported claims. Resolve missing or unparsed claims separately. Choose distinct group labels and method names after case, whitespace and Unicode normalization. Keep source files intact.
