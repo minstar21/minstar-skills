@@ -2,23 +2,25 @@
 
 **연구자와 행정 담당자를 위한 보고서 검산 도구** · [English](README.en.md)
 
-[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) · [0.3.43 전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [시작본 SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45) · [전체본 체크섬](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
-
-**0.3.45** · [이전 매핑 비교](library/docs/report-check.md#자기-csv-연결과-다음-회차-재사용)는 규칙이 달라진 항목과 포함·제외 행 수를 표시합니다. 원장의 행이 모두 빠지면 범위를 다시 확인하세요. [인계용 판정](library/docs/report-check.md#인계용-판정)은 지원 항목의 검사 결과를 전달합니다.
-
-경량 시작본을 한 번 풀고 브라우저에서 [`library/START.html`](library/START.html)을 엽니다. 자기 원장과 보고서 사본을 연결하고 **`library/` 폴더**에서 검산 명령을 실행하세요. 확인된 오류만 사본에서 고치고 같은 명령으로 다시 검사합니다. 로컬 검산에는 Python만 필요합니다. 0.3.43 전체본에는 당시 평가와 감사 기록이 들어 있습니다.
-
-**부적합 4건의 분모 오류**　초안 **4/16 (25.00%)** → 심사대기 2건 제외 → 사본 **4/14 (28.57%)** → 같은 명령으로 `match`. 동관과 서관은 모두 40.00%로 공동 1위입니다. 이 문장은 그대로 둡니다.
-
-[내 CSV 연결](docs/getting-started.md#내-csv-연결) · [연구 JSON 검산](library/docs/input-compatibility.md) · [지원 환경](library/docs/support.md) · [연구·행정 적용 예시](docs/first-use-examples.md) · [피드백 양식](.github/ISSUE_TEMPLATE/first-use.md)
+[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) · [0.3.43 전체본·평가 기록](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [시작본 SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45) · [전체본 체크섬](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
 
 ## 바로 시작
 
-| 목적 | 첫 작업 |
+1. 0.3.45 시작본 ZIP을 한 번 풀고 브라우저에서 [`library/START.html`](library/START.html)을 엽니다. 직접 검산은 Python으로 로컬에서 실행합니다. [지원 환경](library/docs/support.md)
+2. CSV 원장과 UTF-8 Markdown 보고서 사본을 준비합니다. **직접 검산 → 자기 CSV 연결**에서 원장을 열고 ID·집단·판정·포함 범위를 지정해 매핑을 저장합니다. [CSV 연결 안내](docs/getting-started.md#내-csv-연결)
+3. `library/`에서 생성한 명령을 실행합니다. 원자료로 확인한 오류만 사본에서 고치고 같은 명령으로 재검산합니다.
+4. 다음 회차에는 새 원장의 기준과 포함·제외 행 수를 확인합니다. 매핑 비교에서 `no_selected_rows`가 나오면 포함 범위를 다시 확인하세요. 기준이 같으면 매핑을 재사용하고, 달라지면 새 이름으로 저장합니다. [이전 매핑 비교](library/docs/report-check.md#자기-csv-연결과-다음-회차-재사용)
+
+[AI 시작 프롬프트](#도구별-시작-프롬프트) · [프로젝트 설치 미리보기](docs/getting-started.md#프로젝트-설치) · [연구·행정 예시](docs/first-use-examples.md)
+
+### 검산 범위
+
+| 입력 | 지원하는 검산 |
 |---|---|
-| 원장과 보고서의 수치 대조 | 아래 명령 또는 내려받은 [START.html](library/START.html)의 **직접 검산** |
-| AI와 이번 보고서만 검토 | [시작 프롬프트](#도구별-시작-프롬프트)로 필요한 본문만 읽기 |
-| 팀 프로젝트에서 반복 사용 | [설치 미리보기 → 적용 → 상태 확인](docs/getting-started.md#프로젝트-설치) |
+| **CSV + 보고서 사본** | 정의한 집단·판정·범위의 건수, 분모, 비율, 공동 순위, 미산출 |
+| **연구 JSON + 연구계획 + 보고서 사본** | 지정한 방법과 집단의 사례별 전후 판정에서 계산한 수치. [연구 JSON 안내](library/docs/input-compatibility.md) |
+
+`match`는 지원 항목이 일치했다는 뜻입니다. 미지원 문장과 인과 해석은 따로 검토하세요. 본문만 검사했다면 별도 표·차트도 확인한 뒤 제출 여부를 판단하세요. 결과만 전달할 때는 [인계용 판정](library/docs/report-check.md#인계용-판정)을 사용합니다.
 
 ### 첫 검산과 다음 회차
 
@@ -42,7 +44,7 @@ python -X utf8 -B scripts/report_check.py table work/source-1.csv work/report-1.
 python -X utf8 -B scripts/report_check.py table work/source-2.csv work/report-2.md --mapping work/mapping.json --lang ko --format summary
 ```
 
-정상 출력은 `match`, 2/10, 서관 50.00%입니다. 두 문단을 그대로 둡니다. 종료 `2`가 나오면 [입력 오류와 미지원 구절](library/docs/report-check.md)을 구분하세요. 본문 검사에서는 별도 표·차트, 인과 해석, 업무 규칙 자체를 확인하지 않습니다.
+정상 출력은 `match`, 2/10, 서관 50.00%입니다. 두 문단을 그대로 둡니다. 종료 `2`가 나오면 [입력 오류와 미지원 구절](library/docs/report-check.md)을 구분하세요.
 
 ## 도구별 시작 프롬프트
 
@@ -97,6 +99,6 @@ Codex·Gemini·Claude에서 같은 프롬프트를 사용합니다. 새 프로�
 
 [피드백 양식](.github/ISSUE_TEMPLATE/first-use.md)에 자기 자료의 첫 검산 결과, 다음 회차 재사용 여부, 막힌 단계와 실제 결과를 적어 주세요. 다음 회차가 아직 없다면 표시하고, 오류 재현에는 작은 합성 자료를 사용하세요. 일반 질문은 [Issues](https://github.com/minstar21/minstar-skills/issues)로 받습니다.
 
-설치·자료 연결·검산·재사용 과정에서 재현된 오류, 지원 환경 변경, 보안 문제를 우선합니다. 기존 안내와 스킬을 먼저 보완하고, 새 기능은 반복 수요가 확인되면 검토합니다.
+유지보수는 재현 가능한 설치·자료 연결·검산·재사용 문제, 지원 환경 변경, 보안 문제를 우선합니다. 반복해서 보고된 문제가 기존 안내나 스킬로 해결되지 않으면 기능 추가를 검토합니다.
 
 [취약점 비공개 제보](SECURITY.md) · [배포와 해시](PUBLICATION.md#release-checklist) · [MIT](LICENSE) · [저작권 고지](NOTICE.md)

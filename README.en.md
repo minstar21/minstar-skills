@@ -2,23 +2,25 @@
 
 **Check a research or administrative report against your own records.** [한국어](README.md)
 
-[Starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) · [0.3.43 full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Starter SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45) · [Full ZIP checksums](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
-
-**0.3.45** · [Compare mappings before reuse](library/docs/report-check.md#handoff) and check selected and excluded rows. Review the scope if every input row is excluded. [Status-only handoff](library/docs/report-check.md#handoff) reports the result for supported claims.
-
-Extract the starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Connect your records and a report copy, then run the checker command from **`library/`**. Fix confirmed errors in the copy and rerun the same command. Local checks only require Python. The 0.3.43 full ZIP includes its archived evaluation and audit records.
-
-**QC example**　The draft says **3/12 (25.00%)**. Exclude two pending specimens and correct the copy to **3/10 (30.00%)**. Run the same check for `match`. Keep the correct Cedar result of 50.00%.
-
-[Your CSV](docs/getting-started.en.md#your-csv) · [Research JSON](library/docs/input-compatibility.md#english) · [Supported environments](library/docs/support.md) · [Research and administration examples](docs/first-use-examples.md#english) · [Feedback form](.github/ISSUE_TEMPLATE/first-use.md) · [Team adoption](docs/team-adoption.md#english) · [Data handling](SECURITY.md#english)
+[Starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) · [0.3.43 full archive](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [Starter SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45) · [Full ZIP checksums](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
 
 ## First task
 
-| Goal | Start here |
+1. Extract the 0.3.45 starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Run the local checker with Python. [Supported environments](library/docs/support.md)
+2. Prepare the source CSV and a UTF-8 Markdown copy of the report. Select **English → Check a report → Connect your CSV**. Open the CSV, set the ID, group, outcome, and scope, then save the mapping. [Connect your CSV](docs/getting-started.en.md#your-csv)
+3. Run the generated command from `library/`. Correct only errors confirmed against the source, then rerun the same command on the copy.
+4. For the next batch, confirm the definitions and review the selected and excluded rows. If the mapping comparison returns `no_selected_rows`, review the scope. Reuse the mapping when the rules still apply. Save it under a new name when they change. [Compare saved mappings](library/docs/report-check.md#handoff)
+
+[AI starter prompt](#starter-prompts-by-host) · [Preview project installation](docs/getting-started.en.md#install-a-project-copy) · [Research and administration examples](docs/first-use-examples.md#english)
+
+### Checked scope
+
+| Input | Supported checks |
 |---|---|
-| Verify counts | Use the commands below or open [START.html](library/START.html) locally and choose English |
-| Work with AI once | [Read the relevant skill](#starter-prompts-by-host) |
-| Keep instructions for repeated use | [Preview, install and check status](docs/getting-started.en.md#install-a-project-copy) |
+| **CSV + report copy** | Counts, denominators, rates, tied rankings, and unavailable rates for the mapped groups, outcomes, and scope |
+| **Research JSON + study plan + report copy** | Figures calculated from paired outcomes for the specified methods and cohort. [Research JSON guide](library/docs/input-compatibility.md#english) |
+
+`match` confirms agreement on supported claims. Review unsupported text and causal claims separately. If you checked report text only, verify any separate tables or charts before deciding whether to submit. Use [status-only handoff](library/docs/report-check.md#handoff) to share the check result.
 
 ### First correction and reuse
 
@@ -42,7 +44,7 @@ python -X utf8 -B scripts/report_check.py table work/source-1.csv work/report-1.
 python -X utf8 -B scripts/report_check.py table work/source-2.csv work/report-2.md --mapping work/mapping.json --lang en --format summary
 ```
 
-Expect `match`, 3/12 and Maple at 50.00%. Leave both paragraphs intact. Exit `2` calls for [input or unsupported text review](library/docs/report-check.md#english). A text check excludes separate charts, tables, causal interpretations and the validity of your definitions.
+Expect `match`, 3/12 and Maple at 50.00%. Leave both paragraphs intact. Exit `2` calls for [input or unsupported text review](library/docs/report-check.md#english).
 
 ## Starter prompts by host
 
@@ -91,10 +93,12 @@ Start with the missing procedure only. Research review covers study design and i
 
 [Scope and commands](library/docs/report-check.md#english) · [Evaluation index](docs/evaluation-summary.md) · [Design rationale](docs/product-overview.md). AI comparisons include wins, ties and losses. Gemini and Claude file layouts were checked. Native activation and human benefits remain unmeasured.
 
+[Team adoption](docs/team-adoption.md#english) · [Data handling](SECURITY.md#english)
+
 ## Feedback and maintenance
 
 Use the [feedback form](.github/ISSUE_TEMPLATE/first-use.md) to record the result of checking your own data, whether you reused Minstar for the next batch, and where you got stuck. Say if the next batch has yet to arrive. Use a small synthetic example to reproduce a problem. For other questions, use [Issues](https://github.com/minstar21/minstar-skills/issues).
 
-Maintenance prioritizes reproducible problems with installation, data connection, checking or reuse, as well as changes to supported environments and security issues. We improve existing guides and skills first and consider new features when several users report the same need.
+Maintenance prioritizes reproducible problems with installation, data connection, checking or reuse, as well as changes to supported environments and security issues. We consider new features when a recurring problem remains after improving the existing guidance or skills.
 
 [Private security reporting](SECURITY.md) · [Release checks](PUBLICATION.md#release-checklist) · [MIT](LICENSE) · [Notices](NOTICE.md)
