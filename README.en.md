@@ -6,9 +6,12 @@
 
 ## First task
 
-In this local patch, START checks that the command reads the selected CSV and mapping. [Recover from a mismatch or an empty selection](docs/getting-started.en.md#local-patch--verify-selected-files)
+| Version | How to start |
+|---|---|
+| **Current main** | Extract the [main source ZIP](https://github.com/minstar21/minstar-skills/archive/refs/heads/main.zip) or clone the repository. Commands from START use `--preview-sha256` to check that the CSV and mapping read by the checker match your selections. [File checks and recovery](docs/getting-started.en.md#verify-selected-files-on-main) |
+| **0.3.45 starter ZIP** | Use the START page and checker included in your download. This version does not support the file digest option. [0.3.45 instructions](https://github.com/minstar21/minstar-skills/blob/skills-v0.3.45/docs/getting-started.en.md) |
 
-1. Extract the 0.3.45 starter ZIP once and open [`library/START.html`](library/START.html) in your browser. Run the local checker with Python. [Supported environments](library/docs/support.md)
+1. Open `library/START.html` from your chosen version in a browser. Run the generated command **from that version’s `library/` folder**. [Supported environments](library/docs/support.md)
 2. Prepare the source CSV and a UTF-8 Markdown copy of the report. Select **English → Check a report → Connect your CSV**. Open the CSV, set the ID, group, outcome, and scope, then save the mapping. [Connect your CSV](docs/getting-started.en.md#your-csv)
 3. Run the generated command from `library/`. Correct only errors confirmed against the source, then rerun the same command on the copy.
 4. For the next batch, confirm the definitions and review the selected and excluded rows. If the mapping comparison returns `no_selected_rows`, review the scope. Reuse the mapping when the rules still apply. Save it under a new name when they change. [Compare saved mappings](library/docs/report-check.md#handoff)

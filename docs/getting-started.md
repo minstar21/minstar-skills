@@ -4,9 +4,9 @@
 
 ## 내 CSV 연결
 
-0.3.45를 이미 받았다면 동봉된 `library/START.html`을 여세요. [인계용 판정](../library/docs/report-check.md#인계용-판정)도 여기에서 선택할 수 있습니다.
+main 소스를 받은 경우 그 안의 `library/START.html`을 열고 같은 `library/`에서 명령을 실행하세요. 0.3.45 시작본을 사용 중이면 [그 판본의 안내](https://github.com/minstar21/minstar-skills/blob/skills-v0.3.45/docs/getting-started.md)를 따르세요.
 
-[경량 시작본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.45/minstar-skills-start.zip) 또는 [전체본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip)을 받아 **한 번만** 풉니다. 탐색기에서 `library`를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. `scripts/report_check.py`가 이 폴더 아래에 있습니다. Windows x64 · Python 3.12.12 기준입니다.
+Windows 탐색기에서 main 소스의 `library` 폴더를 열고 주소 표시줄에 `powershell`을 입력한 뒤 Enter를 누릅니다. 이 폴더 아래에 `scripts/report_check.py`가 있습니다. 아래 예시는 Windows x64와 Python 3.12.12 기준입니다.
 
 ```text
 Minstar/library/START.html          열 연결과 명령 미리보기
@@ -30,7 +30,7 @@ python -X utf8 -B scripts/report_check.py table 'C:/work/my-review/source-1.csv'
 
 [명령만으로 연결하는 방법](../library/docs/report-check.md) · [한영 두 회차 예제](../library/examples/csv-reuse/README.md)
 
-## 로컬 패치 · 선택 파일 확인
+## main에서 선택 파일 확인
 
 이 체크아웃의 START가 만든 명령은 선택한 CSV와 매핑의 SHA-256을 함께 전달합니다. 새 매핑은 다운로드한 파일을 그대로 사용하세요. 파일 경로를 바꾸더라도 실제 내용이 미리보기와 일치해야 합니다. 파일이 다르면 경로를 고치거나 변경된 파일을 화면에서 다시 열고 연결을 확인하세요. 보고서 사본은 오류를 수정한 뒤 같은 명령으로 재검산합니다.
 
