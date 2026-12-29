@@ -20,7 +20,7 @@
 
 Host/account details and current official links: [runtime compatibility](runtime-compatibility.md). File-copy success, native activation and observed task quality are separate claims.
 
-**Public downloads / 공개 배포본** · [0.3.44 starter](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.44) · [0.3.43 full archive](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43). See [RELEASE.json](../RELEASE.json) for this copy’s version. Existing downloads do not receive candidate fixes automatically.
+**Public downloads / 공개 배포본** · [0.3.45 starter](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.45) · [0.3.43 full archive](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43). See [RELEASE.json](../RELEASE.json) for this copy’s version. Existing downloads do not update automatically.
 
 `minstar21` maintains the skills and local tools. No hosted service, automatic update or response-time SLA is provided.
 

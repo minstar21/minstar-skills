@@ -6,9 +6,8 @@ from itertools import islice
 import json
 from pathlib import Path
 import sys
-import tempfile
 
-from report_mapping import adapt_csv
+from report_mapping import adapt_csv, mapping_rules
 from research_sources import read_source
 
 
@@ -44,9 +43,34 @@ def inspect_rows(reader, encoding, delimiter, max_values):
 
 
 def validate(source, mapping):
-    # The existing converter owns source validation and ID/filter semantics.
-    with tempfile.TemporaryDirectory(prefix="minstar-csv-preview-") as temporary:
-        return adapt_csv(Path(source), mapping, Path(temporary) / "native")
+    return adapt_csv(Path(source), mapping)
+
+
+def compare_mappings(source, previous_path, current_path):
+    changes = []
+    rows = None
+    status = "invalid_previous_mapping"
+    try:
+        previous = mapping_rules(read_source(previous_path))
+        status = "invalid_current_mapping"
+        mapping = read_source(current_path)
+        current = mapping_rules(mapping)
+        changes = [key for key in current if current[key] != previous[key]]
+        status = "invalid_source"
+        receipt = validate(source, mapping)
+        rows = {"input": receipt["input_record_count"], "selected": receipt["record_count"],
+                "excluded": receipt["excluded_record_count"]}
+        status = "changed" if changes else "same_rules"
+        if status == "same_rules" and rows["input"] and not rows["selected"]:
+            status = "no_selected_rows"
+    except (OSError, ValueError, csv.Error):
+        # Comparison output is safe to share without paths, labels or cell values.
+        pass
+    result = {"status": status, "changes": changes}
+    if rows is not None:
+        result["rows"] = rows
+    print(json.dumps(result))
+    return 0 if status == "same_rules" else 2
 
 
 def make_mapping(args):
@@ -88,6 +112,8 @@ def main(argv=None):
         command.add_argument("--delimiter", choices=(",", "\t", ";"), default=",")
         if action == "inspect":
             command.add_argument("--mapping", type=Path, help="validate this CSV using saved rules (mapping encoding/delimiter take precedence)")
+            command.add_argument("--previous-mapping", type=Path,
+                                 help="compare previous rules with --mapping and validate this CSV; show change categories and row counts")
             preview = command.add_mutually_exclusive_group()
             preview.add_argument("--max-values", type=int, help="show up to N raw values per column (default: no cell values)")
             preview.add_argument("--all-values", action="store_true", help="explicitly print every distinct value; can produce large output")
@@ -105,6 +131,12 @@ def main(argv=None):
             command.add_argument("--where", action="append", default=[], help="COLUMN=VALUE; AND between columns, OR within one column")
             command.add_argument("--output", required=True, type=Path, help="new mapping JSON; existing files are never replaced")
     args = parser.parse_args(argv)
+    if args.action == "inspect" and args.previous_mapping is not None:
+        if args.mapping is None:
+            parser.error("--previous-mapping requires --mapping")
+        if args.max_values is not None or args.all_values:
+            parser.error("--previous-mapping cannot be combined with value previews")
+        return compare_mappings(args.source, args.previous_mapping, args.mapping)
     try:
         if args.action == "inspect" and args.max_values is not None and args.max_values < 1:
             raise ValueError("max-values must be positive")
