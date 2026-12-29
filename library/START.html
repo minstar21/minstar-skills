@@ -19,13 +19,15 @@ details{border-top:1px solid #c6d3cb;margin-top:24px;padding-top:8px}.language{m
 <p class="route"><a href="#csv-setup" data-i18n="csvRoute">CSV 연결 시작</a> · <a href="docs/input-compatibility.md" data-i18n="jsonRoute">연구 JSON·다른 지원 입력 확인</a></p>
 <p class="example"><strong data-i18n="caseTitle"></strong><br><span data-i18n="caseText"></span> <a id="walkthrough" href="../README.md" data-i18n="caseLink"></a></p>
 <section id="csv-setup"><h2 data-i18n="connectCsv">자기 CSV 연결</h2>
-<p>파일은 이 화면에서만 읽습니다. ID·집단·판정과 분석 범위를 직접 지정하세요. / Files stay local. Choose ID, group, outcome and scope explicitly.</p>
+<p>이 화면은 파일을 기기에서 읽습니다. 집단·판정 값은 화면에 표시됩니다. 자료·경로·매핑은 사용 승인을 받은 AI에만 제공하세요.<br>Files stay local on this page. Group and outcome values appear on screen. Share records, paths and mappings only with an approved AI service.</p>
 <div class="fields"><label>원자료 / CSV<input type="file" id="csv-file" accept=".csv,.tsv,.txt"></label>
 <label>인코딩 / Encoding<select id="csv-encoding"><option value="utf-8-sig">UTF-8 (BOM allowed)</option><option value="utf-8">UTF-8 (exact)</option><option value="cp949">CP949</option></select></label>
 <label>구분자 / Delimiter<select id="csv-delimiter"><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label></div>
 <label>기존 매핑 재사용 / Load saved mapping<input type="file" id="csv-mapping" accept=".json"></label>
 <button type="button" id="csv-new">새 연결 설정 / New connection</button>
+<small id="csv-error" role="alert"></small>
 <div id="csv-controls" hidden><div class="fields"><label>ID<select id="csv-id"></select></label><label>집단 / Group<select id="csv-group"></select></label><label>판정 / Outcome<select id="csv-status"></select></label></div>
+<small>추천 열과 실제 업무 기준을 대조하세요. 기존 매핑은 원본 경로로 검산하세요. / Confirm the suggested columns and rules. Use the original file path for a saved mapping.</small>
 <p>보고할 집단 / Reported groups (체크 해제한 집단은 제외 / unchecked groups are excluded)</p><div id="csv-groups"></div>
 <label>현재 자료에 0건인 집단 추가 / Add groups with zero current rows (한 줄에 하나 / one per line)<textarea id="csv-extra-groups" rows="2"></textarea></label>
 <p>판정 값의 뜻 / Meaning of each outcome</p><div id="csv-statuses"></div>
@@ -35,6 +37,8 @@ details{border-top:1px solid #c6d3cb;margin-top:24px;padding-top:8px}.language{m
 <p>미산출은 유효 판정이 0건일 때 표시됩니다. 전체 진척률·인과 효과·임의 지표는 이 매핑으로 검증하지 않습니다. / Missing rates have no valid outcomes. This mapping checks binary outcomes, not overall progress, causal effects or arbitrary metrics.</p>
 <pre id="csv-result" role="status" aria-live="polite"></pre>
 <div class="fields"><label>실제 CSV 경로 / Actual CSV path<input id="csv-source-path" placeholder="C:/work/my-review/source-1.csv"></label><label>저장한 매핑 경로 / Saved mapping path<input id="csv-mapping-path" value="mapping.json"></label><label>보고서 사본 경로 / Report copy path<input id="csv-report-path" placeholder="C:/work/my-review/report-1.md"></label></div>
+<label><input type="checkbox" id="csv-status-only">인계용 판정만 출력 / Status only for handoff</label>
+<small>오류 위치와 집계값은 이 선택을 해제하고 로컬에서 확인하세요. / Clear this option to see diagnostics and counts locally.</small><br>
 <small data-i18n="csvPaths">파일명만 표시되면 실제 경로로 바꾸세요. library/에서 PowerShell을 열어 실행하세요.</small><pre id="csv-command"></pre><small>사본의 오류만 고쳐 같은 명령을 다시 실행하세요. 다음 회차의 열·집단·판정 뜻이 달라지면 새 연결 설정을 선택하세요. / Fix the copy and rerun. Use New connection if column, group or outcome meanings change.</small></div>
 <p><a href="docs/report-check.md">검산 사용법 / Checker guide</a> · <a href="examples/unit-audit/index.html" data-i18n="open">오프라인 CSV 검산 열기</a></p></section>
 </details>

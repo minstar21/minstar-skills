@@ -1,9 +1,7 @@
 """Check a report against local research JSON or explicitly mapped inspection CSV."""
 import argparse
 import csv
-import contextlib
 import hashlib
-import io
 import json
 from pathlib import Path
 import sys
@@ -15,7 +13,7 @@ from data_report_claims import diagnostic_result, normalize, report_diagnostics
 import research_claims
 from report_mapping import adapt_csv
 from research_export import export_audio_text
-from research_sources import read_source
+from research_sources import print_status, read_source
 
 
 def research(args, work):
@@ -50,6 +48,7 @@ def source_facts(counts, total):
 
 
 def administration(args, work):
+    before = verification_fingerprint(args) if args.format == "summary" else None
     receipt = None
     if args.source.is_dir():
         if args.mapping:
@@ -66,16 +65,18 @@ def administration(args, work):
     observed = data_report.load_bundle(args.report) if bundle else None
     text = observed['report.md'] if bundle else args.report.read_text(encoding='utf-8-sig')
     conclusions = {}
-    canonical = data_report.report_paragraph(counts, total, args.lang)
+    canonical = expected['report.md'] if bundle else data_report.report_paragraph(counts, total, args.lang)
     # Generated names can contain ambiguous list delimiters; retain the exact-text shortcut.
     details = (diagnostic_result([], [], []) if normalize(text) == normalize(canonical) else
                report_diagnostics(text, counts, total, args.lang, data_report.percent, conclusions))
     marks = {}
     if bundle:
-        other_errors = [error for error in data_report.validate(expected, observed, counts, total,
-                        args.lang, marks) if not error.startswith('report.')]
+        other_errors = data_report.validate_assets(expected, observed, marks)
         details = diagnostic_result(details['errors'], other_errors + details['calculation_errors'],
                                     details['unsupported'])
+    if args.format == 'status':
+        print_status('bundle' if bundle else 'report-text', details['status'], details['exit_code'], details['complete'])
+        return details['exit_code']
     # The legacy parser list remains available through data_report.report_errors.
     # Public diagnostics identify unknown prose explicitly instead of calling it a false conclusion.
     details['errors'] = details['calculation_errors'] + (['report.unsupported'] if details['unsupported'] else [])
@@ -85,7 +86,17 @@ def administration(args, work):
     result = {'scope': 'bundle' if bundle else 'report-text', 'charts_checked': bundle,
               'summary_checked': bundle, 'mapping': receipt, **details, 'next_action': action,
               'facts': source_facts(counts, total)}
-    if args.format == 'json':
+    if args.format == 'summary':
+        if verification_fingerprint(args) != before:
+            raise ValueError('Inputs changed during check; verification receipt not issued.')
+        result.pop('mapping')
+        result['fingerprint'] = before
+        if receipt:
+            result['rows'] = {key: receipt[name] for key, name in (
+                ('input', 'input_record_count'), ('selected', 'record_count'),
+                ('excluded', 'excluded_record_count'), ('unique_ids', 'unique_ids'))}
+        print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+    elif args.format == 'json':
         print(json.dumps(result, ensure_ascii=False))
     else:
         if receipt is not None:
@@ -109,9 +120,8 @@ def administration(args, work):
                 else:
                     print(f"  missing: {item['missing']}")
         if result['status'] == 'match':
-            print('[]')
-            print('[다음 단계] 확인한 보고서를 그대로 제출하고 근거는 제출 기록에 적으세요.' if args.lang == 'ko' else
-                  '[Next] Submit the checked report as it is; keep supporting evidence in the submission record.')
+            print('[일치] 지원 항목이 원자료와 일치합니다.' if args.lang == 'ko' else
+                  '[Match] Supported claims agree with the records.')
     return details['exit_code']
 
 
@@ -136,37 +146,6 @@ def verification_fingerprint(args):
     return hashlib.sha256(payload.encode('utf-8')).hexdigest()
 
 
-def verification_summary(args, work):
-    before = verification_fingerprint(args)
-    output = io.StringIO()
-    args.format = 'json'
-    try:
-        with contextlib.redirect_stdout(output):
-            code = administration(args, work)
-    finally:
-        args.format = 'summary'
-    if code not in (0, 1, 2):
-        return code
-    if verification_fingerprint(args) != before:
-        raise ValueError('Inputs changed during check; verification receipt not issued.')
-    details = json.loads(output.getvalue())
-    bundle = args.report.is_dir()
-    result = {'scope': 'bundle' if bundle else 'report-text', 'exit_code': code,
-              'summary_checked': bundle, 'charts_checked': bundle,
-              'errors': details['errors'] if isinstance(details, dict) else details,
-              'fingerprint': before}
-    if isinstance(details, dict):
-        result.update({key: details[key] for key in
-                       ('status', 'complete', 'calculation_errors', 'unsupported', 'next_action', 'facts') if key in details})
-    mapping = details.get('mapping') if isinstance(details, dict) else None
-    if mapping:
-        result['rows'] = {key: mapping[name] for key, name in (
-            ('input', 'input_record_count'), ('selected', 'record_count'),
-            ('excluded', 'excluded_record_count'), ('unique_ids', 'unique_ids'))}
-    print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
-    return code
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest='kind', required=True)
@@ -176,17 +155,19 @@ def main(argv=None):
         command.add_argument('report', type=Path, help='report copy; table also accepts a native report bundle')
         command.add_argument('--plan' if kind == 'research' else '--mapping', type=Path)
         command.add_argument('--lang', choices=('ko', 'en'), default='ko')
-        command.add_argument('--format', choices=('brief', 'json', 'summary') if kind == 'table'
-                            else ('brief', 'json'), default='brief')
+        formats = ['brief', 'json', 'status'] + (['summary'] if kind == 'table' else [])
+        command.add_argument('--format', choices=formats, default='brief',
+                             help='status returns only scope, status, exit_code and complete')
         command.add_argument('--on-match', nargs=argparse.REMAINDER,
                              help='run this explicit local argv only after exit 0; must be last (no shell)')
     args = parser.parse_args(argv)
     if args.on_match == []:
         parser.error('--on-match requires a local command')
+    if args.format == 'status' and args.on_match:
+        parser.error('--format status cannot include completion command output')
     try:
         with tempfile.TemporaryDirectory(prefix='minstar-report-check-') as temporary:
-            operation = (verification_summary if args.format == 'summary' else
-                         research if args.kind == 'research' else administration)
+            operation = research if args.kind == 'research' else administration
             code = operation(args, Path(temporary))
         if code == 0 and args.on_match:
             # Only explicit caller argv is executable; report/mapping data never is.
@@ -194,11 +175,15 @@ def main(argv=None):
             try:
                 subprocess.run(args.on_match, check=True)
             except (OSError, subprocess.CalledProcessError) as error:
-                print(f'Completion command failed: {error}', file=sys.stderr)
+                reason = f'exit {error.returncode}' if isinstance(error, subprocess.CalledProcessError) else type(error).__name__
+                print(f'Completion command failed: {reason}', file=sys.stderr)
                 return 2
         return code
     except (OSError, ValueError, csv.Error) as error:
-        print(str(error), file=sys.stderr)
+        if args.format == 'status':
+            print_status('research' if args.kind == 'research' else 'table', 'invalid_input', 2, False)
+        else:
+            print(str(error), file=sys.stderr)
         return 2
 
 

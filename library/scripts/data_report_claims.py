@@ -243,11 +243,17 @@ def report_diagnostics(text, counts, total, lang, percent, conclusion_issues=Non
                 )
                 if fields.get("each") and region_count < 2:
                     pronouns_agree = False
-                if regions is None or not rates_agree or not tie_agrees or not pronouns_agree:
-                    invalid_claims.add(kind)
+                if not regions or region_count != len(regions) or not rates_agree or not tie_agrees or not pronouns_agree:
+                    if kind == "zero":
+                        invalid_claims.add("group_rate")
+                        if regions and conclusion_issues is not None:
+                            conclusion_issues.setdefault("group_rates", {}).update({
+                                name: percent(row.rate) for name, row in counts.values()
+                                if normalize(name).casefold() in regions})
+                    else:
+                        invalid_claims.add(kind)
                 else:
-                    # Repeating a true sentence adds no new claim. A duplicate
-                    # name inside one list remains visible as a malformed list.
+                    # Repeating a true sentence adds no new claim.
                     observed[kind] |= Counter({name: amount for name, amount in regions.items()
                                               if kind != 'zero' or actual_rates[name] == 0})
             break

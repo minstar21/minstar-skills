@@ -21,7 +21,7 @@ def inspect(path, plan=None, lang='ko'):
             raise ValueError('--plan applies only to paired JSON input.')
         if not all((path / name).is_file() for name in ('regions.csv', 'inspections.csv')):
             return result
-        aggregate(path, 'en')  # Reuse the actual supported schema and count rules.
+        aggregate(path, lang)  # Reuse the actual supported schema and count rules.
         result.update(status='ready', kind='inspection-csv',
                       next='Provide the report bundle (summary.csv, figure.svg, report.md); check a copy.',
                       commands=[['python', 'scripts/data_report.py', 'check', str(path), 'REPORT_BUNDLE', '--lang', lang, '--format', 'brief']])

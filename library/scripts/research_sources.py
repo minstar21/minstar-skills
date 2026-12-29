@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import unicodedata
 
 
 LABELS = ("target", "other", "hold", "missing")
@@ -49,6 +50,11 @@ def read_source(path):
     return parse_source(text)
 
 
+def print_status(scope, status, code, complete):
+    """Only fixed labels, a process code and coverage. No source or diagnostic fields."""
+    print(json.dumps({"scope": scope, "status": status, "exit_code": code, "complete": complete}))
+
+
 def fact(numerator, denominator, evidence):
     return {"numerator": numerator, "denominator": denominator, "evidence": evidence}
 
@@ -73,11 +79,23 @@ def ledger_facts(data):
     return {"sample": sample, "progress": progress}
 
 
+def normalize(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def check_method_names(names, selected):
+    for name in names:
+        if name not in selected and normalize(name) in selected.values():
+            raise ValueError("Use distinct method names. Another method matches a selected label.")
+
+
 def indexed_labels(rows, before, after, cohort):
     """Yield native row positions, IDs and paired labels in the selected cohort."""
     if not isinstance(rows, list):
         raise ValueError("rows: expected a JSON array")
     seen = set()
+    selected = {name: normalize(name) for name in (before, after)}
+    checked = set(selected)
     for i, value in enumerate(rows):
         row = mapping(value, f"rows[{i}]")
         key = row.get("id")
@@ -88,6 +106,9 @@ def indexed_labels(rows, before, after, cohort):
         if alignment not in ("accepted", "uncertain"):
             raise ValueError(f"rows[{i}].alignment: expected accepted or uncertain")
         labels = mapping(row.get("labels"), f"rows[{i}].labels")
+        if not labels.keys() <= checked:
+            check_method_names(labels.keys() - checked, selected)
+            checked.update(labels)
         left, right = labels.get(before), labels.get(after)
         if left not in LABELS or right not in LABELS:
             raise ValueError(f"rows[{i}].labels: a selected arm is absent or has an unknown label")
@@ -146,6 +167,7 @@ def audio_facts(data, before, after, cohort):
     summary = mapping(data[cohort], cohort) if cohort in data else {}
     if not rows:
         arms = mapping(summary.get("arms"), f"{cohort}.arms")
+        check_method_names(arms, {name: normalize(name) for name in (before, after)})
         if before not in arms or after not in arms:
             raise ValueError("Empty rows need a native arms summary identifying both selected arms")
     baseline, result = Counter(), Counter()
