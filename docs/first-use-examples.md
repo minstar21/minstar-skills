@@ -4,7 +4,7 @@
 
 ## 한국어
 
-Minstar Skills 0.3.43-docs.1로 제출 전 보고서의 숫자 한 곳부터 확인해 보세요. [경량 시작본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43-docs.1/minstar-skills-start.zip)을 한 번 풀고 `library/`에서 실행합니다. 로컬 검산은 Python으로 진행합니다. 아래 수치는 합성 예시입니다.
+Minstar Skills 0.3.44로 제출 전 보고서의 숫자 한 곳부터 확인해 보세요. [경량 시작본](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.44/minstar-skills-start.zip)을 한 번 풀고 `library/`에서 실행합니다. 로컬 검산은 Python으로 진행합니다. 아래 수치는 합성 예시입니다.
 
 ### 연구자 · 실험 QC 보고서
 
@@ -24,7 +24,7 @@ Minstar Skills 0.3.43-docs.1로 제출 전 보고서의 숫자 한 곳부터 확
 
 ## English
 
-Try checking one number in a report before submitting it. Download the [Minstar Skills 0.3.43-docs.1 starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43-docs.1/minstar-skills-start.zip), extract once and run from `library/`. The local checker uses Python. The numbers below come from synthetic examples.
+Try checking one number in a report before submitting it. Download the [Minstar Skills 0.3.44 starter ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.44/minstar-skills-start.zip), extract once and run from `library/`. The local checker uses Python. The numbers below come from synthetic examples.
 
 ### Research · specimen QC report
 

@@ -19,7 +19,7 @@ python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --
 
 ## 인계용 판정
 
-0.3.44-rc.1에서 담당자는 상세 검산 후 같은 파일로 `--format status`를 실행해 판정만 전달할 수 있습니다. START의 **인계용 판정만 출력**을 선택해도 됩니다.
+0.3.44에서 담당자는 상세 검산 후 같은 파일로 `--format status`를 실행해 판정만 전달할 수 있습니다. START의 **인계용 판정만 출력**을 선택해도 됩니다.
 
 ```text
 python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --format status
@@ -46,7 +46,7 @@ python -B scripts/report_check.py research RAW.json DRAFT.md --plan PLAN.json --
 
 ## 자기 CSV 연결과 다음 회차 재사용
 
-처음 연결할 때는 [자기 CSV 안내](../../docs/getting-started.md#내-csv-연결)를 따른다. 기존 매핑이 있고 보고서도 있으면 바로 `report_check.py table`을 실행한다. `inspect --mapping`은 보고서 없이 연결만 확인할 때 쓴다. 후보판에서 매핑 없는 `inspect`는 열 이름과 행 수를 확인하며 셀 값을 숨긴다. `--max-values 3`은 모든 열의 고유값을 열별 최대 3개, `--all-values`는 전부 출력한다. 두 옵션과 `--mapping`은 비공개 환경에서만 사용한다.
+처음 연결할 때는 [자기 CSV 안내](../../docs/getting-started.md#내-csv-연결)를 따른다. 기존 매핑이 있고 보고서도 있으면 바로 `report_check.py table`을 실행한다. `inspect --mapping`은 보고서 없이 연결만 확인할 때 쓴다. 매핑 없는 `inspect`는 열 이름과 행 수를 확인하며 셀 값을 숨긴다. `--max-values 3`은 모든 열의 고유값을 열별 최대 3개, `--all-values`는 전부 출력한다. 두 옵션과 `--mapping`은 비공개 환경에서만 사용한다.
 
 압축을 푼 **library/START.html → 직접 검산 → 자기 CSV 연결**에서 열·집단·판정을 지정하거나 아래 명령을 사용합니다. 자료의 업무 규칙을 먼저 확인하세요. `group`은 지역·연구기관·업무관 등 보고 집단이며, `fail`은 보고할 오류·부적합 건수입니다.
 
@@ -124,9 +124,9 @@ python -B scripts/report_check.py research examples/first-report/research/raw.js
 
 ## Handoff
 
-In 0.3.44-rc.1, select **Status only for handoff** or use `--format status` with table or research. Share just the four JSON fields (scope, status, exit_code, complete) where permitted. No input identity or signature is included. Keep command history, paths, detailed output, mappings and logs private. Status mode excludes `--on-match`. Use `brief` locally for corrections. A complete check can still find errors. Require exit 0 and `match` for supported claims. Resolve missing or unparsed claims separately. Choose distinct group labels and method names after case, whitespace and Unicode normalization. Keep source files intact.
+In 0.3.44, select **Status only for handoff** or use `--format status` with table or research. Share just the four JSON fields (scope, status, exit_code, complete) where permitted. No input identity or signature is included. Keep command history, paths, detailed output, mappings and logs private. Status mode excludes `--on-match`. Use `brief` locally for corrections. A complete check can still find errors. Require exit 0 and `match` for supported claims. Resolve missing or unparsed claims separately. Choose distinct group labels and method names after case, whitespace and Unicode normalization. Keep source files intact.
 
-CSV inspection hides cell values by default in this candidate. Explicit `--max-values N` or `--all-values` exposes values from every column. Saved mappings can include private labels and filter values.
+CSV inspection hides cell values by default. Explicit `--max-values N` or `--all-values` exposes values from every column. Saved mappings can include private labels and filter values.
 
 ## English
 

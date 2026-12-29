@@ -69,9 +69,9 @@ The unblinded report preserves the treatment failure on the repair report. Only 
 
 The 0.3.43 [full ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) and its [tagged source](https://github.com/minstar21/minstar-skills/tree/skills-v0.3.43) preserve the old root examples, snapshot, notices, and pre-publication library reports. The current checkout keeps the offline exercises in library/examples/ and evaluation outcomes under verification/. The [evaluation index](docs/evaluation-summary.md) points to the original records. Restore an archived file from its matching release when reproducing an older finding.
 
-## Offline review candidate
+## Report integrity release
 
-0.3.44-rc.1 is a local candidate. The published [starter and its digest](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43-docs.1) and the historical full archive above predate these changes. The current Git tree has no separate historical evidence payload. When both generated ZIPs are byte-identical, retain one starter and its checksum for the candidate.
+[0.3.44](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.44) includes the status-only handoff, safer CSV previews and checks for ambiguous labels. The release provides one starter ZIP and its SHA256SUMS. The 0.3.43 full archive above retains its historical evidence.
 
 ## Release checklist
 
@@ -80,5 +80,5 @@ Use this checklist for a candidate. The packager reads the current commit for bo
 1. Run `python -B tools/test_integrity.py` and `python -B library/scripts/data_report.py demo` locally. Review only the intended public files, notices and [synthetic issue form](.github/ISSUE_TEMPLATE/general.yml). Compare [Korean](docs/getting-started.md) and [English](docs/getting-started.en.md) commands, run `python -X utf8 -B scripts/manage.py validate` in `library/` and compare the START task data with `manage.selection_catalog()`. Keep frozen evidence intact.
 2. From a Git checkout, set `version` and `distribution` in `library/RELEASE.json`. Stage the reviewed changes including that file. Run `python -B tools/package.py --refresh` from the repository root. Inspect and stage the two updated manifests. Check the staged diff, then commit locally.
 3. Run `python -B tools/package.py --out ../candidate` with a fresh destination. It packages committed HEAD only. Inspect the ZIP hashes in the adjacent `SHA256SUMS`. Each ZIP contains its own file checksums. The legacy source_commit is the upstream baseline.
-4. Extract the starter once. Follow the [first correction](README.en.md#first-correction-and-reuse) from `library/`, retain correct text, recheck and use the same mapping on the next source after confirming its meaning. Check that both ZIPs carry identical tools, skills and guides, and that the archived evidence links still resolve to 0.3.43.
-5. Publish only with authorization. Verify the target revision, workflow triggers and access policy first. Keep the prior releases, upload both assets and their external checksums, then verify the downloaded bytes. Do not mark a candidate as shipped based on a local build.
+4. Extract the starter once. Follow the [first correction](README.en.md#first-correction-and-reuse) from `library/`, retain correct text, recheck and use the same mapping on the next source after confirming its meaning. If both generated ZIPs are byte-identical, publish the starter only. Verify that archived evidence links still point to 0.3.43.
+5. Publish only with authorization. Verify the target revision, workflow triggers and access policy first. Keep the prior releases, upload the reviewed ZIP assets and their external checksums, then verify the downloaded bytes. Do not mark a candidate as shipped based on a local build.

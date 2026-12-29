@@ -1,5 +1,5 @@
 {
-  "version": "0.3.44-rc.1",
+  "version": "0.3.44",
   "source_commit": "6c5915df2a84e80976a8dc8fdc7043acd98f4e32",
   "skill_count": 12,
   "skills": [
@@ -31,10 +31,10 @@
     "docs/input-compatibility.md": "966059a27166daad2e6fadab6a24f65601ccf1b60b9162b6fba877c083b22a80",
     "docs/release-quickstart.en.md": "df85bc066984505de8b46b782284724c9cb027ffcaab500608f0f709edafb58c",
     "docs/release-quickstart.md": "70c51e15e6965d0dc6a830cccd259ac04de47d506efa906087f63b60fba20221",
-    "docs/report-check.md": "a9b72ce746bbfb6c50ca80752bf914a37b660642ee0284819d41da11a3685495",
+    "docs/report-check.md": "da9804e3c15f8d62fba74d8b74aa5d009f2758c609acecd4e2582d094b29c896",
     "docs/runtime-compatibility.md": "fff947d6d19837a64fefd25146a4f5c10ceb373fa2a50d32c3779d6d763fe33d",
     "docs/skill-map.md": "da44b1f8d63e005517c35d298cba66cc6fbf40190b61dc1cdf7e66b5a40ed143",
-    "docs/support.md": "69081c4250c1715c265ed5da016e49bc68c454af3756bb289671b7beac7af10a",
+    "docs/support.md": "3b6b8fe2b90f2c2d34b9f001be287d278cbb014292c71b57d56fd18e6ed0d728",
     "docs/user-guide.en.md": "f471d42e82483e7e9db3686e0d04faa4fb51290b53f6f26ab70edac976fef293",
     "docs/user-guide.md": "8231ac8b366b308d3cd9965dd136b2d9cedca1cc6be928cc07f1447a54173fcf",
     "examples/visits.csv": "4d5f7ecbd0630c0b417d2d40d248c6e0a5dd864e66156ec6536a9c4bed3fb737",
@@ -216,6 +216,6 @@
     "templates/projects/common/GEMINI.md": "02b8f7e72b3047cb86863262cfbf9e954ea48fa83f76684110ab345ada395c5d",
     "templates/projects/research/AGENTS.md": "8a90f32936f1288dba341145c280bfd0ebb047d49ad6c60ae4f575bdbcb9aa91"
   },
-  "distribution": "local-candidate",
+  "distribution": "public",
   "source_commit_kind": "legacy-upstream-base; exact public payload is identified by release tag and SHA256SUMS"
 }

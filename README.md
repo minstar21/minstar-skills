@@ -2,9 +2,9 @@
 
 **연구자와 행정 담당자를 위한 보고서 검산 도구** · [English](README.en.md)
 
-[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43-docs.1/minstar-skills-start.zip) · [0.3.43 전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [시작본 SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43-docs.1) · [전체본 체크섬](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
+[경량 시작본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.44/minstar-skills-start.zip) · [0.3.43 전체본 ZIP](https://github.com/minstar21/minstar-skills/releases/download/skills-v0.3.43/minstar-skills-public.zip) · [시작본 SHA-256](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.44) · [전체본 체크섬](https://github.com/minstar21/minstar-skills/releases/tag/skills-v0.3.43)
 
-**0.3.44-rc.1 후보판** · 동봉된 `library/START.html`에서 [인계용 판정 출력](library/docs/report-check.md#인계용-판정)을 선택할 수 있습니다. Python 검사기는 구분하기 어려운 집단·방법명이 겹치면 중단합니다. 위 링크는 이전 배포본입니다.
+**0.3.44** · 동봉된 `library/START.html`에서 [인계용 판정 출력](library/docs/report-check.md#인계용-판정)을 선택할 수 있습니다. Python 검사기는 구분하기 어려운 집단·방법명이 겹치면 중단합니다.
 
 경량 시작본을 한 번 풀고 브라우저에서 [`library/START.html`](library/START.html)을 엽니다. 자기 원장과 보고서 사본을 연결하고 **`library/` 폴더**에서 검산 명령을 실행하세요. 확인된 오류만 사본에서 고치고 같은 명령으로 다시 검사합니다. 로컬 검산에는 Python만 필요합니다. 0.3.43 전체본에는 당시 평가와 감사 기록이 들어 있습니다.
 
