@@ -94,7 +94,7 @@ python -B scripts/csv_setup.py inspect NEW.csv --mapping CURRENT.json --previous
 
 - `where`는 열별 허용 문자열 목록의 AND 조건이다. 생략하면 전체 행을 선택한다. 선택·제외 행 수를 출력하고, 선택된 행의 모르는 집단·판정을 거부한다. 제외한 행도 열 너비는 검사한다.
 - 집단 코드는 생략하면 매핑 순서대로 `r1`, `r2`가 된다. 기존 보고서 코드가 있으면 `code`로 보존한다. 중복·빈 코드는 거부한다.
-- 같은 ID의 선택값이 같은 반복 행은 출력에 보존하고 기존 집계기가 한 건으로 센다. 값이 다르면 중단한다. 결측 판정은 빈 문자열로 명시하며 유효 분모에서 제외한다.
+- 같은 ID의 선택값이 같은 반복 행은 선택 행 수에 포함하고 집계에서는 한 건으로 센다. 값이 다르면 중단한다. 결측 판정은 빈 문자열로 명시하며 유효 분모에서 제외한다.
 - 인코딩은 UTF-8/BOM 또는 CP949, 구분자는 comma/TAB/semicolon을 명시할 수 있다. 값을 자동 정리하거나 열 이름을 추정하지 않는다.
 - 두 번째 자료에도 같은 매핑을 **다시 검증**한다. 열 의미·상태·범위가 바뀌면 새 매핑을 만든다. 기관 자료가 담긴 매핑을 공통 스킬이나 GitHub 예제에 복사하지 않는다.
 
@@ -134,9 +134,9 @@ python -B scripts/report_check.py research examples/first-report/research/raw.js
 
 ## START 입력 확인 / Verify preview inputs
 
-`report_check.py table RAW.csv COPY.md --mapping RULES.json --preview-sha256 CSV_SHA256 MAPPING_SHA256`는 화면에서 고른 원장과 매핑 바이트를 확인합니다. 파일 불일치와 전부 제외된 원장은 종료 2입니다. 인계용 `--format status`는 기존 네 필드만 출력합니다. 상세 오류와 복구 안내는 로컬 summary 또는 brief로 확인하세요. 수치가 다른 전체 분모·분자 문장은 로컬 summary/json의 `aggregate_clauses`에 정규화된 구절 번호·본문과 기대 수치가 나타납니다.
+`report_check.py table RAW.csv COPY.md --mapping RULES.json --preview-sha256 CSV_SHA256 MAPPING_SHA256`는 화면에서 고른 원장과 매핑 바이트를 확인합니다. 파일 불일치는 종료 2입니다. 매핑 때문에 모든 데이터 행이 제외되면 화면과 CLI에서 검산을 중단합니다. 머리글만 있는 원장과 선택 행에 유효 판정이 없는 회차는 검산할 수 있습니다. 인계용 `--format status`는 기존 네 필드만 출력합니다. 상세 오류와 복구 안내는 로컬 summary 또는 brief로 확인하세요. 전체 분모·분자에는 `1,234`처럼 올바른 천 단위 표기를 쓸 수 있습니다. 수치가 다른 문장은 로컬 summary/json의 `aggregate_clauses`에 정규화된 구절 번호·본문과 기대 수치가 나타납니다.
 
-The optional pair of digests checks exact bytes for the records and mapping. The report copy can be corrected between runs. Exit 2 covers input mismatches and all-excluded input on this route. Header-only inputs and selected records with no valid outcomes can still be checked. Status-only output keeps its four fields. Local summary/json includes `aggregate_clauses` for supported aggregate mismatches, with one-based normalized clause positions, text and expected counts.
+The optional pair of digests checks the exact bytes for the records and mapping. The report copy can be corrected between runs. A mismatch exits 2. When a mapping excludes every data row, both START and the CLI stop the check. Header-only inputs and selected records with no valid outcomes can still be checked. Aggregate counts accept standard thousands grouping such as `1,234`. Status-only output keeps its four fields. Local summary/json includes `aggregate_clauses` for supported aggregate mismatches, with one-based normalized clause positions, text and expected counts.
 
 ### 로컬 회귀 기록 / Local regression record
 
@@ -154,4 +154,4 @@ To compare rules before reuse, run `csv_setup.py inspect NEW.csv --mapping CURRE
 
 ## English
 
-From `library/`, see the [two-batch commands](../../README.en.md#first-correction-and-reuse). Use `python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang en`, or `research RAW.json DRAFT.md --plan PLAN.json --lang en` for paired-label JSON. Inspect the supplied scope, fix a report copy, and rerun the same command. Exit codes are 0 (supported checks match), 1 (correction/review needed), and 2 (invalid inputs or unsupported table-report text). A text-only report never counts as a chart or summary-table check. A native report folder checks all three artifacts. Mapping is explicit and local: selected columns, source group labels and display names/codes, status translations, optional AND filters, encoding and delimiter. Missing required headers and unknown selected values stop the check. Reconfirm definitions and exclusions manually. Save a new mapping for changed criteria. Review unsupported claims against the source even when calculation errors also appear. Raw files are read-only; intermediate conversions are temporary. This workflow does not certify arbitrary documents, causal claims or rights. See the [bilingual example](../examples/mapped-inspections/README.md).
+From `library/`, see the [two-batch commands](../../README.en.md#first-correction-and-reuse). Use `python -B scripts/report_check.py table RAW.csv REPORT.md --mapping MAPPING.json --lang en`, or `research RAW.json DRAFT.md --plan PLAN.json --lang en` for paired-label JSON. Inspect the scope, fix a report copy, and rerun the same command. Exit 0 means the supported checks match. Exit 1 requires correction or review. Exit 2 indicates invalid input or unsupported report text. A report text file covers the text only. A native report folder checks the text, summary table and chart. Mapping records the source columns, labels, statuses, filters, encoding and delimiter. Missing required headers and unknown selected values stop the check. Reconfirm definitions and exclusions and save a new mapping when the criteria change. Read unsupported claims against the source. The checker reads CSV records and aggregates selected IDs in memory. See the [bilingual example](../examples/mapped-inspections/README.md).

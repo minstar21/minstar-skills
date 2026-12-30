@@ -153,7 +153,13 @@
       where[filter] = allowed;
     }
     const unchecked = [...el('groups').querySelectorAll('input')].some(input => !input.checked);
-    if (unchecked && !where[columns.region]) where[columns.region] = Object.keys(regions);
+    if (unchecked) {
+      const group = columns.region;
+      where[group] = where[group]?.filter(name => Object.hasOwn(regions, name)) ?? Object.keys(regions);
+      if (!where[group].length) throw Error(words(
+        '집단 필터와 선택한 보고 집단이 겹치지 않습니다. 포함 값을 확인하세요.',
+        'The group filter matches none of the selected report groups. Review the included values.'));
+    }
     const result = {columns, regions, statuses, encoding:el('encoding').value, delimiter:el('delimiter').value === 'tab' ? '\t' : el('delimiter').value};
     if (Object.keys(where).length) result.where = where;
     return result;
@@ -176,9 +182,11 @@
       if (el('controls').hidden) return;
       if (!el('confirm').checked) throw Error(words('열 의미와 범위를 확인하세요', 'Confirm meaning and scope'));
       const m = mapping(), seen = new Map(); let selected = 0, excluded = 0, pass = 0, fail = 0, missing = 0;
+      const [idIndex, groupIndex, statusIndex] = ['id', 'region', 'status'].map(key => header.indexOf(m.columns[key]));
+      const filters = Object.entries(m.where || {}).map(([column, allowed]) => [header.indexOf(column), new Set(allowed)]);
       rows.forEach((row, index) => {
-        if (Object.entries(m.where || {}).some(([column, allowed]) => !allowed.includes(row[header.indexOf(column)]))) { excluded++; return; }
-        const [id, group, status] = ['id', 'region', 'status'].map(key => row[header.indexOf(m.columns[key])]);
+        if (filters.some(([position, allowed]) => !allowed.has(row[position]))) { excluded++; return; }
+        const id = row[idIndex], group = row[groupIndex], status = row[statusIndex];
         if (!id.trim() || !Object.hasOwn(m.regions, group) || !Object.hasOwn(m.statuses, status))
           throw Error(words(`${index + 2}번째 레코드의 ID·집단·판정을 확인하세요.`,
             `Check the ID, group and outcome at record ${index + 2}.`));
@@ -290,7 +298,8 @@
           !object(saved.regions) || !Object.keys(saved.regions).length || Object.values(saved.regions).some(value => !object(value) || ['ko','en'].some(key => typeof value[key] !== 'string' || !value[key].trim())) ||
           !object(saved.statuses) || !Object.keys(saved.statuses).length || Object.values(saved.statuses).some(value => !['pass','fail',''].includes(value)) ||
           (saved.where !== undefined && (!object(saved.where) || Object.entries(saved.where).some(([key, values]) => !key.trim() || !Array.isArray(values) || !values.length || values.some(value => typeof value !== 'string'))))) throw Error(words('매핑 열·집단·판정 형식 오류', 'Invalid mapped columns, groups or outcomes'));
-      const encoding = saved.encoding ?? 'utf-8-sig', delimiter = saved.delimiter ?? ',';
+      const encoding = Object.hasOwn(saved, 'encoding') ? saved.encoding : 'utf-8-sig';
+      const delimiter = Object.hasOwn(saved, 'delimiter') ? saved.delimiter : ',';
       if (!['utf-8-sig','utf-8','cp949'].includes(encoding) || ![',',';','\t'].includes(delimiter))
         throw Error(words('지원하지 않는 설정', 'Unsupported settings'));
       el('encoding').value = encoding;

@@ -13,7 +13,7 @@
 
 1. Open `library/START.html` from your chosen version in a browser. Run the generated command **from that version’s `library/` folder**. [Supported environments](library/docs/support.md)
 2. Prepare the source CSV and a UTF-8 Markdown copy of the report. Select **English → Check a report → Connect your CSV**. Open the CSV, set the ID, group, outcome, and scope, then save the mapping. [Connect your CSV](docs/getting-started.en.md#your-csv)
-3. Run the generated command from `library/`. Correct only errors confirmed against the source, then rerun the same command on the copy.
+3. Run the generated command from `library/`. Correct only errors confirmed against the source, then rerun the same command on the copy. On current `main`, check the filters if they exclude every input row. A batch with selected rows and no valid outcomes has an unavailable rate.
 4. For the next batch, confirm the definitions and review the selected and excluded rows. If the mapping comparison returns `no_selected_rows`, review the scope. Reuse the mapping when the rules still apply. Save it under a new name when they change. [Compare saved mappings](library/docs/report-check.md#handoff)
 
 [AI starter prompt](#starter-prompts-by-host) · [Preview project installation](docs/getting-started.en.md#install-a-project-copy) · [Research and administration examples](docs/first-use-examples.md#english)
