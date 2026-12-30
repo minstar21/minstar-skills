@@ -130,6 +130,31 @@ def run_language(page, lang, folder):
     header_result = json.loads(execute(control("command").inner_text(), 0).stdout)
     assert header_result["rows"]["input"] == 0 and header_result["facts"]["rate"] is None
     assert records.read_bytes() == data and report.read_bytes() == draft_bytes
+
+    bad.write_text(json.dumps({**json.loads(saved), "encoding": None}), encoding="utf8")
+    control("mapping").set_input_files(bad)
+    expect(control("error")).to_contain_text("지원하지 않는 설정" if lang == "ko" else "Unsupported settings")
+    expect(control("copy")).to_be_disabled()
+
+    two_groups = other / "groups.csv"
+    two_groups.write_bytes(data.replace(b"2,X", b"2,Y"))
+    control("new").click()
+    control("file").set_input_files(two_groups)
+    expect(control("controls")).to_be_visible()
+    page.locator('input[data-group="Y"]').uncheck()
+    control("filter").select_option("group")
+    control("values").fill("X\nY")
+    page.locator('select[data-status="pending"]').select_option("")
+    preview()
+    expect(control("result")).to_contain_text("선택 1" if lang == "ko" else "Selected 1")
+    with page.expect_download() as download:
+        control("download").click()
+    download.value.save_as(mapping)
+    assert json.loads(mapping.read_bytes())["where"] == {"group": ["X"]}
+    control("values").fill("Y")
+    preview()
+    expect(control("result")).to_contain_text("겹치지 않습니다" if lang == "ko" else "matches none")
+    expect(control("copy")).to_be_disabled()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     print(lang, "passed: generated and saved mappings, CLI match, mismatches, empty scope, recovery, original bytes")
 

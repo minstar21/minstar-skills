@@ -30,7 +30,8 @@ KO_PLACE_DIGITS = KO_DIGITS[1:]
 KO_SINO = rf"(?=[{KO_PLACE_DIGITS}천백십])(?:[{KO_PLACE_DIGITS}]?천\s*)?(?:[{KO_PLACE_DIGITS}]?백\s*)?(?:[{KO_PLACE_DIGITS}]?십\s*)?[{KO_PLACE_DIGITS}]?"
 KO_WORD = rf"(?:{KO_NATIVE_WORD}|[영공]|{KO_SINO})"
 
-COUNT = rf"(?:[0-9]+|{EN_WORD}|{KO_WORD})"
+INTEGER_DIGITS = r"(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[0-9]+)"
+COUNT = rf"(?:{INTEGER_DIGITS}|{EN_WORD}|{KO_WORD})"
 EN_DECIMAL = rf"(?a:{'|'.join(EN_DIGITS)})"
 KO_DECIMAL = KO_DIGITS + "공"
 EN_AMOUNT = rf"(?:[0-9]+|{EN_WORD})"
@@ -58,8 +59,8 @@ KO_PLACES = {"십": 1, "백": 2, "천": 3, "만": 4, "10": 1, "100": 2, "1000": 
 def integer(value):
     """Convert a count constrained by COUNT at its original claim position."""
     value = re.sub(rf"[{re.escape(EN_HYPHENS)}]", " ", value.strip().lower())
-    if value.isascii() and value.isdecimal():
-        return int(value)
+    if re.fullmatch(INTEGER_DIGITS, value):
+        return int(value.replace(",", ""))
     if value.isascii():
         total = part = 0
         for word in value.split():

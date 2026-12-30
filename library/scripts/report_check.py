@@ -11,7 +11,7 @@ import tempfile
 import data_report
 from data_report_claims import diagnostic_result, normalize, report_diagnostics
 import research_claims
-from report_mapping import adapt_csv
+from report_mapping import read_mapped_csv
 from research_export import export_audio_text
 from research_sources import parse_source, print_status, read_source
 
@@ -47,7 +47,7 @@ def source_facts(counts, total):
                        for code, (name, row) in counts.items()]}
 
 
-def administration(args, work):
+def administration(args):
     before = verification_fingerprint(args) if args.format == "summary" else None
     receipt = None
     if args.preview_sha256 and (not args.mapping or args.source.is_dir()):
@@ -55,11 +55,10 @@ def administration(args, work):
     if args.source.is_dir():
         if args.mapping:
             raise ValueError('--mapping is only for a raw CSV file.')
-        source = args.source
+        counts, total = data_report.aggregate(args.source, args.lang)
     else:
         if not args.mapping:
             raise ValueError('Raw CSV requires --mapping with explicit columns, regions and statuses.')
-        source = work / 'mapped'
         if args.preview_sha256:
             source_hash, mapping_hash = args.preview_sha256
             mapping_bytes = args.mapping.read_bytes()
@@ -69,15 +68,16 @@ def administration(args, work):
             mapping = parse_source(mapping_bytes.decode('utf-8'))
         else:
             mapping = read_source(args.mapping)
-        receipt = adapt_csv(args.source, mapping, source)
-        if args.preview_sha256:
-            if receipt['source_sha256'] != source_hash:
-                raise ValueError('선택한 원장과 다릅니다. CSV 경로를 확인하세요.'
-                                 if args.lang == 'ko' else 'Records differ from preview. Check the CSV path.')
-            if receipt['input_record_count'] and not receipt['record_count']:
-                raise ValueError('모든 행이 제외됐습니다. 대상과 필터를 확인하세요.'
-                                 if args.lang == 'ko' else 'All rows were excluded. Review the population and filters.')
-    counts, total = data_report.aggregate(source, args.lang)
+        receipt, regions, seen, statuses = read_mapped_csv(args.source, mapping)
+        if args.preview_sha256 and receipt['source_sha256'] != source_hash:
+            raise ValueError('선택한 원장과 다릅니다. CSV 경로를 확인하세요.'
+                             if args.lang == 'ko' else 'Records differ from preview. Check the CSV path.')
+        if receipt['input_record_count'] and not receipt['record_count']:
+            raise ValueError('모든 행이 제외됐습니다. 대상과 필터를 확인하세요.'
+                             if args.lang == 'ko' else 'All rows were excluded. Review the population and filters.')
+        names_by_code = {names['code']: (names['ko'], names['en']) for names in regions.values()}
+        records = ((regions[region]['code'], statuses[status]) for region, status in seen.values())
+        counts, total = data_report.aggregate_rows(names_by_code, records, args.lang)
     bundle = args.report.is_dir()
     expected = data_report.artifacts(counts, total, args.lang) if bundle else None
     observed = data_report.load_bundle(args.report) if bundle else None
@@ -176,7 +176,7 @@ def main(argv=None):
         command.add_argument('--plan' if kind == 'research' else '--mapping', type=Path)
         if kind == 'table':
             command.add_argument('--preview-sha256', nargs=2, metavar=('CSV', 'MAPPING'),
-                                 help='verify the selected file bytes and reject an all-excluded batch')
+                                 help='verify the selected CSV and mapping bytes')
         command.add_argument('--lang', choices=('ko', 'en'), default='ko')
         formats = ['brief', 'json', 'status'] + (['summary'] if kind == 'table' else [])
         command.add_argument('--format', choices=formats, default='brief',
@@ -189,9 +189,11 @@ def main(argv=None):
     if args.format == 'status' and args.on_match:
         parser.error('--format status cannot include completion command output')
     try:
-        with tempfile.TemporaryDirectory(prefix='minstar-report-check-') as temporary:
-            operation = research if args.kind == 'research' else administration
-            code = operation(args, Path(temporary))
+        if args.kind == 'research':
+            with tempfile.TemporaryDirectory(prefix='minstar-report-check-') as temporary:
+                code = research(args, Path(temporary))
+        else:
+            code = administration(args)
         if code == 0 and args.on_match:
             # Only explicit caller argv is executable; report/mapping data never is.
             sys.stdout.flush()

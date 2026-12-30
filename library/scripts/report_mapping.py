@@ -50,22 +50,13 @@ def mapping_rules(mapping: dict) -> dict:
             "where": {name: frozenset(values) for name, values in where.items()}}
 
 
-def adapt_csv(source: Path, mapping: dict, target: Path | None = None) -> dict:
-    """Check exact mapped rows and optionally publish two CSVs to a new target.
-
-    Filters match by AND across columns. Excluded rows are counted and must
-    still match the header width. Repeated IDs must agree on selected values.
-    Receipts contain counts, column names and a source hash.
-    """
+def read_mapped_csv(source: Path, mapping: dict, *, on_selected=None):
+    """Validate selected rows once and return the receipt, regions and distinct IDs."""
     rules = mapping_rules(mapping)
     columns, regions, statuses, encoding, delimiter, where = (rules[key] for key in (
         "columns", "regions", "statuses", "encoding", "delimiter", "where"))
-    if target is not None:
-        target = Path(target)
-    if target is not None and (target.exists() or target.is_symlink() or not target.parent.is_dir()):
-        raise ValueError("target must be new and its parent must already exist")
     raw_bytes = Path(source).read_bytes()
-    records, seen, input_count, selected_count = [], {}, 0, 0
+    seen, input_count, selected_count = {}, 0, 0
     try:
         reader = csv.reader(io.StringIO(raw_bytes.decode(encoding), newline=""),
                             delimiter=delimiter, strict=True)
@@ -92,8 +83,8 @@ def adapt_csv(source: Path, mapping: dict, target: Path | None = None) -> dict:
             if seen.setdefault(identity, (region, status)) != (region, status):
                 raise ValueError(f"source: conflicting ID at row {line}")
             selected_count += 1
-            if target is not None:
-                records.append((identity, regions[region]["code"], statuses[status]))
+            if on_selected is not None:
+                on_selected((identity, regions[region]["code"], statuses[status]))
     except (UnicodeError, csv.Error) as error:
         raise ValueError("source: cannot decode or parse CSV with the selected settings") from error
     receipt = {"input_record_count": input_count, "record_count": selected_count,
@@ -102,8 +93,19 @@ def adapt_csv(source: Path, mapping: dict, target: Path | None = None) -> dict:
                "ignored_columns": [name for name in header if name not in columns.values() and name not in where],
                "source_sha256": hashlib.sha256(raw_bytes).hexdigest(),
                "encoding": encoding, "delimiter": delimiter}
+    return receipt, regions, seen, statuses
+
+
+def adapt_csv(source: Path, mapping: dict, target: Path | None = None) -> dict:
+    """Check exact mapped rows and optionally publish two CSVs to a new target."""
     if target is None:
+        receipt, _, _, _ = read_mapped_csv(source, mapping)
         return receipt
+    target = Path(target)
+    if target.exists() or target.is_symlink() or not target.parent.is_dir():
+        raise ValueError("target must be new and its parent must already exist")
+    records = []
+    receipt, regions, _, _ = read_mapped_csv(source, mapping, on_selected=records.append)
     # Reuse the issuer's no-replace publication guard on supported platforms.
     with tempfile.TemporaryDirectory(prefix=".report-mapping-", dir=target.parent) as temporary:
         stage = Path(temporary) / "data"

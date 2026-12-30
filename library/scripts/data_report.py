@@ -58,6 +58,10 @@ def unique_rows(path, header):
 def aggregate(data, lang):
     regions = unique_rows(data / "regions.csv", ("region_code", "name_ko", "name_en"))
     records = unique_rows(data / "inspections.csv", ("inspection_id", "region_code", "status"))
+    return aggregate_rows(regions, records.values(), lang)
+
+
+def aggregate_rows(regions, records, lang):
     if not regions or any(not all(name.strip() for name in names) for names in regions.values()):
         raise ValueError("regions.csv: at least one region and both names are required")
     index = LANGUAGES.index(lang)
@@ -65,7 +69,7 @@ def aggregate(data, lang):
         raise ValueError(f"regions.csv: use distinct {lang} group names after Unicode, case and whitespace normalization")
     counts = {code: (names[index], Counts()) for code, names in regions.items()}
     total = Counts()
-    for code, status in records.values():
+    for code, status in records:
         if code in counts:
             for entry in (counts[code][1], total):
                 entry.inspections += 1
